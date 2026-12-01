@@ -24,6 +24,7 @@ public class DreamToxinMod : IMod
     public void OnEnable()
     {
         StarchGenesSetup.Enable();
+        ModHook.OnGameLoadedLate += CropNutrientGenes.MigrateSavedSeeds;
         IndustrialAlcohol.Enable();
         NuclearWaste.Enable();
         Lantern.Enable();
@@ -94,6 +95,7 @@ public class DreamToxinMod : IMod
         ModHook.OnGameLoadedLate -= OreItems.FixLoadedItems;
         Content.Unregister();
         StarchGenesSetup.Disable();
+        ModHook.OnGameLoadedLate -= CropNutrientGenes.MigrateSavedSeeds;
         IndustrialAlcohol.Disable();
         NuclearWaste.Disable();
         Lantern.Disable();
@@ -285,6 +287,7 @@ public static class Content
             OreLiquids.Register();
             ToxinProduct.RegisterRecipe();
             StarchGenes.Register();
+            CropNutrientGenes.Register();
             IndustrialAlcohol.RegisterContent();
             NuclearWaste.RegisterContent();  // after IndustrialAlcohol: it uses ethyl acetate
             Lantern.Register();
@@ -311,6 +314,7 @@ public static class Content
             return;
         }
         ToxinProduct.UnregisterRecipe();
+        CropNutrientGenes.Unregister();
         StarchGenes.Unregister();
         IndustrialAlcohol.UnregisterContent();
         NuclearWaste.UnregisterContent();

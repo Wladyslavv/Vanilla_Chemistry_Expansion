@@ -81,10 +81,7 @@ public static class StarchGenes
         {
             PlantTraitRegistry.Add(CreateTrait(gene));
         }
-        // Harvest hooks run in registry order, and Potent/Weak scale whatever active ingredients are
-        // already in the produce, so they must come after these production genes.
-        MoveToEnd("potent");
-        MoveToEnd("weak");
+        MovePotencyAfterProduction();
 
         PlantDefinition nutrifruit = PlantRegistry.Get(NUTRIFRUIT_SEED_ID);
         if (nutrifruit == null)
@@ -110,6 +107,14 @@ public static class StarchGenes
                 nutrifruit.innateTraits.Remove(gene.TraitId);
             }
         }
+    }
+
+    internal static void MovePotencyAfterProduction()
+    {
+        // Harvest hooks run in registry order. Potent and Weak scale the ingredients
+        // that all earlier production genes have supplied.
+        MoveToEnd("potent");
+        MoveToEnd("weak");
     }
 
     private static void MoveToEnd(string traitId)
