@@ -609,3 +609,5 @@ still_status_low_power,Мало заряда: сконденсирована л�
 still_joined,Конденсатор установлен на нагревательную плиту
 still_detached,Конденсатор снят
 still_detach,Снять конденсатор
+plate_step,Шаг температуры: {0}°C
+plate_step_btn,{0}°C

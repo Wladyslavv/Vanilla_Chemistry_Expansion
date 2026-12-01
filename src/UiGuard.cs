@@ -25,7 +25,12 @@ public static class UiGuard
         {
             return;
         }
-        entries.Remove(item);
+        Entry entry;
+        if (entries.TryGetValue(item, out entry))
+        {
+            entry.Refresh = (Action)Delegate.Combine(entry.Refresh, refresh);
+            return;
+        }
         entries.Add(item, new Entry { Refresh = refresh });
     }
 

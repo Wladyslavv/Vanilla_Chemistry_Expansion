@@ -610,3 +610,5 @@ still_status_low_power,电量不足，只冷凝了一部分
 still_joined,冷凝器已装到加热板上
 still_detached,冷凝器已拆下
 still_detach,拆下冷凝器
+plate_step,控温步长：{0}°C
+plate_step_btn,{0}°C

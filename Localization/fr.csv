@@ -610,3 +610,5 @@ still_status_low_power,Énergie insuffisante : condensation partielle
 still_joined,Condenseur monté sur la plaque chauffante
 still_detached,Condenseur retiré
 still_detach,Retirer le condenseur
+plate_step,Pas de température : {0}°C
+plate_step_btn,{0}°C

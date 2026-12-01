@@ -610,3 +610,5 @@ still_status_low_power,Not enough power: only part condensed
 still_joined,Condenser fitted to the Heating Plate
 still_detached,Condenser taken off
 still_detach,Take off condenser
+plate_step,Temperature step: {0}°C
+plate_step_btn,{0}°C
