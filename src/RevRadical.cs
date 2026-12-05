@@ -118,6 +118,7 @@ public static class RevRadical
     public const string FINALE_ENDING_DONE_KEY = "rev_radical_ending_done";
     public const string ENDING_VIVE_LA_REV = "vce_vive_la_rev";
     public const string TEST_CHAIN_FLAG_KEY = "nuclear_chain_test_kit";
+    public const string TEST_HMX_FLAG_KEY = "hmx_test_kit";
     public const string TEST_CUSTOMERS_FLAG_KEY = "nuclear_chain_test_customers";
     public const int FINALE_PAYMENT = 50000;
     public const string CRIME_NUCLEAR_TESTING = "NUCLEAR_TESTING";
@@ -1115,6 +1116,19 @@ public static class RevRadical
     {
         try
         {
+            if (ModHelper.GetModData(DreamToxinMod.MOD_ID, TEST_HMX_FLAG_KEY, null) == AntibioticTestKit.FLAG_PENDING)
+            {
+                ModHelper.SetModData(DreamToxinMod.MOD_ID, TEST_HMX_FLAG_KEY, AntibioticTestKit.FLAG_GIVEN);
+                Log.Info("this save asked for the HMX synthesis test kit");
+                SpawnHmxTestKit();
+            }
+        }
+        catch (Exception e)
+        {
+            Log.Error("HMX test kit on load failed", e);
+        }
+        try
+        {
             if (ModHelper.GetModData(DreamToxinMod.MOD_ID, TEST_CHAIN_FLAG_KEY, null) != AntibioticTestKit.FLAG_PENDING)
             {
                 return;
@@ -1161,6 +1175,20 @@ public static class RevRadical
             GraphUtils.TryAcceptAll(bay, bench);
         }
         return bay;
+    }
+
+    private static void SpawnHmxTestKit()
+    {
+        GiveInv(DirectoryMaster.Item("fridge", true));
+        GiveInv(DirectoryMaster.Item("heating_plate", true));
+        GiveInv(PreBuiltItemHelper.EnergyCredit(100));
+        GiveInv(PreBuiltItemHelper.EnergyCredit(100));
+        GiveInv(MakeLiquidTank("bottled_water", 500, new string[] { FlavorChemistry.TOLUENE }, new int[] { 200000 }));
+        GiveInv(MakeLiquidTank("bottled_water", 500, new string[] { FlavorChemistry.ACETIC_ACID }, new int[] { 100000 }));
+        GiveInv(MakeLiquidTank("bottled_water", 500, new string[] { FlavorChemistry.NITRIC_ACID }, new int[] { 300000 }));
+        GiveInv(MakeLiquidTank("bottled_water", 500, new string[] { "acid" }, new int[] { 200000 }));
+        GiveInv(MakeLiquidTank("bottled_water", 500, new string[0], new int[0]));
+        Log.Info("HMX test kit spawned (fridge, heating plate, 2x battery, 200mL toluene, 100mL acetic, 300mL nitric, 200mL acid, empty bottle)");
     }
 
     private static void SpawnFullChainTestKit()

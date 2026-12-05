@@ -329,7 +329,7 @@ beer_table_alcohol,"[[row:酒精|5-8%|8-12%|其余]]"
 - 空心灯：新增液体 `vce_capsaicin`、`vce_lantern_ester`；新增物品 `vce_chili_seed`、`vce_chili`、`vce_incapacitant_vial`、`vce.lantern_notes`；新增基因 `production_vce_capsaicin` 和一条化学制剂成型机配方。Harmony 补丁：`StoreClient.IsClientRefusingItem`、`StoreClient.IsClientBuyingThisItem`（谁买失能剂）、`SecData.CheckSoldContraband`（冲减罪名，并把这笔交易的成交台词换成专属台词）、`PlayerStore.SellItemFromTable`、`PlayerStore.AcceptBarter`（还原没播出来的专属台词）。卖失能剂会直接改动治安档案里的罪名和调查进度。
 - 电解食盐水：新增液体 `vce_salt`；新增物品 `vce_salt_ore`、`vce_gas_canister`、`vce_electrolyzer`、`vce.electrolysis_notes`。Harmony 补丁：`PhoneDialogList.MiningRegular`、`StoreClientListSupplier.CreateCourrierMining`（订购盐矿）、`MachineHeatingPlate.HeatingPlate`（加热板也收气罐）、`ItemContextHandler.SetButtonColor`（气罐右键显示“放气”）、`GeneralHelper.SetItemOwned`（买下电解机时里面的气罐和说明书一起归玩家）。
 - 免疫宁：`ConsumableHelper.InitImmunivax`，有辐射病时非哨兵开局也能注射。
-- 申请 `reflection-external`，用于延迟安装 Harmony 补丁以及调用原版私有的罚款对话；不读写文件。
+- 无需额外能力声明（`<Capabilities />` 为空，不读写文件；延迟 Harmony 补丁通过 Harmony `AccessTools` 安装）。
 - 卸载前请先处理掉含有本 Mod 液体的容器、注射剂、钚安瓿、打开的核废料和配方便条。
 
 ## 本地化与静态初始化（开发者必读）
@@ -463,4 +463,4 @@ Original handbook machine and material sprites live in `Textures/Paper` and are 
 
 Other mods can add a handbook section with the localization keys `vce_handbook_title` and `vce_handbook_line_1`, `vce_handbook_line_2`, ... (read until the first missing key); no code needed.
 
-The mod requests `reflection-external` for deferred Harmony patch installation and calling vanilla's private fine dialogue. It does not read or write files. Remove items containing this mod's liquids before uninstalling.
+The mod requires no extra capabilities (`<Capabilities />` is empty; it does not read or write files). Remove items containing this mod's liquids before uninstalling.

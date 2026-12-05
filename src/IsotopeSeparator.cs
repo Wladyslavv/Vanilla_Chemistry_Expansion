@@ -401,7 +401,18 @@ public static class IsotopeSeparator
     private static int BatteryCharge(Ui ui)
     {
         GameItem battery = ui.Battery.childItem;
-        return battery != null ? Math.Max(0, PowerHelper.GetAvailableEnergyFromItem(battery, false)) : 0;
+        if (battery == null)
+        {
+            return 0;
+        }
+        if (CurrentConverterHelper.IsCurrentConverter(battery))
+        {
+            return CurrentConverterHelper.IsOn(battery)
+                && CurrentConverterHelper.IsServiceActive()
+                && !CurrentConverterHelper.IsBlackedOut()
+                ? MAX_DRAW : 0;
+        }
+        return Math.Max(0, PowerHelper.GetAvailableEnergyFromItem(battery, false));
     }
 
     // ---- the numbers ------------------------------------------------------------------------------------------------
@@ -621,10 +632,16 @@ public static class IsotopeSeparator
             return;
         }
         int actualDraw = ActualDraw(machine, r.Draw);
-        if (actualDraw > 0 && !PowerHelper.DrawPowerSource(battery, actualDraw))
+        if (actualDraw > 0)
         {
-            Log.Info("isotope separator: the battery could not give " + actualDraw);
-            return;
+            bool powered = CurrentConverterHelper.IsCurrentConverter(battery)
+                ? CurrentConverterHelper.Supply(battery, actualDraw)
+                : PowerHelper.DrawPowerSource(battery, actualDraw);
+            if (!powered)
+            {
+                Log.Info("isotope separator: the power source could not give " + actualDraw);
+                return;
+            }
         }
         // The ingots are the vapour: used up by a night's run.
         foreach (GameSlotInventory slot in ui.Ingots)
@@ -805,6 +822,22 @@ public static class IsotopeSeparator
 
     private static void OnGameLoaded()
     {
+        try
+        {
+            foreach (GameItem item in EmporiumEntry.Instance.GetAllItems())
+            {
+                if (IsSeparator(item))
+                {
+                    item.EnableTag(Electrolyzer.TURBO_ELIGIBLE_TAG, false);
+                    item.EnableTag(MachineHelper.STANDARD_MACHINE_TAG, false);
+                    MachineHelper.LoadUpgrade(item);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            Log.Error("fixing loaded isotope separators failed", e);
+        }
         try
         {
             if (ModHelper.GetModData(DreamToxinMod.MOD_ID, TEST_FLAG_KEY, null) == AntibioticTestKit.FLAG_PENDING)

@@ -297,8 +297,9 @@ public static class Fermentation
         {
             changed |= Ferment(container, temp);
         }
+        bool inFreezer = container.IsTag(FREEZE_TAG) && container.GetTagReadonly(FREEZE_TAG).GetInt() > 0;
         changed |= FreezeOrMelt(container, temp);
-        changed |= FlavorChemistry.Run(container, temp);
+        changed |= FlavorChemistry.Run(container, temp, inFreezer);
         return changed;
     }
 

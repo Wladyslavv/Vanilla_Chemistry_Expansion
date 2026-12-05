@@ -117,10 +117,10 @@ public static class FlavorChemistry
     public const double CAFFEINE_TO_FAT_RATE = 0.05;
     public const int CAFFEINE_TO_FAT_MIN_UL = 2000;
 
-    public static int Run(GameItem container, double temp)
+    public static int Run(GameItem container, double temp, bool inFreezer)
     {
         return DryDistill(container, temp) | Esterify(container, temp) | NeutralizeNitric(container) | Neutralize(container)
-            | CaffeineToFat(container, temp) | MakeUrotropine(container, temp) | Nitrate(container, temp)
+            | CaffeineToFat(container, temp) | MakeUrotropine(container, temp, inFreezer) | Nitrate(container, temp)
             | NitrateHmx(container, temp) | CharProtein(container, temp);
     }
 
@@ -180,9 +180,9 @@ public static class FlavorChemistry
         return 1;
     }
 
-    private static int MakeUrotropine(GameItem container, double temp)
+    private static int MakeUrotropine(GameItem container, double temp, bool inFreezer)
     {
-        if (temp > UROTROPINE_MAX_TEMP)
+        if (!inFreezer && temp > UROTROPINE_MAX_TEMP)
         {
             return 0;
         }

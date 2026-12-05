@@ -212,7 +212,39 @@ public static class CartelVendor
                 }
                 else
                 {
+                    item.Destroy();
                     Log.Info("cartel vendor: no room on the front counter for " + id);
+                }
+            }
+            // Keep topping up the counter with useful repeatable mod supplies until the counter is full.
+            List<Func<GameItem>> fillers = new List<Func<GameItem>>
+            {
+                () => DirectoryMaster.Item(SepFunnel.ITEM_ID, false),
+                () => DirectoryMaster.Item(PuBattery.ITEM_ID, false),
+                () => GasCanister.CreateForSale(),
+                () => DirectoryMaster.Item(Hose.ITEM_ID, false),
+                () => Strain.Spawn(false, null, false),
+                () => Xinke.CreateSeed(),
+                () => Lantern.CreateSeed(),
+            };
+            int extraCap = 40;
+            while (fillers.Count > 0 && extraCap-- > 0)
+            {
+                int idx = UnityEngine.Random.Range(0, fillers.Count);
+                GameItem extra = fillers[idx]();
+                if (extra == null)
+                {
+                    fillers.RemoveAt(idx);
+                    continue;
+                }
+                if (PlayerStore.Instance.TryAddDirectSellingItemToTable(extra, false, false, false, 0))
+                {
+                    placed++;
+                }
+                else
+                {
+                    extra.Destroy();
+                    fillers.RemoveAt(idx);
                 }
             }
             Log.Info("cartel vendor laid out " + placed + " item(s)");

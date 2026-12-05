@@ -243,6 +243,7 @@ public static class AssemblyBench
     public static void Enable()
     {
         ModHook.OnCreateTooltipLate += OnCreateTooltip;
+        ModHook.OnGameLoadedLate += FixLoadedDevices;
         try
         {
             ModHelper.AddDebugFunction(DreamToxinMod.MOD_ID, "Modding", "Assembly bench: spawn one", SpawnOne, false);
@@ -258,6 +259,29 @@ public static class AssemblyBench
     public static void Disable()
     {
         ModHook.OnCreateTooltipLate -= OnCreateTooltip;
+        ModHook.OnGameLoadedLate -= FixLoadedDevices;
+    }
+
+    private static void FixLoadedDevices()
+    {
+        try
+        {
+            if (EmporiumEntry.Instance == null)
+            {
+                return;
+            }
+            foreach (GameItem item in EmporiumEntry.Instance.GetAllItems())
+            {
+                if (IsDevice(item))
+                {
+                    ApplyDeviceLookAndText(item);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            Log.Error("refreshing loaded nuclear devices failed", e);
+        }
     }
 
     public static void AddItems(ModItemDirectory directory)
@@ -1664,7 +1688,7 @@ public static class AssemblyBench
         item.flavorText = "";
         BeerSprites.Apply(item, baseSprite + (du ? "_du" : "_metal"));
         double yieldKt = ReadDoubleTag(item, DEV_YIELD_TAG);
-        item.unitValue = yieldKt <= 0.0 ? 0L : (long)Math.Round(yieldKt * 200.0);
+        item.unitValue = yieldKt <= 0.0 ? 0L : Math.Max(1L, (long)Math.Round(yieldKt * 200.0));
     }
 
     private static void OnDeviceNuclearTest(GameItem item, GameInventory inv, SlotMarker marker)
@@ -1675,8 +1699,14 @@ public static class AssemblyBench
         }
         try
         {
-            int reward = (int)Math.Round(item.unitValue / 10.0);
             double yieldKt = ReadDoubleTag(item, DEV_YIELD_TAG);
+            long baseValue = yieldKt > 0.0 ? Math.Max(1L, (long)Math.Round(yieldKt * 200.0)) : 0L;
+            if (baseValue > item.unitValue)
+            {
+                item.unitValue = baseValue;
+            }
+            long effectiveValue = Math.Max(item.unitValue, baseValue);
+            int reward = effectiveValue <= 0L ? 0 : (int)Math.Min((long)int.MaxValue, Math.Max(1L, (long)Math.Round(effectiveValue / 10.0)));
             PlaySound(AudioHelper.GRENADE_EXPLOSION);
             try
             {
