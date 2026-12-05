@@ -15,6 +15,8 @@ public static class Fermenter
     public const string ITEM_ID = "vce_fermenter";
     public const string SPRITE = "vce_fermenter";
     public const string SPRITE_RUNNING = "vce_fermenter_b";
+    // Growing artificial meat from a cryovial (ArtificialMeat.cs): the window shows meat instead of the culture.
+    public const string SPRITE_MEAT = "vce_fermenter_meat";
 
     public const long VALUE = 400;
     public const int POWER_PER_NIGHT = 12;
@@ -31,6 +33,9 @@ public static class Fermenter
     // The strain (GameItem.uniqueId) those nights belong to. Loading a save puts the strain back into its slot,
     // which fires the slot's add callback; comparing the id keeps that from restarting a multi-night batch.
     public const string BATCH_STRAIN_TAG = "VCE_FERMENTER_BATCH_STRAIN_TAG";
+    // How many pieces of meat a meat batch was started for: changing the cryovial's contents mid-batch restarts it,
+    // so topping a vial up before the last night cannot skip the feed for the meat added.
+    public const string BATCH_MEATS_TAG = "VCE_FERMENTER_BATCH_MEATS_TAG";
     // Set once the fixed dispenser and the manual are in, so they are never added twice.
     public const string STOCKED_TAG = "VCE_FERMENTER_STOCKED_TAG";
     public const string TURBO_ELIGIBLE_TAG = "TURBO_BOOST_ELIGIBLE_TAG";
@@ -123,7 +128,7 @@ public static class Fermenter
             s.Feed.slotPriorityFunc = (GameItem _, GameInventory __, SlotMarker ___) => 3;
 
             s.StrainInput.mayInventoryAddItemFunc = (GameItem item, GameInventory _) =>
-                Strain.IsStrain(item) && GeneralHelper.IsItemOwned(item);
+                (Strain.IsStrain(item) || ArtificialMeat.IsVial(item)) && GeneralHelper.IsItemOwned(item);
             s.StrainInput.slotPriorityFunc = (GameItem _, GameInventory __, SlotMarker ___) => 2;
             // The harvest comes out of the machine; nothing is put back in by hand.
             s.Output.mayInventoryAddItemFunc = (GameItem _, GameInventory __) => false;
@@ -195,8 +200,11 @@ public static class Fermenter
     public static void ApplySprite(GameItem machine)
     {
         Slots s = SlotsOf(machine);
-        bool running = s != null && s.StrainInput.childItem != null;
-        BeerSprites.Apply(machine, running ? SPRITE_RUNNING : SPRITE);
+        GameItem input = s != null ? s.StrainInput.childItem : null;
+        string sprite = input == null ? SPRITE
+            : ArtificialMeat.IsVial(input) ? (ArtificialMeat.MeatsIn(input) > 0 ? SPRITE_MEAT : SPRITE)
+            : SPRITE_RUNNING;
+        BeerSprites.Apply(machine, sprite);
     }
 
     public static void FixLoadedItems()
@@ -359,6 +367,10 @@ public static class Fermenter
     {
         Slots s = SlotsOf(machine);
         GameItem strain = s != null ? s.StrainInput.childItem : null;
+        if (ArtificialMeat.IsVial(strain))
+        {
+            return ArtificialMeat.BATCH_NIGHTS;
+        }
         return strain != null ? StrainTraits.BatchNights(strain, BASE_NIGHTS) : BASE_NIGHTS;
     }
 
@@ -372,6 +384,11 @@ public static class Fermenter
         GameItem strain = s.StrainInput.childItem;
         if (strain == null)
         {
+            return;
+        }
+        if (ArtificialMeat.IsVial(strain))
+        {
+            RunMeatCycle(machine, s, strain);
             return;
         }
         // Same as the blender: a strain put in before its first tick still gets a genome before it breeds.
@@ -456,6 +473,101 @@ public static class Fermenter
         Log.Info("fermenter harvested " + made + " of " + count + " strain(s)");
     }
 
+    // ---- artificial meat ------------------------------------------------------------------------------------------
+
+    private static int BatchMeats(GameItem machine)
+    {
+        return machine.IsTag(BATCH_MEATS_TAG) ? machine.GetTagReadonly(BATCH_MEATS_TAG).GetInt() : 0;
+    }
+
+    private static void SetBatchMeats(GameItem machine, int meats)
+    {
+        machine.ModifyTag(BATCH_MEATS_TAG, delegate(TagState state)
+        {
+            state.Enable().SetInt(meats);
+        }, true);
+    }
+
+    // A night of a meat batch: power, and half of each meat's feed. A vial with less than one meat's cells idles.
+    private static void RunMeatCycle(GameItem machine, Slots s, GameItem vial)
+    {
+        int meats = ArtificialMeat.MeatsIn(vial);
+        if (meats <= 0)
+        {
+            return;
+        }
+        BindBatch(machine, vial);
+        if (BatchMeats(machine) != meats)
+        {
+            SetNights(machine, 0);
+            SetBatchMeats(machine, meats);
+        }
+        SyncPowerTag(machine);
+        int kcal = ArtificialMeat.KcalPerNight(meats);
+        if (StoredKcal(machine) < kcal)
+        {
+            return;
+        }
+        if (!PowerHelper.DrawPowerSource(s.Battery.childItem, PowerUsage(machine)))
+        {
+            return;
+        }
+        if (!DrawKcal(machine, kcal))
+        {
+            return;
+        }
+        int nights = Nights(machine) + 1;
+        Log.Info("fermenter meat night " + nights + " of " + ArtificialMeat.BATCH_NIGHTS + ": " + meats
+            + " meat, power " + PowerUsage(machine) + ", kcal " + kcal + " (" + StoredKcal(machine) + " left)");
+        if (nights < ArtificialMeat.BATCH_NIGHTS)
+        {
+            SetNights(machine, nights);
+            MachineHelper.OnMachineActioned(machine, s.Modules);
+            return;
+        }
+        HarvestMeat(machine, s, vial, meats);
+        MachineHelper.OnMachineActioned(machine, s.Modules);
+    }
+
+    // The cells become meat. A vial with cells left over (the harvest grid was full, or less than a meat's worth)
+    // stays in the slot; an emptied one is gone.
+    private static void HarvestMeat(GameItem machine, Slots s, GameItem vial, int meats)
+    {
+        bool owned = GeneralHelper.IsItemOwned(vial);
+        int made = 0;
+        s.Output.mayInventoryAddItemFunc = (GameItem _, GameInventory __) => true;
+        try
+        {
+            for (int i = 0; i < meats; i++)
+            {
+                GameItem meat = DirectoryMaster.Item(ArtificialMeat.MEAT_ID, owned);
+                if (meat == null)
+                {
+                    break;
+                }
+                if (!ItemPlacement.TryPut(s.Output, meat))
+                {
+                    // The harvest grid is full: the cells for the rest stay in the vial for the next batch.
+                    meat.Destroy();
+                    break;
+                }
+                made++;
+            }
+        }
+        finally
+        {
+            s.Output.mayInventoryAddItemFunc = (GameItem _, GameInventory __) => false;
+        }
+        IaLiquids.Set(vial, ArtificialMeat.CELLS_ID, ArtificialMeat.Cells(vial) - made * ArtificialMeat.CELLS_PER_MEAT_UL);
+        vial.ValidateShapeState();
+        SpriteHelper.UpdateWaterContainerSprite(vial);
+        ArtificialMeat.RemoveIfEmpty(vial);
+        SetNights(machine, 0);
+        SetBatchMeats(machine, 0);
+        ApplySprite(machine);
+        Log.Info("fermenter harvested " + made + " of " + meats + " artificial meat");
+    }
+
     // ---- fixtures and shops ---------------------------------------------------------------------------------------
 
     private static void AddFixtures(GameItem machine, bool owned)
@@ -537,6 +649,22 @@ public static class Fermenter
             {
                 builder.AddLine(Text.Get("fermenter_tooltip_idle"), true, RenderHandler.ColorPalette.LightYellow);
             }
+            else if (ArtificialMeat.IsVial(strain))
+            {
+                int meats = ArtificialMeat.MeatsIn(strain);
+                if (meats <= 0)
+                {
+                    builder.AddLine(Text.Get("fermenter_tooltip_meat_low"), true, RenderHandler.ColorPalette.LightYellow);
+                }
+                else
+                {
+                    int nights = BatchMeats(item) == meats ? Nights(item) : 0;
+                    builder.AddLine(Text.Get("fermenter_tooltip_meat", nights, ArtificialMeat.BATCH_NIGHTS, meats),
+                        true, RenderHandler.ColorPalette.LightCyan);
+                    builder.AddLine(Text.Get("fermenter_tooltip_draw", PowerUsage(item),
+                        ArtificialMeat.KcalPerNight(meats)), true, RenderHandler.ColorPalette.LightCyan);
+                }
+            }
             else
             {
                 builder.AddLine(Text.Get("fermenter_tooltip_batch", Nights(item), NightsNeeded(item),
@@ -570,6 +698,11 @@ public static class Fermenter
     // Fixtures, a charged battery, kcal in the dispenser and a random strain inside (also AntibioticTestKit.cs).
     public static void StockForTesting(GameItem machine, int kcal)
     {
+        StockForTesting(machine, kcal, true);
+    }
+
+    public static void StockForTesting(GameItem machine, int kcal, bool withStrain)
+    {
         AddFixtures(machine, true);
         Slots s = SlotsOf(machine);
         if (s == null)
@@ -586,6 +719,10 @@ public static class Fermenter
                 state.Enable().SetInt(stored);
             }, true);
             dispenser.ValidateShapeState();
+        }
+        if (!withStrain)
+        {
+            return;
         }
         GameItem strain = Strain.Spawn(true, null, false);
         if (strain != null)
@@ -620,6 +757,11 @@ public static class Fermenter
 [HarmonyPatch(typeof(ModuleHelper), "ApplyBasicModuleEffect")]
 public static class FermenterPowerDisplayPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem system)
     {
         try
@@ -636,6 +778,11 @@ public static class FermenterPowerDisplayPatch
 [HarmonyPatch(typeof(GeneralHelper), "SetItemOwned", new Type[] { typeof(GameItem), typeof(bool) })]
 public static class FermenterOwnershipPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem item, bool own)
     {
         try

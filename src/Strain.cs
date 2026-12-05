@@ -272,6 +272,11 @@ public static class Strain
     public const int PROTEIN_UL = 1500;
     // A clone out of the freezer is breeding stock, not product.
     public const int SEED_PROTEIN_UL = 1000;
+    // ...and cannot be sold either (the freezer clones them for nothing): a market-stage -999% feature. Vanilla clamps
+    // the market multiplier at zero, so it sells for nothing whatever markups stack on it.
+    public const string SEED_FEATURE_CATEGORY = "vce_seed_stock";
+    public const string SEED_FEATURE_ID = "vce_seed_stock_price";
+    public const int SEED_PRICE_MOD = -999;
 
     // Set by the fridge's freeze zone every tick it has power; a strain still marked at nightfall freezes.
     public const string FROZEN_MARK_TAG = "VCE_STRAIN_FREEZE_MARK_TAG";
@@ -335,6 +340,8 @@ public static class Strain
             {
                 EnsureIdentity(strain);
                 CountDownFreezeMark(strain);
+                // Seed strains cloned before the price feature existed, or loaded without it.
+                ApplySeedPrice(strain);
                 // Strains saved by 1.8.0 may still carry the MATERIAL type.
                 if (strain.IsGameItemType(MATERIAL_TYPE))
                 {
@@ -437,7 +444,46 @@ public static class Strain
         }
         StrainTraits.MarkSeedStock(strain, seedStock);
         ApplyContents(strain);
+        ApplySeedPrice(strain);
         return strain;
+    }
+
+    // Seed strains carry the -999% feature, other strains none (or a disabled one). Cheap when nothing changes, as it
+    // runs every second for every strain.
+    public static void ApplySeedPrice(GameItem strain)
+    {
+        if (strain == null)
+        {
+            return;
+        }
+        ItemFeature feature = strain.FindItemFeatureByCategory(SEED_FEATURE_CATEGORY);
+        if (!StrainTraits.IsSeedStock(strain))
+        {
+            if (feature != null && !feature.isDisabled)
+            {
+                feature.isDisabled = true;
+                feature.SetPreExposedValueMod(0);
+            }
+            return;
+        }
+        if (feature != null && !feature.isDisabled && feature.GetCurrentValueMod() == SEED_PRICE_MOD)
+        {
+            return;
+        }
+        if (feature == null)
+        {
+            feature = new ItemFeature(ItemFeature.FeatureType.Special);
+            feature.identifier = SEED_FEATURE_ID;
+            feature.category = SEED_FEATURE_CATEGORY;
+            feature.valueStage = ItemFeature.ValueStage.Market;
+            feature.isFeatureMatch = true;
+            strain.AddItemFeature(feature);
+        }
+        feature.isDisabled = false;
+        string display = Text.Get("strain_seed_feature");
+        feature.SetPublicDisplay(display);
+        feature.SetActualDisplay(display);
+        feature.SetPreExposedValueMod(SEED_PRICE_MOD);
     }
 
     // ---- freezing and inoculating ---------------------------------------------------------------------------------
@@ -651,6 +697,11 @@ public static class Strain
 [HarmonyPatch(typeof(MachineFridge), "MayZoneAcceptItem")]
 public static class StrainFridgeAcceptPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem item, ref bool __result)
     {
         try
@@ -671,6 +722,11 @@ public static class StrainFridgeAcceptPatch
 [HarmonyPatch(typeof(MachineFridge), "CoolZoneContainers")]
 public static class StrainFridgePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameGridInventory zone, double targetTemp)
     {
         try

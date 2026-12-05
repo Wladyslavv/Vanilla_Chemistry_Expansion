@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using UnityEngine;
+using UnityEngine.Localization.Settings;
 
 public class DreamToxinMod : IMod
 {
@@ -19,6 +20,7 @@ public class DreamToxinMod : IMod
     public void Init(ModManifest manifest)
     {
         Log.Info("init " + manifest.ID + " v" + manifest.ModVersion);
+        DeferredPatches.Schedule();
     }
 
     public void OnEnable()
@@ -37,6 +39,10 @@ public class DreamToxinMod : IMod
         PuBattery.Enable();
         Strain.Enable();
         Fermenter.Enable();
+        ArtificialMeat.Enable();
+        IsotopeSeparator.Enable();
+        AssemblyBench.Enable();
+        RevRadical.Enable();
         FilterResidue.Enable();
         RatMedication.Enable();
         PortraitPreview.Enable();
@@ -66,6 +72,7 @@ public class DreamToxinMod : IMod
         ModHook.OnGameLoadedInit += RefreshLocalizedNames;
         ModHook.OnGameLoadedLate += ToxinSprite.FixLoadedItems;
         ModHook.OnGameLoadedLate += OreItems.FixLoadedItems;
+        ModHook.OnGameLoadedLate += WaterConditionSaveRepair.FixLoadedItems;
         try
         {
             // "Modding" is one of the debug panel's fixed categories; unknown ones fall back to "Special".
@@ -86,12 +93,14 @@ public class DreamToxinMod : IMod
 
     public void OnDisable()
     {
+        DeferredPatches.Cancel();
         ModHook.OnModItemDirectoryInit -= OnItemDirectoryInit;
         ModHook.OnModAssetsLoaded -= OnModAssetsLoaded;
         ModHook.OnNewGameStarted -= OnNewGameStarted;
         ModHook.OnGameLoadedInit -= RefreshLocalizedNames;
         ModHook.OnGameLoadedLate -= ToxinSprite.FixLoadedItems;
         ModHook.OnGameLoadedLate -= OreItems.FixLoadedItems;
+        ModHook.OnGameLoadedLate -= WaterConditionSaveRepair.FixLoadedItems;
         Content.Unregister();
         StarchGenesSetup.Disable();
         IndustrialAlcohol.Disable();
@@ -102,6 +111,10 @@ public class DreamToxinMod : IMod
         PuBattery.Disable();
         Strain.Disable();
         Fermenter.Disable();
+        ArtificialMeat.Disable();
+        IsotopeSeparator.Disable();
+        AssemblyBench.Disable();
+        RevRadical.Disable();
         FilterResidue.Disable();
         RatMedication.Disable();
         PortraitPreview.Disable();
@@ -162,6 +175,11 @@ public class DreamToxinMod : IMod
             PuBattery.AddItems(directory);
             Strain.AddItems(directory);
             Fermenter.AddItems(directory);
+            ArtificialMeat.AddItems(directory);
+            IsotopeSeparator.AddItems(directory);
+            AssemblyBench.AddItems(directory);
+            UraniumOre.AddItems(directory);
+            RevRadical.AddItems(directory);
             Antibiotics.AddItems(directory);
             CartelNetwork.AddItems(directory);
             directory.Add(GuideBook.ITEM_ID, GuideBook.CreateItem);
@@ -171,7 +189,11 @@ public class DreamToxinMod : IMod
             {
                 directory.Add(note.ItemId, note.Create);
             }
-            Log.Info("registered " + ToxinProduct.ITEM_ID + " and " + Notes.All.Length + " notes");
+            foreach (HandNote note in Notes.DeviceNotes)
+            {
+                directory.Add(note.ItemId, note.Create);
+            }
+            Log.Info("registered " + ToxinProduct.ITEM_ID + " and " + (Notes.All.Length + Notes.DeviceNotes.Length) + " notes");
         }
         catch (Exception e)
         {
@@ -190,6 +212,7 @@ public class DreamToxinMod : IMod
         RefreshLocalizedNames();
         GuideBook.Register();
         CartelNote.Register();
+        RevRadicalCard.Register();
     }
 
     private static void OnNewGameStarted(string scenarioId)
@@ -214,51 +237,162 @@ public class DreamToxinMod : IMod
         Lantern.RefreshNames();
         SaltOre.RefreshNames();
         Antibiotics.RefreshNames();
+        ArtificialMeat.RefreshNames();
+        IsotopeSeparator.RefreshNames();
     }
 }
 
-// Patches on methods of ItemFeatureList and ChemFinisherRecipe are not installed with the rest at load; they are
-// installed here, once the game language is set.
-// Why: installing a patch makes Mono resolve the patched method (GetFunctionPointer), which runs the static
-// initializer of the method's own class. Both classes translate texts there, synchronously (ItemFeatureList's
-// CategoryNames, ChemFinisherRecipe's InitRecipes). At load the localization system may not be initialized yet: then
-// Unity throws "Attempting to use an invalid operation handle" and the game's localization stays broken, the whole
-// game stuck in English. It only happens sometimes, depending on how far localization got (a player's log showed it
-// on CartelDistrustLowPatch).
-// How: plain Harmony, no reflection. Each of these patch classes keeps its [HarmonyPatch] attribute and has a
-// Prepare() that returns Ready; Harmony asks Prepare before it touches the target, so the loader's PatchAll skips
-// them. Apply then sets Ready and has Harmony process each class. Same Harmony ID as the loader's ("mod." + mod ID), so
-// unloading the mod removes these patches too.
+// No patch of this mod is installed by the loader at load: every patch class has a Prepare() that returns
+// DeferredPatches.Ready, so the loader's PatchAll skips them all, and they are installed here once the game's
+// localization is initialized. A new patch class needs the same Prepare (or "DeferredPatches.Ready && ..." when it
+// has its own condition). docs/MOD_GUIDE.md, "本地化与静态初始化", has the history and the rules.
+// Why: installing a patch makes Mono compile the patched method (GetFunctionPointer), and compiling runs the static
+// initializers of the method's own class and of the classes it reads. Many vanilla classes translate texts there and
+// cache them (Liquid, WaterFeatureHelper, ItemFeatureList, ChemFinisherRecipe, ItemConditionList...). Mods load very
+// early; on some machines the localization system is still initializing then, Unity throws "Attempting to use an
+// invalid operation handle", the static initializer fails for good and the game's localization stays broken for the
+// session.
+// When: on the first frame (Runner.Update) at which LocalizationSettings.InitializationOperation is done, and never
+// from inside anyone else's call. 1.11.1 after the Dec 2026 fix installed from the operation's Completed callback, but
+// Unity runs that callback synchronously inside whatever call first waits for localization, often a vanilla static
+// initializer (WaterFeatureHelper's, translating its water labels): installing there made ItemConditionList read
+// WaterFeatureHelper's labels before they were assigned, every water condition got a null identifier and the Chem
+// Scanner threw on every container. An Update tick is always at the top of the stack. Content.EnsureRegistered (first
+// item directory init or new game) calls Apply too, as a fallback. Cancel (from OnDisable) drops a pending install, so
+// a mod stopped before localization was ready does not patch the game afterwards.
+// How: plain Harmony. Apply sets Ready and has Harmony process every type of this assembly in the order the loader's
+// PatchAll would have, one class at a time, so a failing patch is logged and the others still go in. Same Harmony ID
+// as the loader's ("mod." + mod ID), so unloading the mod removes these patches too. Afterwards VanillaTextRepair
+// checks the cached vanilla texts this mod depends on and repairs them.
 public static class DeferredPatches
 {
     public static bool Ready { get; private set; }
 
-    public static void Apply()
+    private static GameObject runner;
+    private static bool cancelled;
+
+    public static void Schedule()
     {
-        if (Ready)
+        cancelled = false;
+        if (Ready || runner != null)
+        {
+            return;
+        }
+        try
+        {
+            runner = new GameObject("VanillaChemExt.DeferredPatches");
+            UnityEngine.Object.DontDestroyOnLoad(runner);
+            runner.AddComponent<Runner>();
+        }
+        catch (Exception e)
+        {
+            // Left to the fallback in Content.EnsureRegistered.
+            runner = null;
+            Log.Error("could not start waiting for localization", e);
+        }
+    }
+
+    public static void Cancel()
+    {
+        cancelled = true;
+        StopRunner();
+    }
+
+    private static void StopRunner()
+    {
+        if (runner != null)
+        {
+            UnityEngine.Object.Destroy(runner);
+            runner = null;
+        }
+    }
+
+    public class Runner : MonoBehaviour
+    {
+        private int frames;
+
+        private void Update()
+        {
+            frames++;
+            bool done;
+            try
+            {
+                done = LocalizationSettings.InitializationOperation.IsDone;
+            }
+            catch (Exception e)
+            {
+                Log.Error("could not read the localization initialization; patches wait for the item directory", e);
+                StopRunner();
+                return;
+            }
+            if (!done)
+            {
+                return;
+            }
+            StopRunner();
+            Apply("localization initialized, frame " + frames);
+        }
+    }
+
+    public static void Apply(string trigger)
+    {
+        if (Ready || cancelled)
         {
             return;
         }
         Ready = true;
+        StopRunner();
+        LocalizationProbe.Report();
         Harmony harmony = new Harmony("mod." + DreamToxinMod.MOD_ID);
-        Patch(harmony, typeof(CartelDistrustLowPatch));
-        Patch(harmony, typeof(CartelDistrustMidPatch));
-        Patch(harmony, typeof(CartelDistrustHighPatch));
-        Patch(harmony, typeof(CartelDistrustCriticalPatch));
-        Patch(harmony, typeof(AmpouleRecipePatch));
-        Patch(harmony, typeof(CephPipettePatch));
+        int classes = 0;
+        int failed = 0;
+        foreach (Type type in AccessTools.GetTypesFromAssembly(typeof(DreamToxinMod).Assembly))
+        {
+            try
+            {
+                List<System.Reflection.MethodInfo> replacements = harmony.CreateClassProcessor(type).Patch();
+                if (replacements != null && replacements.Count > 0)
+                {
+                    classes++;
+                }
+            }
+            catch (Exception e)
+            {
+                failed++;
+                Log.Error("patch " + type.Name + " failed", e);
+            }
+        }
+        int methods = 0;
+        foreach (System.Reflection.MethodBase method in harmony.GetPatchedMethods())
+        {
+            methods++;
+        }
+        Log.Info("deferred patches installed (" + trigger + "): " + classes + " patch classes, " + methods
+            + " methods" + (failed > 0 ? ", " + failed + " failed" : ""));
+        VanillaTextRepair.CheckWaterConditions("after patches");
     }
+}
 
-    private static void Patch(Harmony harmony, Type patchClass)
+// Tells in Player.log whether the game's localization already works when this mod installs its patches. If it throws,
+// something earlier (the game, or another mod that translated while localization was initializing) broke it for the
+// session; the errors that follow anywhere are not this mod's, and the first such error in the log names the culprit.
+public static class LocalizationProbe
+{
+    public static void Report()
     {
         try
         {
-            harmony.CreateClassProcessor(patchClass).Patch();
-            Log.Info("deferred patch installed: " + patchClass.Name);
+            string text = LocalizationSettings.StringDatabase.GetLocalizedString("Mechanic", "mech_condition_pure_water");
+            if (string.IsNullOrEmpty(text))
+            {
+                Log.Info("localization check: the game returned no text for a vanilla key");
+            }
         }
         catch (Exception e)
         {
-            Log.Error("deferred patch " + patchClass.Name + " failed", e);
+            Log.Error("localization check: the game's localization was already broken before this mod installed its"
+                + " patches (the game or a mod loaded earlier translated while it was initializing; see the first"
+                + " 'invalid operation handle' error in this log)", e);
         }
     }
 }
@@ -278,7 +412,7 @@ public static class Content
             return;
         }
         Registered = true;
-        DeferredPatches.Apply();
+        DeferredPatches.Apply(trigger);
         try
         {
             ToxinLiquid.Register();
@@ -290,9 +424,12 @@ public static class Content
             Lantern.Register();
             SaltOre.Register();
             Antibiotics.Register();
+            ArtificialMeat.Register();
+            IsotopeSeparator.Register();
             DreamToxinMod.RefreshLocalizedNames();
             GuideBook.Register();
             CartelNote.Register();
+        RevRadicalCard.Register();
             Log.Info("content registered on " + trigger);
         }
         catch (Exception e)
@@ -422,16 +559,23 @@ public static class ToxinReaction
         {
             return 0;
         }
+        // The fridge's chill mark counts down every tick of a non-empty container, whatever it holds.
+        bool chilled = ConsumeChillTick(container);
+        int dream = Get(container, "dream_cap_extract");
+        int nightmare = Get(container, "nightmare_extract");
+        int toxin = Get(container, ToxinLiquid.ID);
+        // Neither toxin to spoil nor both extracts to react: nothing below can happen. Checked before the total
+        // volume, which reads every liquid; this runs for every container every second, all night long.
+        if (toxin <= 0 && (dream <= 0 || nightmare <= 0))
+        {
+            return 0;
+        }
         int total = WaterHelper.GetTotalVolume(container);
         if (total <= 0)
         {
             return 0;
         }
-        bool chilled = ConsumeChillTick(container);
         double temp = container.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble();
-        int dream = Get(container, "dream_cap_extract");
-        int nightmare = Get(container, "nightmare_extract");
-        int toxin = Get(container, ToxinLiquid.ID);
         int acid = Get(container, "acid");
         double acidPercent = acid * 100.0 / total;
 
@@ -617,6 +761,11 @@ public static class ToxinProduct
 [HarmonyPatch(typeof(ChemicalHelper), "HandleTemperatureReaction")]
 public static class TemperatureReactionPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem container)
     {
         try
@@ -638,6 +787,11 @@ public static class TemperatureReactionPatch
 [HarmonyPatch(typeof(MachineFridge), "CoolZoneContainers")]
 public static class FridgeChillPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     // Only called while the fridge has power; the chill zone targets 3 C, the freezer -18 C.
     private static void Postfix(GameGridInventory zone, double targetTemp)
     {
@@ -673,6 +827,11 @@ public static class FridgeChillPatch
 [HarmonyPatch(typeof(ChemicalProductHelper), "GradeProduct")]
 public static class GradeProductPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem item)
     {
         try
@@ -942,7 +1101,48 @@ public static class Notes
         }
     };
 
-    public static readonly HandNote[] All = new HandNote[] { ToxinFormula, OreNotes, WineMaking, WineSelling, BeerBrewing, BeerTable, Reprocessing, CrackineNotes, LanternNotes, ElectrolysisNotes, AntibioticNotes, ExplosivesNotes };
+    // Cultured meat (ArtificialMeat.cs, docs/ARTIFICIAL_MEAT_DESIGN.md).
+    public static readonly HandNote ArtificialMeatNotes = new HandNote
+    {
+        ItemId = "vce.artificial_meat_notes",
+        Tag = "VCE_ARTIFICIAL_MEAT_NOTES_TAG",
+        NameKey = "artificial_meat_notes_name",
+        TitleKey = "artificial_meat_notes_name",
+        LineKeys = new string[] { "meat_notes_1", "meat_notes_2", "meat_notes_3", "meat_notes_4", "meat_notes_5", "meat_notes_6" }
+    };
+
+    public static readonly HandNote[] All = new HandNote[] { ToxinFormula, OreNotes, WineMaking, WineSelling, BeerBrewing, BeerTable, Reprocessing, CrackineNotes, LanternNotes, ElectrolysisNotes, AntibioticNotes, ExplosivesNotes, ArtificialMeatNotes };
+
+    // Sequential standalone notes for the three assembly bench configurations (given in order: 1 -> 2 -> 3).
+    // Kept outside Notes.All so they stay standalone handnotes rather than handbook chapters.
+    public static readonly HandNote GunDeviceNotes = new HandNote
+    {
+        ItemId = "vce.gun_device_notes",
+        Tag = "VCE_GUN_DEVICE_NOTES_TAG",
+        NameKey = "gun_notes_name",
+        TitleKey = "gun_notes_name",
+        LineKeys = new string[] { "gun_notes_1", "gun_notes_2", "gun_notes_3", "gun_notes_4", "gun_notes_5", "gun_notes_6" }
+    };
+
+    public static readonly HandNote ImplosionDeviceNotes = new HandNote
+    {
+        ItemId = "vce.implosion_device_notes",
+        Tag = "VCE_IMPLOSION_DEVICE_NOTES_TAG",
+        NameKey = "imp_notes_name",
+        TitleKey = "imp_notes_name",
+        LineKeys = new string[] { "imp_notes_1", "imp_notes_2", "imp_notes_3", "imp_notes_4", "imp_notes_5" }
+    };
+
+    public static readonly HandNote ThermoDeviceNotes = new HandNote
+    {
+        ItemId = "vce.thermo_device_notes",
+        Tag = "VCE_THERMO_DEVICE_NOTES_TAG",
+        NameKey = "tu_notes_name",
+        TitleKey = "tu_notes_name",
+        LineKeys = new string[] { "tu_notes_1", "tu_notes_2", "tu_notes_3", "tu_notes_4", "tu_notes_5" }
+    };
+
+    public static readonly HandNote[] DeviceNotes = new HandNote[] { GunDeviceNotes, ImplosionDeviceNotes, ThermoDeviceNotes };
 }
 
 public static class DebugKit

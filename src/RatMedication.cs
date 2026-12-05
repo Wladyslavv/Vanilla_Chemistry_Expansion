@@ -222,6 +222,11 @@ public static class RatMedication
 [HarmonyPatch(typeof(MachineFeedDispenser), "CreateFeedDispenser")]
 public static class RatMedicationDispenserPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem __result)
     {
         try
@@ -262,6 +267,11 @@ public static class RatMedicationDispenserPatch
 [HarmonyPatch(typeof(MachineFeedDispenser), "TryBlendItem")]
 public static class RatMedicationBlendPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool Prefix(GameItem machine, GameItem foodItem, ref bool __result)
     {
         if (!Antibiotics.IsTablet(foodItem))
@@ -285,6 +295,11 @@ public static class RatMedicationBlendPatch
 [HarmonyPatch(typeof(HusbandryHelper), "HandleDisease")]
 public static class RatMedicationCurePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Prefix(GameItem item)
     {
         try

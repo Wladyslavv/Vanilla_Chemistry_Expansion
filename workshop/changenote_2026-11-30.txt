@@ -1,0 +1,11 @@
+2026/11/30 update:
+1. New: cultured meat. You can now grow raw meat from protein and fat.
+2. The Advanced Chemistry Handbook now has hyperlinks: jump to the page of a mod product, and back to the page you were reading.
+3. Fixed the stutter in the overnight calculation and when the Peer scans the contraband pool; the time taken should now be close to vanilla.
+4. Everything the Peer sells now carries a 15% supplier markup, plus the item's contraband markup.
+
+2026/11/30更新：
+1.新增了人造肉，现在你可以使用蛋白质+油脂培养大肉了。
+2.为进阶化学手册增加了超链接，现在你可以跳转到对应mod产物的页面，并跳回正在浏览的页面。
+3.修正了过夜结算和同行遍历违禁品商品池的卡顿，现在时间消耗应该和原版类似了。
+4.同行现在售卖的东西加了 15% 的供货商加价，并且加上对应商品的违禁品加价。

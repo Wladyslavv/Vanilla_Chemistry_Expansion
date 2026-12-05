@@ -235,6 +235,15 @@ public static class ShowcaseKit
             }
             Put(grid, f, running == 1 ? "fermenter (running)" : "fermenter");
         }
+        // Growing artificial meat: a full cryovial in storage 3.
+        GameItem meatFermenter = Item(Fermenter.ITEM_ID);
+        if (meatFermenter != null)
+        {
+            meatFermenter.EnableTag(Fermenter.STOCKED_TAG, true);
+            Slot(meatFermenter, 3, ArtificialMeat.Vial(ArtificialMeat.VIAL_CAPACITY_ML * 1000, true));
+            Fermenter.ApplySprite(meatFermenter);
+        }
+        Put(grid, meatFermenter, "fermenter (artificial meat)");
 
         Put(grid, Item(Hplc.ITEM_ID), "HPLC");
         Put(grid, Item(ReloadingPress.ITEM_ID), "reloading press");
@@ -353,6 +362,11 @@ public static class ShowcaseKit
 
         Put(grid, Strain.Spawn(true, null, false), "strain");
         Put(grid, Item(Strain.FROZEN_ID), "frozen strain");
+        Put(grid, Item(ArtificialMeat.MEAT_ID), "artificial meat");
+        foreach (int ul in new int[] { 0, 5000, 12500, 25000 })
+        {
+            Put(grid, ArtificialMeat.Vial(ul, true), "cryovial " + ul + " uL");
+        }
         Put(grid, Item(SaltOre.ITEM_ID), "rock salt ore");
         foreach (string id in new string[] { "vce_nitrocellulose_s", "vce_nitrocellulose", "vce_nitrocellulose_l" })
         {

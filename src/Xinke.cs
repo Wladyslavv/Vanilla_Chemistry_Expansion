@@ -414,6 +414,11 @@ public static class Xinke
 [HarmonyPatch(typeof(RenderHandler), "TryLoadFromAtlas")]
 public static class PlantRipeningSpritePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool Prefix(string name, ref Sprite __result)
     {
         if (name == null || (!name.StartsWith(Xinke.GROWING_PREFIX) && !name.StartsWith(Lantern.GROWING_PREFIX)))
@@ -434,6 +439,11 @@ public static class PlantRipeningSpritePatch
 [HarmonyPatch(typeof(RenderHandler), "LoadFromAtlas")]
 public static class XinkeMachineSpritePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool Prefix(string name, ref Sprite __result)
     {
         if (name == null || !name.StartsWith(Xinke.GROWING_PREFIX))
@@ -491,6 +501,11 @@ public static class XinkeRetiredFarmerPatch
 [HarmonyPatch(typeof(StoreClientListCartel), "CreateShadyFarmer")]
 public static class XinkeShadyFarmerPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(StoreClient __result)
     {
         XinkeRetiredFarmerPatch.AppendToStock(__result, Xinke.OfferLeaves, "shady farmer");

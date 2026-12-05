@@ -198,6 +198,11 @@ public static class Nitrocellulose
 [HarmonyPatch(typeof(HydroponicDirectory), "KottonPlant")]
 public static class NitrocelluloseFiberPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem __result)
     {
         try
@@ -226,6 +231,11 @@ public static class NitrocelluloseFiberPatch
 [HarmonyPatch(typeof(WaterHelper), "InitLiquidContainerItem")]
 public static class NitrocelluloseContainerPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem item)
     {
         try

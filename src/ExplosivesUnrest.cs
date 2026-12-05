@@ -113,6 +113,11 @@ public static class ExplosivesUnrest
 [HarmonyPatch(typeof(SoldItem), "TrackItem")]
 public static class ExplosivesUnrestSalePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem gameItem, StoreClient storeClient)
     {
         try

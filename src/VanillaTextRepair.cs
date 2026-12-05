@@ -188,6 +188,7 @@ public static class VanillaTextRepair
         }
         Log.Info("re-translated vanilla texts: " + liquids + " liquid names, " + water + " water labels, " + categories
             + " categories, " + recipes + " finisher recipes, " + effects + " module effects");
+        CheckWaterConditions("after re-translation");
     }
 
     private static int RepairWater()
@@ -239,21 +240,66 @@ public static class VanillaTextRepair
         {
             WaterFeatureHelper.WATER_DISPLAY[i] = fresh[i];
         }
-        // The water purity conditions use the label as their identifier; match them by the old label.
-        foreach (ItemCondition condition in ItemConditionList.conditionWaterPurity)
+        // The water purity conditions use the label as their identifier. Set them by position (conditionWaterPurity
+        // has WATER_DISPLAY's order) rather than by matching the old label: an identifier can also be null (see
+        // CheckWaterConditions), and then no label matches it.
+        List<ItemCondition> conditions = ItemConditionList.conditionWaterPurity;
+        for (int i = 0; i < fresh.Length && i < conditions.Count; i++)
         {
-            if (condition == null)
+            if (conditions[i] != null)
             {
-                continue;
-            }
-            int index = Array.IndexOf(old, condition.identifier);
-            if (index >= 0)
-            {
-                condition.identifier = fresh[index];
-                condition.display = fresh[index];
+                conditions[i].identifier = fresh[i];
+                conditions[i].display = fresh[i];
             }
         }
         return changed;
+    }
+
+    // Makes every water purity condition's identifier match its label in WaterFeatureHelper.WATER_DISPLAY again, by
+    // position, and fills in a missing display. Vanilla builds the conditions in ItemConditionList's static initializer
+    // from WaterFeatureHelper's labels; if that initializer runs while WaterFeatureHelper's own is still under way on the
+    // same thread (one static initializer reaching the other through a nested call, as 1.11.1's patch install from a
+    // localization callback did), it reads the labels before they are assigned and every identifier is null: the Chem
+    // Scanner then throws on every container (ItemFeature.IsFeatureMatch). Run after the patches go in and after every
+    // re-translation; it logs one line, "OK" or how many it repaired.
+    public static int CheckWaterConditions(string stage)
+    {
+        int repaired = 0;
+        try
+        {
+            List<ItemCondition> conditions = ItemConditionList.conditionWaterPurity;
+            string[] labels = WaterFeatureHelper.WATER_DISPLAY;
+            for (int i = 0; i < conditions.Count && i < labels.Length && i < WaterKeys.Length; i++)
+            {
+                ItemCondition condition = conditions[i];
+                string label = !string.IsNullOrEmpty(labels[i]) ? labels[i] : Translate(WaterKeys[i]);
+                if (condition == null || string.IsNullOrEmpty(label))
+                {
+                    continue;
+                }
+                bool fixedOne = false;
+                if (condition.identifier != label)
+                {
+                    condition.identifier = label;
+                    fixedOne = true;
+                }
+                if (string.IsNullOrEmpty(condition.display))
+                {
+                    condition.display = label;
+                    fixedOne = true;
+                }
+                if (fixedOne)
+                {
+                    repaired++;
+                }
+            }
+            Log.Info("water conditions check (" + stage + "): " + (repaired == 0 ? "OK" : repaired + " of 6 repaired"));
+        }
+        catch (Exception e)
+        {
+            Log.Error("checking the water conditions failed", e);
+        }
+        return repaired;
     }
 
     // The translation in the current game language, or null when it is missing (the key comes back).
@@ -284,6 +330,11 @@ public static class VanillaTextRepair
 [HarmonyPatch(typeof(WaterFeatureHelper), "GetCurrentWaterDisplay")]
 public static class WaterLabelRemapPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     [HarmonyPriority(Priority.Last)]
     private static void Postfix(ref string __result)
     {
@@ -309,5 +360,81 @@ public static class WaterLabelRemapPatch
         {
             Log.Error("mapping a stale water label failed", e);
         }
+    }
+}
+
+// Saved liquid containers whose water purity feature lost its conditions. The game saves a feature's conditions by
+// value, so containers made or saved while the water conditions had null identifiers (1.11.1 with the localization
+// callback install, see CheckWaterConditions) keep those broken copies, and the Chem Scanner throws on them even once
+// the conditions are fine again. After a save is loaded, a broken condition is replaced by vanilla's condition of the
+// same purity tier (customValue, e.g. 9990 for pure water); the label the player put on keeps its tier the same way.
+// A condition without a usable tier falls back to the container's actual purity (or, for the label, to the real one).
+public static class WaterConditionSaveRepair
+{
+    private const string CATEGORY = "CATEGORY_WATER_PURITY";
+
+    public static void FixLoadedItems()
+    {
+        try
+        {
+            int repaired = 0;
+            foreach (GameItem item in EmporiumEntry.Instance.GetAllItems())
+            {
+                if (item == null || !item.IsTag("LIQUID_CONTAINER_TAG") || item.IsTag("WINE_CONTAINER_TAG"))
+                {
+                    continue;
+                }
+                ItemFeature feature = item.FindItemFeatureByCategory(CATEGORY);
+                if (feature == null || !feature.useCondition)
+                {
+                    continue;
+                }
+                bool realBroken = IsBroken(feature.realCondition);
+                bool fakeBroken = IsBroken(feature.fakeCondition);
+                if (!realBroken && !fakeBroken)
+                {
+                    continue;
+                }
+                if (realBroken)
+                {
+                    feature.realCondition = SameTier(feature.realCondition)
+                        ?? WaterFeatureHelper.GetConditionFromPurity(WaterHelper.GetWaterPurity(item));
+                }
+                if (fakeBroken)
+                {
+                    feature.fakeCondition = SameTier(feature.fakeCondition) ?? feature.realCondition;
+                }
+                repaired++;
+            }
+            if (repaired > 0)
+            {
+                Log.Info("repaired the water purity conditions of " + repaired + " saved liquid containers");
+            }
+        }
+        catch (Exception e)
+        {
+            Log.Error("repairing saved water purity conditions failed", e);
+        }
+    }
+
+    private static bool IsBroken(ItemCondition condition)
+    {
+        return condition == null || string.IsNullOrEmpty(condition.identifier);
+    }
+
+    private static ItemCondition SameTier(ItemCondition broken)
+    {
+        if (broken == null)
+        {
+            return null;
+        }
+        foreach (ItemCondition condition in ItemConditionList.conditionWaterPurity)
+        {
+            if (condition != null && condition.customValue == broken.customValue)
+            {
+                return condition;
+            }
+        }
+        return null;
     }
 }

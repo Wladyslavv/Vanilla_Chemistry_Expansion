@@ -84,11 +84,11 @@ public static class OreItems
     // typical values (so scanners show something sensible); the actual mix is rolled when the blender crushes one.
     private static readonly object[][] COMPOSITION = new object[][]
     {
-        new object[] { OreLiquids.CALCITE, 12.0, 9.0, 15.0 },
-        new object[] { OreLiquids.QUARTZ, 14.0, 11.0, 17.0 },
-        new object[] { "mineral", 6.0, 4.0, 8.0 },
-        new object[] { "heavy_metal", 4.0, 2.5, 5.5 },
-        new object[] { "physical_contaminant", 4.0, 2.0, 6.0 }
+        new object[] { OreLiquids.CALCITE, 60.0, 45.0, 75.0 },
+        new object[] { OreLiquids.QUARTZ, 70.0, 55.0, 85.0 },
+        new object[] { "mineral", 30.0, 20.0, 40.0 },
+        new object[] { "heavy_metal", 20.0, 12.5, 27.5 },
+        new object[] { "physical_contaminant", 20.0, 10.0, 30.0 }
     };
 
     private static readonly Random random = new Random();
@@ -127,24 +127,34 @@ public static class OreItems
         return loss <= 0 || BlenderModules(ore) >= REQUIRED_BLENDER_MODULES;
     }
 
-    // Ores already in a save from before the mod was installed never went through the MetalOre patch, so they
-    // were not blendable at all and the blender silently skipped them.
+    // Ores already in a save from before the mod was installed (or before a balance change) keep stale
+    // tags/quantities; refresh every loaded metal ore and salt ore to the current composition.
     public static void FixLoadedItems()
     {
         try
         {
-            int count = 0;
+            int metalCount = 0;
+            int saltCount = 0;
             foreach (GameItem item in EmporiumEntry.Instance.GetAllItems())
             {
-                if (item != null && item.identifier == ORE_ID && !item.IsTag("BLENDABLE_TAG"))
+                if (item == null)
+                {
+                    continue;
+                }
+                if (item.identifier == ORE_ID)
                 {
                     InitOre(item);
-                    count++;
+                    metalCount++;
+                }
+                else if (item.identifier == SaltOre.ITEM_ID)
+                {
+                    SaltOre.ApplyContents(item);
+                    saltCount++;
                 }
             }
-            if (count > 0)
+            if (metalCount > 0 || saltCount > 0)
             {
-                Log.Info("made " + count + " saved metal ore(s) crushable");
+                Log.Info("refreshed saved ore contents: " + metalCount + " metal ore(s), " + saltCount + " salt ore(s)");
             }
         }
         catch (Exception e)
@@ -179,6 +189,11 @@ public static class OreItems
 [HarmonyPatch(typeof(MaterialDirectory), "MetalOre")]
 public static class MetalOrePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem __result)
     {
         try
@@ -198,6 +213,11 @@ public static class MetalOrePatch
 [HarmonyPatch(typeof(ChemicalHelper), "BlendInto")]
 public static class BlendOrePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     // Ore is only crushed by a blender carrying all four chem modules; otherwise it stays in the input grid.
     // Each crushed ore gets its own randomly rolled composition.
     private static bool Prefix(GameItem chemicalItem, int loss)
@@ -306,8 +326,14 @@ public static class OreReactions
     // calcium carbonate; heavy metal settles out as hydroxide on its own.
     private static int PurifyBase(GameItem c, double temp)
     {
-        int total = WaterHelper.GetTotalVolume(c);
+        // No base, no strong base: checked before the total volume, which reads every liquid (this runs for every
+        // container every second).
         int baseAmount = Get(c, "base");
+        if (baseAmount <= 0)
+        {
+            return 0;
+        }
+        int total = WaterHelper.GetTotalVolume(c);
         if (total <= 0 || baseAmount * 100.0 / total < STRONG_BASE_PERCENT)
         {
             return 0;
@@ -340,8 +366,13 @@ public static class OreReactions
     // frozen acid crystallizes, leaving heavy metal (and an equal amount of acid) in the mother liquor.
     private static int PurifyAcid(GameItem c, double temp, bool frozen)
     {
-        int total = WaterHelper.GetTotalVolume(c);
+        // No acid, no strong acid: checked before the total volume, as for the base.
         int acid = Get(c, "acid");
+        if (acid <= 0)
+        {
+            return 0;
+        }
+        int total = WaterHelper.GetTotalVolume(c);
         if (total <= 0 || acid * 100.0 / total < STRONG_ACID_PERCENT)
         {
             return 0;

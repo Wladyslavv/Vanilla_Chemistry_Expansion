@@ -341,6 +341,11 @@ public static class StrainMutation
 [HarmonyPatch(typeof(WaterHelper), "InitLiquidContainerItem")]
 public static class MutagenContainerPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem item)
     {
         try

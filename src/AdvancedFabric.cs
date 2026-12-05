@@ -82,6 +82,11 @@ public static class AdvancedFabric
     new Type[] { typeof(GameItem), typeof(bool), typeof(bool), typeof(bool), typeof(int) })]
 public static class AdvancedFabricSalePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool adding;
 
     private static void Postfix(PlayerStore __instance, GameItem gameItem, bool isOwend, bool isStolen, bool ignorePerk, int forcedHeat, bool __result)
@@ -110,6 +115,11 @@ public static class AdvancedFabricSalePatch
 [HarmonyPatch(typeof(PreBuiltItemHelper), "TryAdd")]
 public static class AdvancedFabricLootPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem crate, GameItem item)
     {
         if (crate == null || item == null || item.identifier != AdvancedFabric.WATER_FILTER_ID)

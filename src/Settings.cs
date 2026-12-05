@@ -28,6 +28,15 @@ public static class IaSettings
         get { return blendedWineDefaultGenuine != null && blendedWineDefaultGenuine.Value; }
     }
 
+    public const string HPLC_SECTION = "色谱仪 / HPLC";
+    private static ConfigEntry<int> hplcMethanolPercent;
+
+    // Methanol the HPLC uses up per mL of solute (Hplc.CostPerUl), as a percentage of the default. 0 makes it free.
+    public static int HplcMethanolPercent
+    {
+        get { return hplcMethanolPercent != null ? Math.Max(0, hplcMethanolPercent.Value) : 100; }
+    }
+
     public const string FILTER_SECTION = "过滤 / Filtering";
     private static ConfigEntry<bool> keepFilterResidue;
     private static ConfigEntry<int> advancedFabricRepair;
@@ -107,6 +116,9 @@ public static class IaSettings
                 () => IaText.Get("setting_wine_genuine"), () => IaText.Get("setting_wine_genuine_tooltip"), false);
             keepFilterResidue = config.Define("keep_filter_residue", true, FILTER_SECTION,
                 () => IaText.Get("setting_filter_residue"), () => IaText.Get("setting_filter_residue_tooltip"), false);
+            hplcMethanolPercent = config.Define("hplc_methanol_percent", 100, HPLC_SECTION,
+                () => IaText.Get("setting_hplc_methanol"), (int?)0, (int?)500,
+                () => IaText.Get("setting_hplc_methanol_tooltip"), false);
             // No min/max: the mod settings window draws a ranged number as a slider and an unranged one as a text
             // field, and this one is typed in. AdvancedFabricRepair clamps it instead.
             advancedFabricRepair = config.Define("advanced_fabric_repair", AdvancedFabric.DAILY_REPAIR, FILTER_SECTION,
@@ -124,6 +136,11 @@ public static class IaSettings
 [HarmonyPatch(typeof(MachineFridge), "CoolZoneContainers")]
 public static class FridgeCoolSpeedPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Prefix(ref double degreesPerSecond)
     {
         degreesPerSecond = degreesPerSecond * IaSettings.FridgeCoolPercent / 100.0;
@@ -135,6 +152,11 @@ public static class FridgeCoolSpeedPatch
 [HarmonyPatch(typeof(ChemicalHelper), "HandleBoilingReaction")]
 public static class BoilSpeedPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Prefix(GameItem container, out Dictionary<string, int> __state)
     {
         __state = null;

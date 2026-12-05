@@ -110,7 +110,7 @@ public static class OutOfStockSignPatch
     {
         private static bool Prepare()
         {
-            return SignPresent;
+            return DeferredPatches.Ready && SignPresent;
         }
 
         private static MethodBase TargetMethod()
@@ -142,7 +142,7 @@ public static class OutOfStockSignPatch
     {
         private static bool Prepare()
         {
-            return SignPresent;
+            return DeferredPatches.Ready && SignPresent;
         }
 
         private static MethodBase TargetMethod()
@@ -174,6 +174,11 @@ public static class OutOfStockSignPatch
     [HarmonyPatch(typeof(StoreClientManager), "AddClient")]
     public static class AddClientPatch
     {
+        private static bool Prepare()
+        {
+            return DeferredPatches.Ready;
+        }
+
         private static bool Prefix(StoreClient storeClient)
         {
             if (storeClient == null || !ShouldTurnAway(storeClient.identifier))

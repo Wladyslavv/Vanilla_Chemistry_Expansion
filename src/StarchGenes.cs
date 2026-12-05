@@ -223,6 +223,11 @@ public static class StarchGenes
 [HarmonyPatch(typeof(ChemicalCompositionHelper), "SetPotatoComposition")]
 public static class PotatoCompositionPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     public static void Postfix(GameItem item)
     {
         foreach (GeneSpec gene in StarchGenes.All)
@@ -236,6 +241,11 @@ public static class PotatoCompositionPatch
 [HarmonyPatch(typeof(PlantGeneticsHelper), "InitInnateTraits")]
 public static class InnateTraitsPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     public static void Postfix(GameItem seed, PlantDefinition plant)
     {
         if (seed != null && plant != null && plant.id == StarchGenes.NUTRIFRUIT_SEED_ID)

@@ -25,7 +25,9 @@ public static class Polarity
         { "nomore", 36 },
         // this mod
         { FlavorChemistry.ACETIC_ACID, 62 }, { FlavorChemistry.ETHYL_ACETATE, 51 }, { FlavorChemistry.TOLUENE, 26 },
-        { FlavorChemistry.NITRIC_ACID, 98 }, { FlavorChemistry.TNT, 40 }, { ToxinLiquid.ID, 55 },
+        { FlavorChemistry.NITRIC_ACID, 98 }, { FlavorChemistry.TNT, 40 }, { FlavorChemistry.UROTROPINE, 72 },
+        { FlavorChemistry.HMX, 58 }, { IsotopeSeparator.U235, 94 }, { IsotopeSeparator.U238, 94 },
+        { IsotopeSeparator.PU239, 96 }, { IsotopeSeparator.PU240, 96 }, { IsotopeSeparator.LID, 92 }, { ToxinLiquid.ID, 55 },
         { Xinke.ALKALOID_ID, 31 }, { Crackine.SALT_ID, 85 }, { Lantern.CAPSAICIN_ID, 22 }, { Lantern.ESTER_ID, 4 },
         { SaltOre.SALT_ID, 100 }, { Antibiotics.CEPH_ID, 98 }, { NcLiquids.PU_DISSOLVED, 96 },
         { NcLiquids.FISSION, 97 }, { NcLiquids.PU_EXTRACT, 10 }, { NcLiquids.PLUTONIUM, 96 },

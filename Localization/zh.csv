@@ -142,7 +142,7 @@ beer_split,倒出一罐啤酒，桶里还剩{0}毫升。
 beer_keg_tooltip_cold,温度 {0}°C，还剩 {1} 毫升：已冷藏，双击倒出一杯扎啤。
 beer_keg_tooltip_warm,温度 {0}°C，还剩 {1} 毫升：双击倒出一罐啤酒；冷藏到2-8°C后倒出的是扎啤。
 beer_notes_name,啤酒酿造笔记
-beer_1,"[[section:第1步：原料准备]]\n[[image:vanilla_chem_ext:blender_b|w=24|h=24|gap=6|float=left]]\n- 将液体容器接到搅拌机上\n- 加入600-750克营养果\n- 搅拌原料，制成营养果糊\n[[section:第2步：制取成品]]\n- 使上一步中获取的原料进行水解、中和\n- 上述步骤可参考《进阶化学手册-勾兑酒酿造笔记》中第2-3步\n- （可选）加入净水至1200毫升，以提供更好的酵母发酵环境\n- 加入一包酵母，等待两晚用以发酵，制取醪液（指含有酒精的发酵液）\n- 加入净水，使液体体积达到2000毫升\n[[text:注意：上述各步骤中，加入基础水能够制得普通啤酒，加入优质水/纯水能够制得上等啤酒|color=#3D823F|align=center]]"
+beer_1,"[[section:第1步：原料准备]]\n[[image:vanilla_chem_ext:blender_b|w=24|h=24|gap=6|float=left]]\n- 将液体容器接到搅拌机上\n- 加入营养果并搅拌，直到容器里有600-750毫升营养果糊（约3个普通营养果，或4个小营养果）\n[[section:第2步：制取成品]]\n- 使上一步中获取的原料进行水解、中和\n- 上述步骤可参考《进阶化学手册-勾兑酒酿造笔记》中第2-3步\n- （可选）加入净水至1200毫升，以提供更好的酵母发酵环境\n- 加入一包酵母，等待两晚用以发酵，制取醪液（指含有酒精的发酵液）\n- 加入净水，使液体体积达到2000毫升\n[[text:注意：上述各步骤中，加入基础水能够制得普通啤酒，加入优质水/纯水能够制得上等啤酒|color=#3D823F|align=center]]"
 beer_2,- 上等：酒精占总量5%-8%，活酵母0.1%-1%，糖不超过4%，蛋白质不超过1%；除水、酒精、酵母、糖、蛋白质以外的杂质不超过“水+杂质”的1%
 beer_3,- 普通：酒精8%-12%，活酵母低于0.1%或1%-2%，糖4%-8%，蛋白质1%-2%，杂质1%-2%；任一项超出就完全不能喝，甲醇超过总量0.1%也不能喝
 beer_4,"[[gap:-2]]\n[[section:第3步：成型封装]]\n[[image:vanilla_chem_ext:chem_finisher_b|w=24|h=24|gap=6|float=left]]\n- （必需）确保液体体积高于2000毫升，且必须含有酒精\n- 将容器放入化学制剂成型机\n- 选择“桶装啤酒”配方\n- 按下“输出”按钮"
@@ -242,7 +242,7 @@ electrolyzer_name,电解机
 electrolyzer_desc,电解食盐水，产出碱、氢气和氯气；产物 A 放液体容器时改为电解油脂，产出甲苯和氢气；原料栏空着时从空气里产出一氧化氮。需要电池组，每晚运行一次。
 electrolyzer_manual_name,电解机使用说明
 electrolyzer_manual_short,电解机附带的使用说明。
-electrolyzer_manual_flavor,1. 左边装电池组，每晚耗电 24。2. 盐水槽放装着食盐和水的容器。3. 产物 A 放空罐或氢气罐，产物 B 放空罐或氯气罐。4. 每晚电解 240 毫升食盐：每 1 毫升食盐耗 0.3 毫升水，生成 1 毫升碱（留在盐水容器里）、0.5 毫升氢气和 0.5 毫升氯气。缺盐、缺水、没电或气罐装满时停机。5. 可装通用模组：性能加快电解，效率省电，质量增减产物。6. 产物 A 放液体容器时改为电解油脂：每晚 240 毫升，每 1 毫升油脂生成 0.8 毫升甲苯（流进产物 A 的容器）和 0.5 毫升氢气（进产物 B 的空罐或氢气罐）。7. 原料栏右上角是一氧化氮开关，默认关闭，只在原料栏为空时起作用；电解盐水和油脂不受它影响。8. 开关打开（蓝色）、原料栏什么都不放时，机器从空气里产出一氧化氮：每晚 375 毫升，进产物 A 的空罐或一氧化氮罐。
+electrolyzer_manual_flavor,"一、左边装电池组，每晚耗电 24。\n二、盐水槽放装着食盐和水的容器。\n三、产物 A 放空罐或氢气罐，产物 B 放空罐或氯气罐。\n四、每晚电解 240 毫升食盐：每 1 毫升食盐耗 0.3 毫升水，生成 1 毫升碱（留在盐水容器里）、0.5 毫升氢气和 0.5 毫升氯气。缺盐、缺水、没电或气罐装满时停机。\n五、可装通用模组：性能加快电解，效率省电，质量增减产物。\n六、产物 A 放液体容器时改为电解油脂：每晚 240 毫升，每 1 毫升油脂生成 0.8 毫升甲苯（流进产物 A 的容器）和 0.5 毫升氢气（进产物 B 的空罐或氢气罐）。\n七、原料栏右上角是一氧化氮开关，默认关闭，只在原料栏为空时起作用；电解盐水和油脂不受它影响。\n八、开关打开（蓝色）、原料栏什么都不放时，机器从空气里产出一氧化氮：每晚 375 毫升，进产物 A 的空罐或一氧化氮罐。"
 electrolyzer_label_module,模组
 electrolyzer_label_container,原料
 electrolyzer_label_products,产物 A / B
@@ -264,7 +264,7 @@ electrolysis_3,"[[section:第3步：混气]]\n- 移动氢气罐到氯气罐上�
 electrolysis_4,"[[section:第4步：制备氯化氢]]\n[[image:vanilla_chem_ext:heating_plate_b|w=24|h=24|gap=6|float=left]]\n- 取下上一步使用的混合气罐\n- 将其放入加热板\n- 加热至 120°C 以上，氢气和氯气将按 1:1 燃烧成两倍体积的氯化氢"
 electrolysis_5,"[[section:第5步：溶解制备浓酸/稀酸]]\n- 移动氯化氢罐到盛有水的容器上，可溶解生成盐酸\n- 最多可溶解使酸占液体总量的 40%（即500 毫升水最多溶 333 毫升酸），多余的气体会保留在原罐里\n- 需要制取稀酸时，可用滴管、量筒取浓盐酸兑水稀释\n[[gap:4]]\n[[text:注意：往盛有碱的容器里倾倒氯化氢时，酸会与碱中和消耗|color=#853737|align=center]]"
 electrolysis_6,"[[section:第6步：回收碱液]]\n[[image:vanilla_chem_ext:evaporator_b|w=24|h=24|gap=6|float=left]]\n- 取下第2步中，电解后的盐水容器\n- （可选）使用滤水器过滤，除去泥土、矿物质等物理污染物\n- 将容器放入蒸发器\n- 确保蒸发器装有能量电池供电\n- 等到第二天，让蒸发器完成处理"
-electrolysis_7,"[[section:附录：原料介绍]]\n- 盐矿石可通过电话向 GP 矿业订购（6 块 1 天送到；12 块 2 天送到，累计花满 350 后解锁服务）\n- 任何搅拌机都能打碎盐矿石，每块产出约 80 毫升食盐、少量泥土和矿物质\n- 卡特尔小贩出售空气罐\n- 气罐最多装 5 升，右键可以放气"
+electrolysis_7,"[[section:附录：原料介绍]]\n- 盐矿石可通过电话向 GP 矿业订购（6 块 1 天送到；12 块 2 天送到，累计花满 350 后解锁服务）\n- 任何搅拌机都能打碎盐矿石，每块产出约 400 毫升食盐、少量泥土和矿物质\n- 卡特尔小贩出售空气罐\n- 气罐最多装 5 升，右键可以放气"
 electrolysis_8,"[[section:附录：机器介绍]]\n[[text:<u>电解机</u>|align=left|size=9]]\n[[gap:8]]\n[[image:vanilla_chem_ext:icon_electrolyzer|w=24|h=24|gap=6|float=left]]\n- 卡特尔小贩出售，自带两个空气罐\n- 机器左侧可安装电池，中间可放入盐水容器，右侧上方是产物 A（氢气），右侧下方是产物 B（氯气）\n- 机器每晚电解消耗 240 毫升食盐（此数值随机器性能同步上升）\n- 机器电解时，每消耗 1 毫升食盐需消耗 0.3 毫升水，并在原容器里生成 1 毫升碱，同时产生氢气和氯气各 0.5 毫升\n- 缺盐、缺水、缺电或气罐装满时，机器停止运行\n- 机器质量从 -100 升至 +100 时，产物生成倍率从 x0.5 升至 x1.5\n- 产物 A 放入液体容器时，机器改为电解原料容器里的油脂：每 1 毫升油脂生成 0.8 毫升甲苯（流进产物 A 的容器）和 0.5 毫升氢气（进入产物 B 的气罐）"
 electrolysis_9,"[[omit]]"
 lantern_notes_name,失能剂制取笔记
@@ -396,7 +396,8 @@ strain_tooltip_genome,基因组：{0}
 strain_tooltip_traits,"纯度 {0} ／ 产量 {1} ／ 生长速度 {2} ／ 碳源利用效率 {3}"
 strain_tooltip_target,萃取目标：{0}
 strain_tooltip_inoculate,双击取出一支菌种
-strain_tooltip_seed,育种菌种：打碎只出蛋白质
+strain_tooltip_seed,育种菌种：打碎只出蛋白质，无法出售
+strain_seed_feature,育种菌种
 antibiotic_name,抗生素片
 antibiotic_desc,头孢菌素 C 压制的药片。只有药用级以上才能出售。也能放进饲料分配器打碎，当晚治好同笼牲畜的疾病。
 antibiotic_flavor,一板药片，一整条产线的尽头。
@@ -423,7 +424,7 @@ fermenter_tooltip_draw,"每晚耗电 {0} 点，耗热 {1} 千卡"
 fermenter_tooltip_feed,分配器余量：{0} 千卡
 fermenter_manual_name,发酵罐说明书
 fermenter_manual_short,枝顶孢霉菌发酵罐操作要点。
-fermenter_manual_flavor,"一、装料：往饲料分配器里投入任意食物。\n二、接种：在菌种输入格放入一支菌种，它会在本轮结束时被消耗。\n三、收获：标准性状下，第二晚结束后产出四支菌种。生长速度越高，轮次越短；产量越高，收获越多。\n四、模组：效率、性能、质量三项都只降低耗电，可以降到零。\n五、注意：收获的菌种相对亲本会有突变，长期多半变差。可使用冷冻罐保存菌种。"
+fermenter_manual_flavor,"一、装料：往饲料分配器里投入任意食物。\n二、接种：在菌种输入格放入一支菌种，它会在本轮结束时被消耗。\n三、收获：标准性状下，第二晚结束后产出四支菌种。生长速度越高，轮次越短；产量越高，收获越多。\n四、模组：效率、性能、质量三项都只降低耗电，可以降到零。\n五、注意：收获的菌种相对亲本会有突变，长期多半变差。可使用冷冻罐保存菌种。\n六、人造肉：在菌种输入格放入装有细胞悬液的冻存管。两晚一轮，每 5 mL 产出一块人造肉，每块从饲料分配器扣 1500 kcal。细胞悬液会用完，空冻存管留在格子里。"
 antibiotic_notes_name,抗生素育种笔记
 abx_1,"[[section:第1步：冷冻保种]]\n[[image:vanilla_chem_ext:icon_strain_frozen|w=24|h=24|gap=6|float=left]]\n- 确保冰箱冷冻区有至少3×3的可用空间\n- 把菌种放进冷冻区\n- 确保冰箱装有能量电池供电\n- 等到第二天，菌种会冻成冷冻菌种\n- 双击冷冻菌种以取出一支相同的菌种，可以反复取用\n[[gap:4]]\n[[text:注意：取出的菌种只能用来接种，打碎会得到蛋白质|color=#853737|align=center]]\n[[gap:4]]\n[[text:提示：发酵罐产出的菌种会逐代变差，应尽早冻存优质菌种|color=#3D823F|align=center]]"
 abx_2,"[[section:第2步：诱变]]\n[[image:vanilla_chem_ext:icon_strain|w=24|h=24|gap=6|float=left]]\n- 从上一步的容器里，量取约 5 毫升试剂\n- 移动盛有试剂的容器到菌种上，试剂会被全部消耗\n[[gap:3]]\n[[table:fills=#D8C6A2,#7F916C|colors=#3A3A3A,#F4EEDB|w=230|rowh=10.5|rowgap=1|cellgap=1|size=6.1|padding=3|align=left,left]]\n[[row:试剂|效果|fill=#665441|color=#F5EAD1|head=1]]\n[[row:酸、碱|小幅变化]]\n[[row:芬太、N-甲基碱|大幅变化]]\n[[row:乙酸、乙酸乙酯|大幅变化]]\n[[row:梦帽菇萃取液|小幅变化，多半变好]]\n[[row:梦魇帽菇萃取液|可能改变萃取目标]]\n[[row:梦魔菌毒素|改变基因组]]\n[[row:钚|剧烈变化，略偏向变好]]\n[[/table]]\n[[gap:3]]\n[[text:注意：用量不对或试剂不纯时，菌种将会劣化|color=#853737]]"
@@ -496,6 +497,8 @@ setting_filter_residue,可回收滤出物
 setting_filter_residue_tooltip,开启时，韧棉织物、高级韧棉织物、滤水器、高级滤水器等过滤器会留住滤下的东西，拖到容器上可以倒出来。关闭后滤出物会直接消失，和原版一样；已经留住的仍然可以倒出。
 setting_fabric_repair,高级韧棉织物每晚恢复耐久
 setting_fabric_repair_tooltip,高级韧棉织物每晚恢复的耐久度，填 0–1000 之间的整数。1000 为默认，即每晚完全恢复；0 为不恢复；超出范围按最近的边界算。
+setting_hplc_methanol,色谱仪甲醇消耗（%）
+setting_hplc_methanol_tooltip,色谱仪分离溶质时消耗的甲醇量，100 为默认（每毫升溶质消耗 0.02×(50+样品最高极性) 毫升甲醇，约 1–3 毫升）。200 为两倍，50 为一半，0 为不消耗（流动相仍需 99% 以上的甲醇）。
 hplc_name,高效液相色谱仪
 sep_funnel_name,分液漏斗
 sep_funnel_desc,"装在铁架台上的梨形分液漏斗，容量 5 升。能当普通液体容器用；双击打开，可以把不相溶的两层液体分开：油相（油脂、甲苯、乙酸乙酯、辣酯）在上，水相（水、酒精、甲醇、乙酸）在下，从活塞放出。"
@@ -610,3 +613,159 @@ still_status_low_power,电量不足，只冷凝了一部分
 still_joined,冷凝器已装到加热板上
 still_detached,冷凝器已拆下
 still_detach,拆下冷凝器
+condenser_vent,放气
+still_btn_vent,放气
+condenser_vented,蒸汽室已排空。
+guide_back,返回
+hplc_guide_use,[[section:操作要点]]
+hplc_guide_methanol,[[section:甲醇制取]]
+liquid_cell_suspension,细胞悬液
+artificial_meat_name,人造肉
+artificial_meat_desc,在发酵罐里培养出来的肉，和真肉几乎分不出来。
+artificial_meat_flavor,没有骨头，没有肥肉边，雪花纹均匀得有点过分。
+meat_cells_name,冻存管
+meat_cells_desc,25 mL 冻存管，只能装细胞悬液。每 5 mL 细胞悬液能在发酵罐里长出一块人造肉。
+meat_cells_recipe,冻存管（细胞悬液）
+meat_cells_tooltip,可培养 {0} 块人造肉
+meat_cells_tooltip_none,细胞悬液不足 5 mL，培养不出人造肉
+meat_cells_status_ratio,蛋白质和油脂的比例不对
+fermenter_tooltip_meat,培养人造肉：第 {0}/{1} 晚，将产出 {2} 块
+fermenter_tooltip_meat_low,冻存管里的细胞悬液不足 5 mL，发酵罐空转
+artificial_meat_notes_name,"人造肉培养笔记"
+meat_notes_1,"[[section:第1步：原料准备]]\n[[image:vanilla_chem_ext:blender_b|w=24|h=24|gap=6|float=left]]\n- 人造肉要用蛋白质和油脂培养，两样都能从作物里打碎得到\n- 营养果：一个普通营养果约含5毫升蛋白质，不含油脂\n- 咖啡豆：一颗约含8毫升蛋白质和8毫升油脂\n- 将液体容器接到搅拌机上，放入原料搅拌\n[[gap:4]]\n[[text:提示：咖啡因加热到150°C以上会转化为油脂|color=#3D823F|align=center]]"
+meat_notes_2,"[[section:第2步：分离蛋白质和油脂]]\n[[image:vanilla_chem_ext:icon_hplc|w=24|h=24|gap=6|float=left]]\n- 用高效液相色谱仪分离：蛋白质极性58，油脂极性0，会进入不同的收集槽\n- 也可以用分液漏斗把油脂分到油相，再放出水相\n- 色谱仪分出的溶质带有溶剂，放进蒸发器蒸干\n[[gap:4]]\n[[text:注意：蛋白质遇到酸或碱会变性成杂质，提纯时容器要保持中性|color=#853737|align=center]]"
+meat_notes_3,"[[section:第3步：配比]]\n[[image:vanilla_chem_ext:100ml75|w=24|h=24|gap=6|float=left]]\n- 准备至少25毫升干燥的原料\n- 蛋白质占蛋白质和油脂合计的75%-85%，约为4:1\n- 蛋白质和油脂合计占总量的95%以上\n- 例如：20毫升蛋白质加5毫升油脂"
+meat_notes_4,"[[section:第4步：制取细胞悬液]]\n[[image:vanilla_chem_ext:chem_finisher_b|w=24|h=24|gap=6|float=left]]\n- 将容器放入化学制剂成型机\n- 选择“冻存管（细胞悬液）”配方\n- 按下“输出”按钮：每次消耗25毫升原料，产出一支装有5毫升细胞悬液的冻存管\n- 比例不对时，成型机会提示“蛋白质和油脂的比例不对”"
+meat_notes_5,"[[section:第5步：培养]]\n[[image:vanilla_chem_ext:icon_fermenter_meat|w=24|h=24|gap=6|float=left]]\n- 把冻存管放进发酵罐的菌种格\n- 确保发酵罐装有能量电池，饲料分配器里有足够的热量\n- 两晚一轮，每5毫升细胞悬液长出一块人造肉\n- 每块人造肉消耗1500千卡饲料热量\n- 细胞悬液会被用完，空冻存管留在菌种格里\n[[gap:4]]\n[[text:提示：把几支冻存管合并成一满管（25毫升），一轮就能长出5块|color=#3D823F|align=center]]"
+meat_notes_6,"[[section:附录：冻存管]]\n[[image:vanilla_chem_ext:icon_meat_cells|w=24|h=24|gap=6|float=left]]\n- 冻存管容量25毫升，只能装细胞悬液\n- 把一支冻存管拖到另一支上，可以合并细胞悬液\n- 冻存管是一次性的，倒空或在发酵罐里用完后就会消失\n[[section:附录：产物介绍]]\n[[image:vanilla_chem_ext:icon_artificial_meat|w=24|h=24|gap=6|float=left]]\n- 人造肉的价值和标签与原版大肉相同，可以当作大肉出售或食用"
+isotope_separator_name,"激光同位素分离机"
+isotope_separator_desc,"把金属锭蒸成金属蒸汽，用激光分离同位素。500–2000 MW 提纯铀（最高 60%）；超过 2000 MW 增殖产钚；2600 MW 以上且仅放纯水时可制取压缩氘化锂。"
+sep_label_ingots,"金属锭"
+sep_label_uranium,"铀"
+sep_label_control,"控制"
+sep_label_output,"产物"
+sep_out_u235,"浓缩铀"
+sep_out_tails,"尾料"
+sep_out_pu,"钚"
+sep_draw,"耗电量 {0}（上限 {1}）"
+sep_score,"锭分数 {0}/{1}，平均 {2}"
+sep_threshold,"耗电门槛 {0}"
+sep_threshold_over,"耗电门槛 {0}：超出部分效果大减"
+sep_heat,"热功率 {0} MW"
+sep_zone_idle,"不工作（低于 500 MW）"
+sep_zone_enrich,"提纯：效率 {0}%，可提到 {1}%"
+sep_zone_breed,"增殖：钚 {0} mL/晚，钚-240 {1}%"
+sep_share,"铀-235 浓度 {0}%（共 {1} mL）"
+sep_no_uranium,"铀容器里没有铀"
+liquid_u235,"铀-235"
+liquid_u238,"铀-238"
+liquid_pu239,"钚-239"
+liquid_pu240,"钚-240"
+sep_calculator,"计算器"
+calc_title,"分离机计算器"
+calc_ingots,"金属锭（最多 4 块）"
+calc_battery,"电池剩余 {0}"
+calc_draw,"耗电量 {0}"
+calc_draw_capped,"耗电量 {0}（电池只够 {1}）"
+calc_share,"铀-235 浓度 {0}%"
+calc_purity_0,"空"
+calc_purity_1,"极低 5"
+calc_purity_2,"低 6"
+calc_purity_3,"一般 7"
+calc_purity_4,"高 8"
+calc_purity_5,"极高 9"
+calc_purity_6,"完美 10"
+calc_results,"预测"
+calc_cell_score,"锭分数"
+calc_cell_threshold,"耗电门槛"
+calc_cell_heat,"热功率"
+calc_cell_mode,"档位"
+calc_score_value,"{0} / {1}（平均 {2}）"
+calc_threshold_over,"{0}（已超出）"
+calc_mode_idle,"不工作"
+calc_mode_enrich,"提纯"
+calc_mode_breed,"增殖"
+calc_eff_idle,"热功率不足 500 MW，机器不工作"
+calc_eff_enrich,"效率 {0}%：每晚把铀提纯到 {1}%"
+calc_eff_breed,"每晚产钚 {0} mL，其中钚-240 {1}%"
+calc_heat_bar,"{0} / {1} MW"
+calc_dot,"曲线：效果随铀-235 浓度的变化，白点为当前浓度。提纯时虚线为原料浓度，曲线低于虚线就提纯不了"
+sep_zone_enrich_none,"热功率只够提到 {0}%，这批铀的浓度已经不低于它"
+calc_eff_enrich_none,"只能提到 {0}%，不高于原料的 {1}%，提纯不了"
+gun_notes_name,"枪式装置装配笔记"
+gun_notes_1,"【一、提纯】铀矿打碎过滤得铀液（52 mL=1 kg）。分离机500-2000 MW提纯（上限60%）；尾料（铀-235<0.5%）留作贫铀。"
+gun_notes_2,"【二、装配台】凹槽可拖入液体倒入、空瓶倒出，惰层槽可直拖金属锭。K<1会哑火，底部可开计算器。"
+gun_notes_3,"【三、弹丸与靶】上限60 kg，铀标准50%（低于重罚），弹丸须不少于靶1/2。忌用含钚-240的增殖钚。"
+gun_notes_4,"【四、惰层与发射药】惰层选20锭或100 kg贫铀。弹丸每kg需35 mL纯TNT，每捆炸药配100硝化棉。"
+gun_notes_5,"【五、成品用途】武器/高危违禁品（每kt基础价200）。右键“核试验”不消耗成品，得1/10售价、全势力声望-20，次日起7天核恐慌（水/食/药/电/军械涨价；超20 kt议价必成）。右键“点燃”触发终局。"
+gun_notes_6,"【参考】30 kg 55%铀（弹10/靶20）+满贫铀+足量发射药，约15 kt（满60 kg约35 kt）。"
+imp_notes_name,"内爆-助爆装置装配笔记"
+imp_notes_1,"【一、制钚】分离机用高纯锭推至2000 MW以上进入增殖：1.5:1耗铀产钚（50 mL=1 kg，纯度标准90%，裸临界10 kg/满贫铀6 kg）。20%铀配2600 MW产量最高；功率越高钚-240越多（5%-40%）。废料旧钚倒入钚-239会逐渐转化。"
+imp_notes_2,"【二、新炸药】甲苯:乙酸=2:1放冰箱冷冻区（-10°C以下）得乌洛托品；再按1:3配硝酸、加10%以上酸催化，50°C以上得奥克托今（快炸药），中和蒸干。"
+imp_notes_3,"【三、雷管与透镜】4槽全装100 kJ以上电池（装配消耗）。透镜倒奥克托今:TNT=4:6，需43.75 mL/kg燃料；品质达80%起压，满额2倍压缩（临界再降为1/4）。"
+imp_notes_4,"【四、弹芯与点火器】合计上限20 kg，弹芯不罚钚-240。点火器上限2 kg，理想为弹芯10%（最高3倍有效质量，超30%无加成）；低钚-240钚优于铀。"
+imp_notes_5,"【五、压缩氘化锂助爆】分离机仅放纯水（99%以上），4块极高/完美锭推至2600 MW以上制取（输出钚槽，耗水4倍）。弹芯混入约2%体积即可助爆（0%-5%有效），最高K+0.137（当量约3倍）。"
+tu_notes_name,"泰勒–乌拉姆装置装配笔记"
+tu_notes_1,"【一、两级结构】上槽初级，下柱次级（外惰层、聚变燃料、内火花塞）。辐射通道自带满额2倍压缩（临界降为1/4），无需雷管与透镜。总当量=初级+次级，次级K<1则只响初级。"
+tu_notes_2,"【二、初级】放入已装配的内爆或助爆装置。基准：K不低于1.2且当量不低于25 kt；低于基准次级受重罚，高于基准仅微增（最多+1%）。"
+tu_notes_3,"【三、次级惰层】同前（20锭或100 kg贫铀），建议填满贫铀以压低火花塞临界量并拉长维持时间。"
+tu_notes_4,"【四、聚变燃料】倒入压缩氘化锂（10 mL=1 kg，上限1.5 T / 15 L），纯度标准90%（低于90%重罚），次级当量与燃料质量成正比。"
+tu_notes_5,"【五、火花塞与顶配】放铀或钚（上限20 kg），材料系数同点火器，理想质量为聚变燃料1%（超3%无加成）。达标初级+满贫铀+1.5 T纯燃料+15 kg低钚-240钚火花塞可达100 Mt。"
+rev_radical_name,"革命军成员"
+rev_radical_card_name,"激进派联络卡"
+rev_radical_card_flavor,"一张深灰与军绿拼色的粗制卡片，印着无政府主义标志和一串电话号码。"
+rev_radical_dialog_1,"嗨，你好。"
+rev_radical_dialog_2,"不，先别急着按报警器。"
+rev_radical_dialog_3,"我知道你们布尔乔亚一般不是我们的......同志"
+rev_radical_dialog_4,"但我希望你知道，如果你站在我们一边，兄弟与姐妹们将会在新世界为你留下一席之地。"
+rev_radical_dialog_5,"我知道你会对这个感兴趣。"
+rev_radical_dialog_6,"收下这个，Compañero。"
+uranium_ore_name,"铀矿石"
+uranium_ore_desc,"沉重的富铀矿块。用搅拌机打碎可得约 500 毫升含铀-235、铀-238 与物理污染物的混合液。"
+rev_radical_name_durruti,"普里莫·杜鲁蒂"
+rev_radical_phone_first_1,"你好"
+rev_radical_phone_first_2,"我就知道你会打来的"
+rev_radical_phone_first_3,"我们接下来要做的是大动作，我希望你做好准备。"
+rev_radical_phone_first_4,"为宁可站着死，也绝不跪着活！"
+rev_radical_phone_tomorrow,"明天就到。"
+rev_radical_visit_ellipsis,"..."
+rev_radical_buy_line,"Vive la Commune..."
+rev_radical_leave_line,"Bon courage, camarade."
+rev_radical_enriched_1,"我们听说了你的进展，同志。"
+rev_radical_enriched_2,"记住，这是一个好的开始，但只是开始。"
+rev_radical_gun_1,"印象深刻，同志。"
+rev_radical_gun_2,"你知道，有一些兄弟和姐妹们并不完全......认同你"
+rev_radical_gun_3,"但我想现实证明了我的力排众议是正确的。"
+rev_radical_gun_4,"这是革命的下一步计划，一切都快要完成了。"
+rev_radical_imp_1,"太棒了，同志。"
+rev_radical_imp_2,"我们距离梦想仅剩一步之遥。"
+rev_radical_imp_3,"Vive la Commune！"
+rev_leader_name,"革命军领袖"
+odin_warn_1,"听着，我听说最近有些穿革命军装束的人在这里出没"
+odin_warn_2,"如果你见到了他们，记住："
+odin_warn_3,"他们不是我们的一份子，至少现在不是了。"
+odin_warn_4,"千万不要和这些危险的激进主义分子合作。"
+odin_warn_5,"牢记这一点。"
+rev_radical_thermo_1,"太棒了！我就知道你一定会成功的！"
+rev_radical_thermo_2,"你不知道你为塑造人类未来做出了多大的贡献！"
+rev_radical_thermo_3,"马上，整个世界都会听到我们的信息！"
+rev_radical_thermo_4,"我支付你50,000信用点，记住，我们不会忘了你的。"
+rev_radical_thermo_choice_accept,"[接受50,000信用点]"
+rev_radical_thermo_choice_refuse,"[拒绝]"
+rev_radical_thermo_accept_1,"绝佳的选择！"
+rev_radical_thermo_accept_2,"我保证，在五年内，我们的名字都会出现在新世界的教科书上！"
+rev_radical_thermo_refuse_1,"什么？你怎么敢？"
+rev_radical_thermo_refuse_2,"该死.....哦不，我们不会忘记这个的！"
+sec_crime_nuclear_testing,"核试验"
+ending_vive_rev_reason,"革命万岁"
+ending_vive_rev_desc,"空间站在一声巨响中四分五裂。除了十几个正好在爆炸前一秒登上星舰的人，没有任何一个居民——不分贫富，不分贵贱——幸存。注视着电视里冰冷宇宙中的又一座废墟，有人在治安部警员的厉声下悄悄欢呼，盘算着属于自己空间站剩下的时间。或许未来马上就要到来，而你是未来人们心中的一座丰碑，但你永远无法知晓了。"
+dev_btn_nuclear_test,"核试验"
+dev_btn_ignite,"点燃"
+dev_notify_nuclear_test,"你的一次小小试爆另空间站震动，但所有人因此胆战心惊"
+nuclear_panic_feature,"核恐慌囤货潮"
+nuclear_panic_morning,"【核恐慌】囤货潮持续中（剩余 {0} 天）：净水、食物、药品、电池与军械售价 +{1}%。"
+nuclear_panic_morning_bargain,"【核恐慌】囤货潮持续中（剩余 {0} 天）：净水、食物、药品、电池与军械售价 +{1}%，议价（降价/抬价）必定成功！"
+sep_manual_short,"同位素提取流程、模组属性与热功率档位说明。"
+sep_manual_flavor,"【同位素提取流程】\n1. 装入电池与最多 4 块金属锭（按真实纯度计分，决定耗电门槛与热功率上限），拖动滑块设定耗电量。\n2. 铀槽放入过滤后的铀液（或仅放 99% 以上纯水），并在右侧接好浓缩铀、尾料与钚/高温产物容器。\n3. 过夜自动消耗电池电量与金属锭并产出同位素；右下角可打开计算器试算配比。\n\n【热功率档位】\n· 500–2000 MW：提纯铀，最高可提至 60%（尾料铀-235 < 0.5% 可作贫铀）。\n· 2000 MW 以上：增殖模式，按 1.5:1 消耗铀产出钚。\n· 2600 MW 以上 + 纯水（无铀）：按 4:1 耗水制取压缩氘化锂（输出至钚槽）。\n\n【模组属性效果】\n· 性能：影响每晚处理量，每 ±100% 改变 ±25%。\n· 效率：影响实际耗电量，每 ±100% 改变 ±25%（不降低热功率）。\n· 质量：影响最终产物数量，每 ±100% 改变 ±10%（不增加原料消耗）。"
+dev_thermo_desc,"两级辐射内爆热核装置，威力可达百万吨级。\n来自Mod作者：恭喜你已经完成了本mod中最复杂的终局产品！现在享受你横行霸道的人生吧！"
+rev_radical_phone_cooldown,"您拨打的电话为空号。"

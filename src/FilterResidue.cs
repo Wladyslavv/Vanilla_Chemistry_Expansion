@@ -242,6 +242,11 @@ public static class FilterResidue
 [HarmonyPatch(typeof(WaterHelper), "HandleFilter")]
 public static class FilterResidueCatchPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Prefix(int amount, out int __state)
     {
         __state = amount;
@@ -268,23 +273,43 @@ public static class FilterResidueCatchPatch
 [HarmonyPatch(typeof(AmenitiesItemDirectory), "KottonFabric")]
 public static class FilterResidueKottonPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem __result) { FilterResidue.InitFilter(__result); }
 }
 
 [HarmonyPatch(typeof(AmenitiesItemDirectory), "WaterFilter")]
 public static class FilterResidueWaterFilterPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem __result) { FilterResidue.InitFilter(__result); }
 }
 
 [HarmonyPatch(typeof(AmenitiesItemDirectory), "WaterFilterAdvanced")]
 public static class FilterResidueWaterFilterAdvPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem __result) { FilterResidue.InitFilter(__result); }
 }
 
 [HarmonyPatch(typeof(AmenitiesItemDirectory), "HydroreedFilter")]
 public static class FilterResidueHydroreedPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem __result) { FilterResidue.InitFilter(__result); }
 }

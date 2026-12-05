@@ -393,6 +393,11 @@ public static class Resistance
 [HarmonyPatch(typeof(SoldItem), "HandleSoldItem")]
 public static class ResistanceSalePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Prefix()
     {
         try

@@ -878,6 +878,11 @@ public static class Hose
 [HarmonyPatch(typeof(EmporiumEntry), "OneSecPrefixFunction")]
 public static class HoseTickPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix()
     {
         Hose.Tick();
@@ -888,6 +893,11 @@ public static class HoseTickPatch
 [HarmonyPatch(typeof(GameItem), "MayConfigureSlotItem")]
 public static class HoseMayDetachPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool Prefix(GameItem __instance, ref bool __result)
     {
         if (Hose.IsLinked(__instance) && __instance.parentInventory != null)
@@ -902,6 +912,11 @@ public static class HoseMayDetachPatch
 [HarmonyPatch(typeof(GameItem), "ConfigureSlotItem")]
 public static class HoseDetachPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool Prefix(GameItem __instance)
     {
         if (Hose.IsLinked(__instance))
@@ -916,6 +931,11 @@ public static class HoseDetachPatch
 [HarmonyPatch(typeof(ItemContextHandler), "SetButtonColor")]
 public static class HoseDetachLabelPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(RichTextElement button, RichTextElement selectedButton, bool isEnabled,
         RichTextElement ___buttonConfigure, GameItem ___currentItem,
         RenderHandler.ColorPalette ___textColor, RenderHandler.ColorPalette ___textDisabledColor,

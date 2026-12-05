@@ -16,6 +16,15 @@ public static class FlavorChemistry
     public const string NITRIC_ACID = "vce_nitric_acid";
     // Trinitrotoluene, from toluene and nitric acid with vanilla acid as the catalyst (Nitrate below).
     public const string TNT = "vce_tnt";
+    // Urotropine (2 toluene + 1 acetic acid at <= -10 C) and HMX (1 urotropine + 3 nitric acid, >=10% acid, >=50 C).
+    public const string UROTROPINE = "vce_urotropine";
+    public const string HMX = "vce_hmx";
+
+    public const double UROTROPINE_MAX_TEMP = -10.0;
+    public const int TOLUENE_PER_UROTROPINE = 2;
+    public const double UROTROPINE_RATE = 0.05;
+    public const int UROTROPINE_MIN_UL = 1000;
+    public const int NITRIC_PER_HMX = 3;
 
     // The registered nitric acid, made evaporative for the length of each boiling reaction only.
     public static Liquid NitricLiquid;
@@ -73,6 +82,20 @@ public static class FlavorChemistry
             NitricLiquid = nitric;
         }
         IaLiquids.AddLiquid(TNT, "liquid_tnt", 5, "e8c860", 1);
+        Liquid urotropine = IaLiquids.AddLiquid(UROTROPINE, "liquid_urotropine", 5, "e6ecf2", 1);
+        if (urotropine != null)
+        {
+            urotropine.canBeRemovedByPurifier = false;
+            urotropine.basePurifierRemoveAmount = 0;
+            urotropine.isEvaporative = false;
+        }
+        Liquid hmx = IaLiquids.AddLiquid(HMX, "liquid_hmx", 5, "e27a4b", 1);
+        if (hmx != null)
+        {
+            hmx.canBeRemovedByPurifier = false;
+            hmx.basePurifierRemoveAmount = 0;
+            hmx.isEvaporative = false;
+        }
     }
 
     // Nitric acid and base neutralize 1:1 like vanilla acid and base (both disappear; 10% of the smaller a tick, at
@@ -97,7 +120,8 @@ public static class FlavorChemistry
     public static int Run(GameItem container, double temp)
     {
         return DryDistill(container, temp) | Esterify(container, temp) | NeutralizeNitric(container) | Neutralize(container)
-            | CaffeineToFat(container, temp) | Nitrate(container, temp) | CharProtein(container, temp);
+            | CaffeineToFat(container, temp) | MakeUrotropine(container, temp) | Nitrate(container, temp)
+            | NitrateHmx(container, temp) | CharProtein(container, temp);
     }
 
     private static int CharProtein(GameItem container, double temp)
@@ -153,6 +177,50 @@ public static class FlavorChemistry
         IaLiquids.Set(container, TOLUENE, toluene - amount);
         IaLiquids.Set(container, NITRIC_ACID, nitric - amount * NITRIC_PER_TOLUENE);
         IaLiquids.Set(container, TNT, IaLiquids.Get(container, TNT) + amount);
+        return 1;
+    }
+
+    private static int MakeUrotropine(GameItem container, double temp)
+    {
+        if (temp > UROTROPINE_MAX_TEMP)
+        {
+            return 0;
+        }
+        int toluene = IaLiquids.Get(container, TOLUENE);
+        int acetic = IaLiquids.Get(container, ACETIC_ACID);
+        if (toluene < TOLUENE_PER_UROTROPINE || acetic <= 0)
+        {
+            return 0;
+        }
+        int limiting = Math.Min(acetic, toluene / TOLUENE_PER_UROTROPINE);
+        int amount = Math.Min(limiting, Math.Max(UROTROPINE_MIN_UL, (int)(limiting * UROTROPINE_RATE)));
+        IaLiquids.Set(container, TOLUENE, toluene - amount * TOLUENE_PER_UROTROPINE);
+        IaLiquids.Set(container, ACETIC_ACID, acetic - amount);
+        IaLiquids.Set(container, UROTROPINE, IaLiquids.Get(container, UROTROPINE) + amount);
+        return 1;
+    }
+
+    private static int NitrateHmx(GameItem container, double temp)
+    {
+        if (temp < NITRATE_TEMP)
+        {
+            return 0;
+        }
+        int urotropine = IaLiquids.Get(container, UROTROPINE);
+        int nitric = IaLiquids.Get(container, NITRIC_ACID);
+        if (urotropine <= 0 || nitric < NITRIC_PER_HMX)
+        {
+            return 0;
+        }
+        if (IaLiquids.Get(container, "acid") < WaterHelper.GetTotalVolume(container) * NITRATE_ACID_SHARE)
+        {
+            return 0;
+        }
+        int limiting = Math.Min(urotropine, nitric / NITRIC_PER_HMX);
+        int amount = Math.Min(limiting, Math.Max(NITRATE_MIN_UL, (int)(limiting * NITRATE_RATE)));
+        IaLiquids.Set(container, UROTROPINE, urotropine - amount);
+        IaLiquids.Set(container, NITRIC_ACID, nitric - amount * NITRIC_PER_HMX);
+        IaLiquids.Set(container, HMX, IaLiquids.Get(container, HMX) + amount);
         return 1;
     }
 
@@ -747,6 +815,11 @@ public static class BlendedWine
 [HarmonyPatch(typeof(ChemicalProductHelper), "GradeProduct")]
 public static class BlendedWineGradePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem item)
     {
         try
@@ -766,6 +839,11 @@ public static class BlendedWineGradePatch
 [HarmonyPatch(typeof(WineHelper), "OnAgeWine")]
 public static class BlendedWineAgingPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     // Blended wine does not improve in the wine rack.
     private static bool Prefix(GameItem item)
     {
@@ -778,6 +856,11 @@ public static class BlendedWineAgingPatch
 [HarmonyPatch(typeof(WineHelper), "CreateTooltip")]
 public static class BlendedWineTooltipPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     public static bool SkipAgingLine;
 
     private static void Prefix(GameItem item)
@@ -794,6 +877,11 @@ public static class BlendedWineTooltipPatch
 [HarmonyPatch(typeof(AgableHelper), "AddAgingInfoTooltipLine")]
 public static class BlendedWineAgingLinePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool Prefix()
     {
         return !BlendedWineTooltipPatch.SkipAgingLine;
@@ -803,6 +891,11 @@ public static class BlendedWineAgingLinePatch
 [HarmonyPatch(typeof(WineHelper), "PourWineIntoContainer")]
 public static class BlendedWinePourPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool Prefix(GameItem bottle, GameItem container)
     {
         if (!BlendedWine.IsBlendedWine(bottle))
@@ -817,6 +910,11 @@ public static class BlendedWinePourPatch
 [HarmonyPatch(typeof(WineHelper), "ResetToEmptyBottle")]
 public static class BlendedWineResetPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem item)
     {
         if (BlendedWine.IsBlendedWine(item))
@@ -829,6 +927,11 @@ public static class BlendedWineResetPatch
 [HarmonyPatch(typeof(StoreClient), "CanClientExposeThisFeature")]
 public static class BlendedWineExposePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(StoreClient __instance, ItemFeature itemFeature, ref bool __result)
     {
         if (itemFeature == null || itemFeature.isDisabled
@@ -844,6 +947,11 @@ public static class BlendedWineExposePatch
 [HarmonyPatch(typeof(StoreClient), "IsClientRefusingItem")]
 public static class BlendedWineRefusePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     // Upper Level clients never buy wine labelled as blended.
     private static void Postfix(StoreClient __instance, GameItem gameItem, ref bool __result)
     {
@@ -867,6 +975,11 @@ public static class BlendedWineRefusePatch
 [HarmonyPatch(typeof(SecData), "CheckSoldEndangermentItem")]
 public static class BlendedWineFraudPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     // Like mislabelled water, selling a lying label that nobody caught counts toward fraud. Blended wine (quality and
     // blend labels) and beer (its quality label: keg, can or mug) alike.
     private static void Postfix(SecData __instance, GameItem gameItem, StoreClient client)
@@ -895,6 +1008,11 @@ public static class BlendedWineFraudPatch
 [HarmonyPatch(typeof(LabelerElement), "OnDropdownValueChanged")]
 public static class BlendedWineLabelerPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(ItemFeature ___thisFeature)
     {
         if (___thisFeature != null
@@ -908,6 +1026,11 @@ public static class BlendedWineLabelerPatch
 [HarmonyPatch(typeof(LabelerUIManager), "Repeat")]
 public static class BlendedWineLabelerRepeatPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem ___curItem)
     {
         if (BlendedWine.IsBlendedWine(___curItem))
@@ -923,6 +1046,11 @@ public static class BlendedWineLabelerRepeatPatch
 [HarmonyPatch(typeof(ChemicalHelper), "HandleBoilingReaction")]
 public static class NitricBoilingWindowPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     [HarmonyPriority(Priority.First + 100)]
     private static void Prefix()
     {

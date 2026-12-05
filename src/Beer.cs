@@ -620,6 +620,11 @@ public static class BeerSprites
 [HarmonyPatch(typeof(ChemicalProductHelper), "GradeProduct")]
 public static class BeerGradePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem item)
     {
         try
@@ -640,6 +645,11 @@ public static class BeerGradePatch
 [HarmonyPatch(typeof(MachineFridge), "CoolZoneContainers")]
 public static class BeerFridgePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameGridInventory zone, double targetTemp, double degreesPerSecond)
     {
         try
@@ -706,6 +716,11 @@ public static class BeerWaterBuyers
 [HarmonyPatch(typeof(StoreClient), "IsClientBuyingThisItem", new Type[] { typeof(GameItem), typeof(bool) })]
 public static class BeerWaterBuyersBuyPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(StoreClient __instance, GameItem gameItem, bool ignoreContents, ref bool __result)
     {
         try
@@ -726,6 +741,11 @@ public static class BeerWaterBuyersBuyPatch
 [HarmonyPatch(typeof(StoreClient), "willAcceptItem", MethodType.Getter)]
 public static class BeerWaterBuyersAcceptPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(StoreClient __instance, ref Func<GameItem, bool> __result)
     {
         Func<GameItem, bool> vanilla = __result;
@@ -750,6 +770,11 @@ public static class BeerWaterBuyersAcceptPatch
 [HarmonyPatch(typeof(MachineChemFinisher), "IntroduceImpurity")]
 public static class BeerNoFinisherImpurityPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool Prefix(GameItem chem)
     {
         return !Beer.IsKeg(chem);

@@ -259,6 +259,11 @@ public static class Crackine
 [HarmonyPatch(typeof(MachineEvaporator), "CanEvaporateContainer")]
 public static class CrackineEvaporatorCheckPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem container, ref bool __result)
     {
         if (!__result && Crackine.HasAcidToDriveOff(container))
@@ -271,6 +276,11 @@ public static class CrackineEvaporatorCheckPatch
 [HarmonyPatch(typeof(MachineEvaporator), "Evaporator")]
 public static class CrackineEvaporatorCyclePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem __result)
     {
         try
@@ -448,6 +458,11 @@ public static class CrackineRegulars
 [HarmonyPatch(typeof(SoldItem), "HandleSoldItem")]
 public static class CrackineRegularsPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Prefix()
     {
         try

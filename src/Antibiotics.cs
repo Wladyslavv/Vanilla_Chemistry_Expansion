@@ -362,6 +362,11 @@ public static class CephPipettePatch
 [HarmonyPatch(typeof(WaterHelper), "TransferLiquid")]
 public static class CephPourPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     public struct Before
     {
         public int Source;
@@ -690,6 +695,11 @@ public static class Antibiotics
 [HarmonyPatch(typeof(ChemicalHelper), "BlendInto")]
 public static class StrainBlendPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     // A strain straight out of the item spawner may not have had its first tick yet: give it its identity now,
     // before vanilla empties it into the container.
     // Also reads what the strain really holds (strains saved before a yield change hold the old amount), worked out
@@ -748,6 +758,11 @@ public static class StrainBlendPatch
 [HarmonyPatch(typeof(ChemicalHelper), "TransferLiquidToChem")]
 public static class CephTransferPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Prefix(GameItem container)
     {
         try
@@ -792,6 +807,11 @@ public static class CephTransferPatch
 [HarmonyPatch(typeof(ChemicalProductHelper), "GradeProduct")]
 public static class AntibioticGradePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem item)
     {
         try

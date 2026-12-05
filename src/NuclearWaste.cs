@@ -479,6 +479,11 @@ public static class Extraction
 [HarmonyPatch(typeof(ChemicalHelper), "HandleTemperatureReaction")]
 public static class NcTemperatureReactionPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem container)
     {
         try
@@ -496,7 +501,7 @@ public static class NcTemperatureReactionPatch
                     return;
                 }
             }
-            changed |= Extraction.Run(container) | Extraction.Release(container);
+            changed |= Extraction.Run(container) | Extraction.Release(container) | IsotopeSeparator.ConvertWastePlutonium(container);
             if (changed > 0)
             {
                 ItemFeature waterFeature = WaterFeatureHelper.GetWaterFeature(container);
@@ -515,6 +520,11 @@ public static class NcTemperatureReactionPatch
 [HarmonyPatch(typeof(WaterHelper), "TransferLiquid")]
 public static class BarrelPourPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Prefix(GameItem sourceContainer, out Dictionary<string, int> __state)
     {
         __state = null;
@@ -558,6 +568,11 @@ public static class BarrelPourPatch
 [HarmonyPatch(typeof(MeleeWeaponItemDirectory), "CreateCrowbarWeapon")]
 public static class CrowbarPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem __result)
     {
         if (__result == null)
@@ -782,6 +797,11 @@ public static class AmpouleRecipePatch
 [HarmonyPatch(typeof(StoreClient), "IsClientRefusingItem")]
 public static class NuclearDrinkBuyerPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(StoreClient __instance, GameItem gameItem, ref bool __result)
     {
         if (!__result && Refuses(__instance, gameItem))
@@ -875,6 +895,11 @@ public static class Radiation
 [HarmonyPatch(typeof(GameItem), "OnAddedToWeightedArea")]
 public static class RadiationSellPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem __instance)
     {
         try
@@ -924,6 +949,11 @@ public static class ImmunivaxCure
 [HarmonyPatch(typeof(HealthData), "ConsumeImmunivax")]
 public static class ImmunivaxPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem gameItem)
     {
         try
@@ -942,6 +972,11 @@ public static class ImmunivaxPatch
 [HarmonyPatch(typeof(ConsumableHelper), "InitImmunivax")]
 public static class ImmunivaxUsePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem gameItem)
     {
         try
@@ -994,8 +1029,12 @@ public static class ImmunivaxUsePatch
 }
 
 // A waste broker who sells barrels of nuclear waste once a week.
+// The visit counts when he reaches the counter (MerchantArrivalPatch), not when he is queued: queued customers who are
+// not reached by closing time are dismissed, so a broker queued and lost would otherwise wait a whole week. Until he
+// actually arrives he is queued again every day.
 public static class WasteMerchant
 {
+    public const string CLIENT_ID = "nc_waste_broker";
     public const string LAST_VISIT_KEY = "nc_merchant_last_visit";
     public const int INTERVAL_DAYS = 7;
     public const long BARREL_PRICE = 50L;
@@ -1006,12 +1045,12 @@ public static class WasteMerchant
         {
             int day = StoreStation.GetDayCounter();
             int last = ModHelper.GetModDataInt(DreamToxinMod.MOD_ID, LAST_VISIT_KEY, 0);
-            if (day < INTERVAL_DAYS || day - last < INTERVAL_DAYS)
+            if (manager == null || day < INTERVAL_DAYS || day - last < INTERVAL_DAYS)
             {
                 return;
             }
-            ModHelper.SetModDataInt(DreamToxinMod.MOD_ID, LAST_VISIT_KEY, day);
             manager.AddClient(Create());
+            NcLog.Info("waste broker queued on day " + day + " (last visit day " + last + ")");
         }
         catch (Exception e)
         {
@@ -1019,10 +1058,17 @@ public static class WasteMerchant
         }
     }
 
+    public static void OnArrived()
+    {
+        int day = StoreStation.GetDayCounter();
+        ModHelper.SetModDataInt(DreamToxinMod.MOD_ID, LAST_VISIT_KEY, day);
+        NcLog.Info("waste broker arrived on day " + day);
+    }
+
     private static StoreClient Create()
     {
         StoreClient client = new StoreClient();
-        client.identifier = "nc_waste_broker";
+        client.identifier = CLIENT_ID;
         client.nonShootable = true;
         client.displayName = NcText.Get("merchant_name");
         client.spriteName = SpriteDict.GetRandomLowerLevelSpriteName();
@@ -1038,11 +1084,50 @@ public static class WasteMerchant
                 barrel.unitValue = BARREL_PRICE;
                 PlayerStore.Instance.AddDirectSellingItemToTable(barrel, false, false, false, 0);
             }
+            GameItem crowbar = DirectoryMaster.Item("crowbar", false);
+            if (crowbar != null)
+            {
+                PlayerStore.Instance.AddDirectSellingItemToTable(crowbar, false, false, false, 0);
+            }
         });
         client.AddBasicDialog();
         client.CompleteClientCreation(false);
         ModHelper.SetClientSource(client, DreamToxinMod.MOD_ID);
         return client;
+    }
+}
+
+// Vanilla calls TrackClientVisit as a customer reaches the counter (PlayerStore.GetNextClient). The scheduled
+// merchants count their visit from here, so one queued but never reached comes again the next day.
+[HarmonyPatch(typeof(StoreClientManager), "TrackClientVisit")]
+public static class MerchantArrivalPatch
+{
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
+    private static void Postfix(StoreClient storeClient)
+    {
+        try
+        {
+            if (storeClient == null || storeClient.identifier == null)
+            {
+                return;
+            }
+            if (storeClient.identifier == WasteMerchant.CLIENT_ID)
+            {
+                WasteMerchant.OnArrived();
+            }
+            else if (storeClient.identifier == CartelVendor.CLIENT_ID)
+            {
+                CartelVendor.OnArrived();
+            }
+        }
+        catch (Exception e)
+        {
+            NcLog.Error("recording a merchant's visit failed", e);
+        }
     }
 }
 
@@ -1206,6 +1291,11 @@ public static class NcLog
 [HarmonyPatch(typeof(WineHelper), "CanFillBottle")]
 public static class NuclearWineTargetPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem source, GameItem bottle, ref bool __result)
     {
         try
@@ -1226,6 +1316,11 @@ public static class NuclearWineTargetPatch
 [HarmonyPatch(typeof(WineHelper), "ResetToEmptyBottle")]
 public static class NuclearWineResetPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem item)
     {
         if (item != null)

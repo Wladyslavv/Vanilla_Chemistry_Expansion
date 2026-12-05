@@ -255,6 +255,11 @@ public static class PuBattery
 [HarmonyPatch(typeof(RenderHandler), "LoadFromAtlas")]
 public static class ModAtlasSpritePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool Prefix(string atlasPath, string name, ref Sprite __result)
     {
         if (atlasPath != DreamToxinMod.MOD_ID || name == null)
@@ -275,6 +280,11 @@ public static class ModAtlasSpritePatch
 [HarmonyPatch(typeof(PowerHelper), "UpdateEnergyCreditSprite")]
 public static class PuBatterySpritePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem item)
     {
         try

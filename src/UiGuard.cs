@@ -105,6 +105,11 @@ public static class UiGuard
 [HarmonyPatch(typeof(ItemMouseDoubleClickHandler), "OpenContentAction")]
 public static class UiGuardOpenPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem newItem)
     {
         UiGuard.OnOpened(newItem);

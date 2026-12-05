@@ -1,6 +1,9 @@
 [b]Languages:[/b] English, 简体中文, Русский, Français
 
-For questions regarding chemical reactions, item crafting, or bug reports, we recommend that you first consult or use the discussion forum.
+Not a big mod, but there is a lot going on in it. If you're interested, join the Discord server to report bugs, contribute code, suggest changes or make a wish~
+https://discord.gg/asb4NyPTm
+
+For questions about chemical reactions, crafting or bugs, we recommend checking or using the discussion forum first.
 
 You can buy alcohol, but you can't brew your own bootleg?
 Pumping out 2000 Dream Dust a day, and not even Wilde at level 3 plus Intimidating can keep you out of trouble?
@@ -10,10 +13,13 @@ All you can do with nuclear waste is dump it at the junkyard, where it feels lik
 Inspired by real chemical production, this mod gives vanilla chemistry more to do, so late game you can really play the chemist through (somewhat) involved chemistry.
 
 Main features:
+0.0. New: nuclear weapons and a nuclear storyline — you can now build nuclear weapons as your endgame product!
+0.0.0.0.0.1. New: cultured meat. Grow raw meat from protein and fat! The chemistry handbook now has links that jump between chapters.
+0.0.0.0.1. New: the condenser. Now you can collect what a heating plate boils off.
 0.0.0.1. [b]New: the HPLC. Now you can separate every solute, at a price!![/b]
 0.0.1. Explosives: make TNT from nitric acid and toluene and sell it to the Revolution so they can go big! Press your spare propellant into your own ammunition! (Fine, she explodes, so do I.)
 0.1. Antibiotics: make antibiotics from strains, mutate their genes with chemicals, breed a super strain and fight drug resistance.
-1. Brine electrolysis: electrolyse brine from GP Mining rock salt into base, hydrogen and chlorine; burn the gases into hydrogen chloride and dissolve it into acid. Pure acid and base in bulk. Purifying acid with fish never felt right, did it?
+1. Brine electrolysis: order rock salt from GP Mining and electrolyse the brine into base, hydrogen and chlorine; burn the gases into hydrogen chloride and dissolve it into acid. Pure acid and base in bulk. Purifying acid with fish never felt right, did it?
 2. Hollow's Lantern: grow a lab-bred chili and refine a legal riot-control incapacitant. Sell it to the Upper Level or Security and your crimes disappear; once they are gone, the investigation slows too.
 (Did nobody catch the Outer Wilds nod? 😭)
 3. Dream Toxin: the legal product of Dream Caps, a high-end cosmetic treatment for the Upper Level.
@@ -32,11 +38,11 @@ More chemistry is planned; I just need a little inspiration.
 Gunsmiths may also want: Ammo Printer https://steamcommunity.com/sharedfiles/filedetails/?id=3831394883
 
 [h2]Vanilla Chemistry Expansion[/h2]Built on the vanilla chemistry system (extraction, heating, refrigeration, filtering, evaporation, pressing); vanilla products and reactions are unchanged.
-[h3]Machines[/h3][list][*][b]HPLC[/b]: splits the solutes of a sample into 4 collection slots by polarity. The mobile phase must be methanol of 99% or better, and each mL of solute separated uses 1-3 mL of it.
-[*][b]Condenser[/b]: drag it onto a heating plate to make a still. What boils off goes into a 5 L vapour chamber and is condensed into a collecting container by coil (overnight), evaporative (uses coolant) or closed-loop (uses battery power) cooling.
+[h3]Machines[/h3][list][*][b]HPLC[/b]: splits the solutes of a sample into 4 collection slots by polarity. The mobile phase must be methanol of 99% or better, and each mL of solute separated uses 3-9 mL of it.
+[*][b]Condenser[/b]: drag it onto a heating plate to make a still. What boils off goes into a 5 L vapour chamber and is condensed into a collecting container.
 [*][b]Separatory Funnel[/b]: splits an oil phase from an aqueous phase and drains them apart.
 [*][b]Electrolyzer[/b]: brine into base, hydrogen and chlorine; fat into toluene; with an empty feed slot, nitric oxide from the air.
-[*][b]Fermenter[/b]: grows Acremonium on feed; each round yields four strains of the next generation.
+[*][b]Fermenter[/b]: grows Acremonium on feed; each round yields four strains of the next generation. Give it a cryovial of cell suspension instead and it grows cultured meat: one piece per 5 mL, two nights a batch.
 [*][b]Reloading Press[/b]: presses pistol rounds from nitrocellulose, non-lethal, standard or armour-piercing; armour-piercing also uses TNT.[/list]
 [h3]Products[/h3][list][*][b]Dream Toxin Injector[/b] (the beauty shot): a legal medical product of Dream Caps, bought by Upper Level cosmetic clinics.
 [*][b]Crackine[/b] (small and large vial): new ice refined from Xinke leaves; not medical, and it brings a regular back the next day.
@@ -46,18 +52,20 @@ Gunsmiths may also want: Ammo Printer https://steamcommunity.com/sharedfiles/fil
 [*][b]Blended wine[/b]: pressed from ethyl acetate, alcohol and water; its labels can be changed with the labeler.
 [*][b]Beer Keg[/b]: pours canned beer at room temperature, or draft beer once chilled; draft beer goes flat overnight.
 [*][b]Plutonium Ampoule[/b]: turns a drink into a Nuclear drink worth +50, or makes a Plutonium Chemical Battery recharge itself every night.
-[*][b]Disinfectant tablets[/b]: 100 mL of chlorine pressed in the Chem Finisher into a vanilla box of water purification tablets.[/list]
+[*][b]Disinfectant tablets[/b]: 100 mL of chlorine pressed in the Chem Finisher into a vanilla box of water purification tablets.
+[*][b]Cultured Meat[/b]: grown in the fermenter; the same value and tags as vanilla raw meat.[/list]
 [h3]Tools[/h3][list][*][b]Gas Canister[/b]: holds hydrogen, chlorine, hydrogen chloride, nitric oxide and methanol vapour. On a heating plate it makes hydrogen chloride or methanol vapour; dragged onto a container, its gases dissolve into acid or condense into methanol.
+[*][b]Cryovial[/b]: a 25 mL vial that only holds cell suspension. The Chem Finisher fills one with 5 mL from dry protein and fat at about 4:1; pour vials together to grow up to five pieces of meat in one batch.
 [*][b]Plutonium Chemical Battery[/b]: a 200 kJ battery that recharges itself every night once given plutonium ampoules.
 [*][b]Advanced Kotton Fabric[/b]: restores its durability every night; how much is set in the mod settings.
 [*][b]Opened Nuclear Waste[/b] and [b]Vitrified Waste[/b]: where nuclear waste reprocessing starts and ends.
-[*][b]Advanced Chemistry Handbook[/b]: notes on every process, sold by the Cartel Vendor.[/list]
+[*][b]Advanced Chemistry Handbook[/b]: notes on every process, with links between chapters; sold by the Cartel Vendor.[/list]
 [h3]Crops and materials[/h3][list][*][b]Xinke Shrub[/b]: a perennial whose leaves hold an alkaloid.
 [*][b]Hollow's Lantern[/b]: a lab-bred chili full of capsaicin.
 [*][b]Acremonium strain[/b]: blended for cephalosporin C; frozen, it can be copied without limit.
 [*][b]Rock Salt Ore[/b]: ordered from GP Mining, crushed for salt.
 [*][b]Nitrocellulose[/b]: nitric acid poured on Kotton fiber; the propellant for rounds.
-[*]New liquids: methanol, acetic acid, ethyl acetate, toluene, nitric acid, TNT, salt, alkaloid, capsaicin, cephalosporin C, plutonium, water glass, silica gel and more.[/list]
+[*]New liquids: methanol, acetic acid, ethyl acetate, toluene, nitric acid, TNT, salt, alkaloid, capsaicin, cephalosporin C, plutonium, water glass, silica gel, cell suspension and more.[/list]
 [h3]Characters[/h3][list][*][b]Cartel Vendor[/b]: from day 5, every 7 days with the Retired Chemist (Joe Wild's upgrade, or the Chemist start), otherwise every 28 days; sells this mod's machines, handbook, batteries, strains, seeds and gas canisters.
 [*][b]Waste Broker[/b]: from day 7, every 7 days; sells nuclear waste.
 [*]The cartel network's contacts, traders, couriers and Security officers (cartel expansion, off by default).[/list]

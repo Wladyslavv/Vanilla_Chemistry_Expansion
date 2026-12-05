@@ -65,6 +65,8 @@ public static class CartelVendor
         ModHook.OnGenerateCustomerNormal -= OnGenerateCustomers;
     }
 
+    // The visit counts when he reaches the counter (MerchantArrivalPatch in NuclearWaste.cs), not when he is queued, so
+    // a vendor queued but never reached (dismissed at closing time) is queued again the next day.
     public static void OnGenerateCustomers(StoreClientManager manager)
     {
         try
@@ -75,14 +77,20 @@ public static class CartelVendor
             {
                 return;
             }
-            ModHelper.SetModDataInt(DreamToxinMod.MOD_ID, LAST_VISIT_KEY, day);
             manager.AddClient(Create());
-            Log.Info("cartel vendor visits on day " + day);
+            Log.Info("cartel vendor queued on day " + day + " (last visit day " + last + ")");
         }
         catch (Exception e)
         {
             Log.Error("cartel vendor visit failed", e);
         }
+    }
+
+    public static void OnArrived()
+    {
+        int day = StoreStation.GetDayCounter();
+        ModHelper.SetModDataInt(DreamToxinMod.MOD_ID, LAST_VISIT_KEY, day);
+        Log.Info("cartel vendor arrived on day " + day);
     }
 
     // Days between visits, checked on each day's customers: buying the Retired Chemist upgrade between two visits

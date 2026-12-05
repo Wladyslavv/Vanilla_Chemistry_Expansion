@@ -146,6 +146,8 @@ public static class IaLiquids
         Rename(FlavorChemistry.TOLUENE, "liquid_toluene");
         Rename(FlavorChemistry.NITRIC_ACID, "liquid_nitric_acid");
         Rename(FlavorChemistry.TNT, "liquid_tnt");
+        Rename(FlavorChemistry.UROTROPINE, "liquid_urotropine");
+        Rename(FlavorChemistry.HMX, "liquid_hmx");
         Dynamite.RefreshNames();
         ChlorineTablets.RefreshNames();
         BlendedWineLabels.RefreshDisplays();
@@ -639,6 +641,11 @@ public static class YeastItems
 [HarmonyPatch(typeof(WineHelper), "InitYeast")]
 public static class InitYeastPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     public static void Postfix(GameItem item)
     {
         YeastItems.Setup(item);
@@ -649,6 +656,11 @@ public static class InitYeastPatch
 [HarmonyPatch(typeof(WineHelper), "InitIllegalYeast")]
 public static class InitIllegalYeastPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     public static void Postfix(GameItem item)
     {
         YeastItems.Setup(item);
@@ -658,6 +670,11 @@ public static class InitIllegalYeastPatch
 [HarmonyPatch(typeof(WineHelper), "InitInfiniteYeast")]
 public static class InitInfiniteYeastPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     public static void Postfix(GameItem item)
     {
         YeastItems.Setup(item);
@@ -667,6 +684,11 @@ public static class InitInfiniteYeastPatch
 [HarmonyPatch(typeof(ChemicalHelper), "HandleTemperatureReaction")]
 public static class IaTemperatureReactionPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem container)
     {
         try
@@ -688,6 +710,11 @@ public static class IaTemperatureReactionPatch
 [HarmonyPatch(typeof(MachineFridge), "CoolZoneContainers")]
 public static class IaFreezerPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     // Only called while the fridge has power; the chill zone targets 3 C, the freezer -18 C.
     private static void Postfix(GameGridInventory zone, double targetTemp)
     {
@@ -708,6 +735,11 @@ public static class IaFreezerPatch
 [HarmonyPatch(typeof(ChemicalHelper), "RunNightlyChemicalSimulation")]
 public static class NightSimulationPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Prefix()
     {
         Fermentation.IsNight = true;
@@ -723,6 +755,11 @@ public static class NightSimulationPatch
 [HarmonyPatch(typeof(WaterScannerUIManager), "GetTestedString")]
 public static class ScannerTemperaturePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem currentWaterContainer, ref string __result)
     {
         if (currentWaterContainer == null || !currentWaterContainer.IsTag("CONTAINER_TEMP_TAG"))

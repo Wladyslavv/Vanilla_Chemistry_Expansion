@@ -7,7 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public static class GuideBook
+public static partial class GuideBook
 {
     public const string BOOK_ID = "vce_advanced_chemistry";
     public const string ITEM_ID = "vce.advanced_chem_guide";
@@ -92,17 +92,25 @@ public static class GuideBook
             List<Bookmark> marks = new List<Bookmark>();
             marks.Add(new Bookmark("cover", 0));
             AddPage(book, bookTitle, null, Localized("guide_book_intro"), true);
+            chapterLines.Clear();
             foreach (HandNote note in Notes.All)
             {
                 marks.Add(new Bookmark(note.NameKey, book.pages.Count));
+                List<string> lines = Lines(DreamToxinMod.MOD_ID, note.LineKeys);
+                chapterLines[note.NameKey] = lines;
                 AddNote(
                     book,
                     bookTitle,
                     Localized(note.NameKey),
-                    Lines(DreamToxinMod.MOD_ID, note.LineKeys));
+                    lines);
             }
             AddExternalSections(book, marks);
             AddBookmarks(book, marks);
+            // Appendices after everything else, without a bookmark tab (marks is the bookmarks' own list by now).
+            List<Bookmark> chapters = new List<Bookmark>(marks);
+            appendixStart = book.pages.Count;
+            AddHplcManual(book, bookTitle, chapters);
+            AddLinks(book, chapters);
             // No PaperItemData: the paper registry would add the item to the directory only after every
             // other mod (item spawners included) has read it. CreateItem registers it with our other items.
             book.item = null;
@@ -1932,6 +1940,7 @@ public static class GuideBook
         ApplyGameButton(paper, "zoom", "paper_buttons_screen_0");
         ApplyCrispImages(paper);
         BindBookmarks(paper);
+        BindLinks(paper);
     }
 
     // Bookmarks: a coloured tab per chapter sticking out of the notebook's right edge (art/bookmarks). They are chrome
@@ -2057,6 +2066,7 @@ public static class GuideBook
             return;
         }
         // The chapter being read: the one starting latest at or before this page (side tabs are out of page order).
+        // None in the appendices, which have no tab.
         int current = 0;
         for (int index = 0; index < bookmarks.Count; index++)
         {
@@ -2064,6 +2074,10 @@ public static class GuideBook
             {
                 current = index;
             }
+        }
+        if (pageIndex >= appendixStart)
+        {
+            current = -1;
         }
         for (int index = 0; index < bookmarks.Count; index++)
         {

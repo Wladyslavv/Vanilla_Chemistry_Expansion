@@ -30,6 +30,7 @@ TABS = [
     ("lantern_notes_name",      "b5463f", "icon_lantern"),
     ("electrolysis_notes_name", "4aa8c8", "icon_electrolyzer"),
     ("antibiotic_notes_name",   "4f72c0", "icon_antibiotic"),
+    ("artificial_meat_notes_name", "d4706a", "icon_artificial_meat"),
     ("ext",                     "8a8a80", "book2"),
 ]
 

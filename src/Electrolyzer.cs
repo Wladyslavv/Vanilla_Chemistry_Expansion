@@ -666,6 +666,11 @@ public class ElectrolysisLines : SpritePixelElement, TooltipListener
 [HarmonyPatch(typeof(GeneralHelper), "SetItemOwned", new Type[] { typeof(GameItem), typeof(bool) })]
 public static class ElectrolyzerOwnershipPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem item, bool own)
     {
         try

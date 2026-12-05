@@ -403,6 +403,11 @@ public static class CartelNote
 [HarmonyPatch(typeof(StoreReputation), "RemoveCartelFaction")]
 public static class CartelNetworkJoinPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix()
     {
         if (PlayerStore.Instance != null && PlayerStore.Instance.isCartelExited)
@@ -416,6 +421,11 @@ public static class CartelNetworkJoinPatch
 [HarmonyPatch(typeof(SoldItem), "TrackItem")]
 public static class CartelNetworkSalePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem gameItem, StoreClient storeClient, int soldPrice)
     {
         try
@@ -436,6 +446,11 @@ public static class CartelNetworkSalePatch
 [HarmonyPatch(typeof(StoreClient), "IsClientRefusingItem")]
 public static class CartelNoteRefusalPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem gameItem, ref bool __result)
     {
         if (!__result && CartelNote.IsNote(gameItem))
@@ -651,6 +666,11 @@ public static class CartelBoycott
 [HarmonyPatch(typeof(StoreClient), "IsClientRefusingItem")]
 public static class CartelBoycottRefusalPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(StoreClient __instance, GameItem gameItem, ref bool __result)
     {
         if (!__result && CartelBoycott.Refuses(__instance, gameItem))
@@ -1152,6 +1172,11 @@ public static class CartelSweep
 [HarmonyPatch(typeof(GameItem), "OnAddedToWeightedArea")]
 public static class CartelSweepPricePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem __instance)
     {
         try
@@ -1186,6 +1211,11 @@ public static class CartelSweepPricePatch
 [HarmonyPatch(typeof(PlayerStore), "SellItem")]
 public static class CartelSweepSalePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix()
     {
         try
@@ -1206,6 +1236,11 @@ public static class CartelSweepSalePatch
 [HarmonyPatch(typeof(StoreReputationPerk), "GetLocalizedPerkName")]
 public static class CartelSweepPerkNamePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(StoreReputationPerk __instance, ref string __result)
     {
         if (__instance != null && __instance.perkId == CartelSweep.PERK_ID)
@@ -1218,6 +1253,11 @@ public static class CartelSweepPerkNamePatch
 [HarmonyPatch(typeof(StoreReputationPerk), "GetLocalizedDescription")]
 public static class CartelSweepPerkDescPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(StoreReputationPerk __instance, ref string __result)
     {
         if (__instance != null && __instance.perkId == CartelSweep.PERK_ID)
@@ -1230,6 +1270,11 @@ public static class CartelSweepPerkDescPatch
 [HarmonyPatch(typeof(StoreReputationPerk), "GetLocalizedFlavorText")]
 public static class CartelSweepPerkFlavorPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(StoreReputationPerk __instance, ref string __result)
     {
         if (__instance != null && __instance.perkId == CartelSweep.PERK_ID)
@@ -1365,6 +1410,11 @@ public static class CartelNetworkPerks
 [HarmonyPatch(typeof(PlayerStore), "OnLateShutterOpen")]
 public static class CartelNetworkRetiredPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(PlayerStore __instance)
     {
         try
@@ -1385,6 +1435,11 @@ public static class CartelNetworkRetiredPatch
 [HarmonyPatch(typeof(StoreReputationPerk), "GetLocalizedPerkName")]
 public static class CartelNetworkPerkNamePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(StoreReputationPerk __instance, ref string __result)
     {
         string key = __instance != null ? CartelNetworkPerks.TextKey(__instance.perkId) : null;
@@ -1398,6 +1453,11 @@ public static class CartelNetworkPerkNamePatch
 [HarmonyPatch(typeof(StoreReputationPerk), "GetLocalizedDescription")]
 public static class CartelNetworkPerkDescPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(StoreReputationPerk __instance, ref string __result)
     {
         string key = __instance != null ? CartelNetworkPerks.TextKey(__instance.perkId) : null;
@@ -1411,6 +1471,11 @@ public static class CartelNetworkPerkDescPatch
 [HarmonyPatch(typeof(StoreReputationPerk), "GetLocalizedFlavorText")]
 public static class CartelNetworkPerkFlavorPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(StoreReputationPerk __instance, ref string __result)
     {
         string key = __instance != null ? CartelNetworkPerks.TextKey(__instance.perkId) : null;
@@ -1463,6 +1528,11 @@ public static class CartelNetworkBoycott
 [HarmonyPatch(typeof(StoreClientManager), "AddClient")]
 public static class CartelNetworkBoycottAddPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool Prefix(StoreClient storeClient)
     {
         if (CartelNetworkBoycott.IsBlocked(storeClient))
@@ -1477,6 +1547,11 @@ public static class CartelNetworkBoycottAddPatch
 [HarmonyPatch(typeof(StoreClientManager), "AddNextClient")]
 public static class CartelNetworkBoycottAddNextPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool Prefix(StoreClient storeClient)
     {
         if (CartelNetworkBoycott.IsBlocked(storeClient))
@@ -1704,6 +1779,11 @@ public static class CartelTrader
 [HarmonyPatch(typeof(GameItem), "OnAddedToWeightedArea")]
 public static class CartelTraderPricePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem __instance)
     {
         try
@@ -1796,6 +1876,11 @@ public static class CartelTightLips
 [HarmonyPatch(typeof(SoldItem), "HandleSoldItem")]
 public static class CartelTightLipsPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Prefix()
     {
         try
@@ -1872,6 +1957,11 @@ public static class CartelProtection
 [HarmonyPatch(typeof(PlayerStore), "UpdateServiceCost")]
 public static class CartelProtectionCostPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Prefix()
     {
         CartelProtection.Sync();
@@ -1881,6 +1971,11 @@ public static class CartelProtectionCostPatch
 [HarmonyPatch(typeof(EndOfDayUIManager), "InitUI")]
 public static class CartelProtectionEndOfDayPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Prefix()
     {
         CartelProtection.Sync();
@@ -2264,6 +2359,11 @@ public static class CartelSupply
 [HarmonyPatch(typeof(StorePhoneClient), "GetLocalizedDisplayName")]
 public static class CartelSupplyNamePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(StorePhoneClient __instance, ref string __result)
     {
         if (__instance != null && __instance.dialogFuncId == CartelSupply.DIALOG_ID)
@@ -2309,6 +2409,11 @@ public static class CartelFriends
 [HarmonyPatch(typeof(StoreClientListSecurity), "GraftArrestDialogue")]
 public static class CartelFriendsArrestPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool Prefix(StoreClient storeClient)
     {
         try
@@ -2326,6 +2431,11 @@ public static class CartelFriendsArrestPatch
 [HarmonyPatch(typeof(StoreClientListSecurity), "GraftExecutionDialogue")]
 public static class CartelFriendsExecutionPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool Prefix(StoreClient storeClient)
     {
         try
@@ -2343,6 +2453,11 @@ public static class CartelFriendsExecutionPatch
 [HarmonyPatch(typeof(SecData), "GetFineValue")]
 public static class CartelFriendsFinePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(ref int __result)
     {
         if (CartelFriends.IsActive() && __result > CartelFriends.FINE_CAP)
@@ -2355,6 +2470,11 @@ public static class CartelFriendsFinePatch
 [HarmonyPatch(typeof(SecData), "GetProjectedSentence")]
 public static class CartelFriendsSentencePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(SecData __instance, ref string __result)
     {
         if (CartelFriends.IsActive() && __instance.GetTotalCrimeValue() >= 100)
@@ -2370,6 +2490,11 @@ public static class CartelFriendsSentencePatch
 [HarmonyPatch(typeof(StoreReputation), "ModSecReputation")]
 public static class CartelFriendsFineRepPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     public const int VANILLA_FINE_REP = -10;
 
     private static bool Prefix(int amount)
@@ -2395,8 +2520,8 @@ public static class CartelFriendsFineRepPatch
 //
 // "Peer" (同行): a seller with vanilla's thief look (the shady sprites vanilla thieves use). He lays random contraband
 // on the outer counter until it is full or holds MAX_ITEMS of his (so a mod that enlarges the counter does not get a
-// flood), at its plain value (no markup), and says nothing but "......" when the player buys. The contraband pool is
-// every item vanilla or a mod marks as contraband with a value, scanned once from the item directory, minus vanilla's
+// flood), at its value plus a 15% supplier markup and vanilla's contraband markup for its level, and says nothing but "......" when the player buys. The contraband pool is
+// every item vanilla or a mod marks as contraband with a value, scanned once a session from the item directory in the background (BUILD_PER_FRAME below), minus vanilla's
 // unimplemented items (UnusedDirectory) and story items (IMPORTANT_TAG, including the ones vanilla tags only on load)
 // and display-only props; plus a 10% chance of a large hidden compartment. Visits: a 20% chance each day, at most once
 // every 3 days.
@@ -2415,12 +2540,28 @@ public static class CartelPeer
     // Now and then a large hidden compartment (vanilla smuggler_bay_mod), laid first so it still fits.
     public const string LARGE_BAY_ID = "smuggler_bay_mod";
     public const int LARGE_BAY_CHANCE = 10;
+    // Percent added to everything he sells, on top of vanilla's contraband markup.
+    public const int SUPPLIER_MARKUP = 15;
 
-    private static List<string> pool;
+    // The contraband pool depends only on the item directory (the mods loaded), so it is built once per game session.
+    // Building it means creating every item in the directory once, which stalled the frame the Peer first laid out
+    // his goods. Now it is built in the background instead, BUILD_PER_FRAME items a frame, starting once a save has
+    // loaded (or a day begins) while the cartel expansion and the Peer are on; a Peer who comes before it is done
+    // finishes the rest at once.
+    public const int BUILD_PER_FRAME = 40;
+    private static List<string> pool;            // the finished pool, null until then
+    private static List<string> building;        // the pool so far
+    private static List<string> buildIds;        // every directory id, in the order they are checked
+    private static HashSet<string> buildUnused;
+    private static int buildIndex;
+    private static int buildGeneration;          // the running build's number; a newer one makes an older one stop
+    private static bool buildRunning;
+    private static int buildFrame;               // the last frame the running build checked in
 
     public static void Enable()
     {
         ModHook.OnGenerateCustomerNormal += OnGenerateCustomers;
+        ModHook.OnGameLoadedLate += StartBackgroundBuild;
         try
         {
             ModHelper.AddDebugFunction(DreamToxinMod.MOD_ID, "Modding", "Cartel merchants: Peer visits now",
@@ -2435,6 +2576,7 @@ public static class CartelPeer
     public static void Disable()
     {
         ModHook.OnGenerateCustomerNormal -= OnGenerateCustomers;
+        ModHook.OnGameLoadedLate -= StartBackgroundBuild;
     }
 
     public static bool IsPeer(StoreClient client)
@@ -2448,6 +2590,8 @@ public static class CartelPeer
         {
             return;
         }
+        // The expansion or the Peer may have been switched on since the save loaded.
+        StartBackgroundBuild();
         try
         {
             if (manager == null || !CartelNetwork.IsMember())
@@ -2470,50 +2614,139 @@ public static class CartelPeer
         }
     }
 
-    // Every contraband item in the directory, built once.
+    // Every contraband item in the directory: the background build's result, or (if a Peer comes before it is done) the
+    // rest of it built now.
     private static List<string> Pool()
+    {
+        if (pool == null)
+        {
+            BuildSome(-1);
+        }
+        return pool ?? new List<string>();
+    }
+
+    // Starts (or resumes) building the pool in the background, if it is not built, the Peer can come, and nothing is
+    // building it already. The coroutine is the mod's own (ModHelper), so the game stops it when it switches the mod off,
+    // and its mod scan refuses coroutines started on another object ("threads"). If one stopped without finishing (it
+    // threw, or was stopped), it no longer checks in and the next call picks up where it left off.
+    public static void StartBackgroundBuild()
+    {
+        try
+        {
+            if (pool != null || !IaSettings.CartelEnabled || !IaSettings.CartelPeerEnabled)
+            {
+                return;
+            }
+            if (buildRunning && UnityEngine.Time.frameCount - buildFrame <= 2)
+            {
+                return;
+            }
+            buildRunning = true;
+            buildFrame = UnityEngine.Time.frameCount;
+            if (ModHelper.StartCoroutine(DreamToxinMod.MOD_ID, BuildInBackground(++buildGeneration)) == null)
+            {
+                buildRunning = false;
+            }
+        }
+        catch (Exception e)
+        {
+            buildRunning = false;
+            Log.Error("cartel peer pool: starting the background build failed", e);
+        }
+    }
+
+    private static System.Collections.IEnumerator BuildInBackground(int generation)
+    {
+        while (pool == null)
+        {
+            yield return null;
+            if (generation != buildGeneration)
+            {
+                yield break;                     // superseded by a newer build
+            }
+            buildFrame = UnityEngine.Time.frameCount;
+            BuildSome(BUILD_PER_FRAME);
+        }
+        if (generation == buildGeneration)
+        {
+            buildRunning = false;
+        }
+    }
+
+    // Checks up to budget more directory items (all that are left when budget < 0); the pool is set once all are done.
+    private static void BuildSome(int budget)
     {
         if (pool != null)
         {
-            return pool;
+            return;
         }
-        pool = new List<string>();
-        HashSet<string> unused = new HashSet<string>(DirectoryMaster.GetIdentifierList<GameItem>(UNUSED_DIRECTORY));
-        foreach (string id in DirectoryMaster.GetIdentifierList<GameItem>(null))
+        try
         {
-            if (unused.Contains(id))
+            if (buildIds == null)
             {
-                continue;
+                buildUnused = new HashSet<string>(DirectoryMaster.GetIdentifierList<GameItem>(UNUSED_DIRECTORY));
+                buildIds = new List<string>(DirectoryMaster.GetIdentifierList<GameItem>(null));
+                building = new List<string>();
+                buildIndex = 0;
             }
-            GameItem item = null;
-            try
+            int end = budget < 0 ? buildIds.Count : Math.Min(buildIds.Count, buildIndex + budget);
+            for (; buildIndex < end; buildIndex++)
             {
-                item = DirectoryMaster.Item(id, false);
-                if (item == null)
-                {
-                    continue;
-                }
-                // Some story items get IMPORTANT_TAG only when a save loads, not in their factory.
-                GeneralHelper.LoadImportantStoryItemTag(item);
-                if (ContrabandHelper.IsContraband(item) && item.unitValue > 0
-                    && !item.IsTag("IMPORTANT_TAG") && !item.IsTag(GeneralHelper.DISPLAY_ONLY_TAG))
-                {
-                    pool.Add(id);
-                }
+                CheckItem(buildIds[buildIndex]);
             }
-            catch
+            if (buildIndex >= buildIds.Count)
             {
-            }
-            finally
-            {
-                if (item != null)
-                {
-                    item.Destroy();
-                }
+                pool = building;
+                building = null;
+                buildIds = null;
+                buildUnused = null;
+                Log.Info("cartel merchants: " + pool.Count + " contraband items in the Peer's pool: " + string.Join(", ", pool.ToArray()));
             }
         }
-        Log.Info("cartel merchants: " + pool.Count + " contraband items in the Peer's pool: " + string.Join(", ", pool.ToArray()));
-        return pool;
+        catch (Exception e)
+        {
+            // Keep what was found rather than trying again every frame.
+            pool = building ?? new List<string>();
+            building = null;
+            buildIds = null;
+            buildUnused = null;
+            Log.Error("cartel peer pool: building it failed; using the " + pool.Count + " items found so far", e);
+        }
+    }
+
+    // One directory item: in the pool if it is valued contraband and neither a story item nor a display-only prop.
+    private static void CheckItem(string id)
+    {
+        if (buildUnused.Contains(id))
+        {
+            return;
+        }
+        GameItem item = null;
+        try
+        {
+            item = DirectoryMaster.Item(id, false);
+            if (item == null)
+            {
+                return;
+            }
+            // Some story items get IMPORTANT_TAG only when a save loads, not in their factory.
+            GeneralHelper.LoadImportantStoryItemTag(item);
+            if (ContrabandHelper.IsContraband(item) && item.unitValue > 0
+                && !item.IsTag("IMPORTANT_TAG") && !item.IsTag(GeneralHelper.DISPLAY_ONLY_TAG))
+            {
+                building.Add(id);
+            }
+        }
+        catch
+        {
+        }
+        finally
+        {
+            if (item != null)
+            {
+                item.Destroy();
+            }
+        }
     }
 
     // Random contraband until the outer counter takes no more (a few misses in a row: big items may not fit while
@@ -2568,6 +2801,23 @@ public static class CartelPeer
         return DirectoryMaster.Item(id, false);
     }
 
+    // The Peer's supplier markup: a client feature like vanilla's (inventor, retired chemist), labelled with vanilla's
+    // "supplier markup" text, a flat SUPPLIER_MARKUP percent whatever the difficulty. Dropped again when the item
+    // leaves the back counter, as vanilla drops every client feature.
+    private static ItemFeature SupplierMarkup()
+    {
+        ItemFeature feature = new ItemFeature(ItemFeature.FeatureType.ClientTemporary);
+        feature.identifier = "vceCartelPeerMarkup";
+        feature.category = "vceCartelPeerMarkup";
+        feature.valueStage = ItemFeature.ValueStage.Market;
+        string label = LocHelper.GetLocalizedMechanic("item_feature_supplier_markup");
+        feature.SetPublicDisplay(label);
+        feature.SetActualDisplay(label);
+        feature.isFeatureMatch = true;
+        feature.SetPreExposedValueMod(SUPPLIER_MARKUP);
+        return feature;
+    }
+
     // An item that does not fit is destroyed, not left behind.
     private static bool TryLay(GameItem item)
     {
@@ -2592,6 +2842,17 @@ public static class CartelPeer
         client.clientFaction = CartelNetwork.FACTION_ID;
         client.tradeReputationMultiplier = CartelTradeRep.MULTIPLIER;  // 4x Cartel Network reputation, buying or selling
         client.clientIntent = StoreClient.ClientIntent.SELL;
+        // Prices: vanilla's contraband markup for the item's contraband level (as the Hypertech Smuggler charges), and a
+        // flat SUPPLIER_MARKUP on everything, both shown and applied when an item is put on the back counter.
+        client.chargesContrabandMarkup = true;
+        client.onItemAddedToWeighted = (Action<GameItem>)Delegate.Combine(client.onItemAddedToWeighted,
+            (Action<GameItem>)delegate(GameItem item)
+            {
+                if (item != null && !GeneralHelper.IsItemOwned(item))
+                {
+                    item.AddItemFeature(SupplierMarkup());
+                }
+            });
         client.mainDialogue.SetText(client.displayName, Text.Get("cartel_peer_1")).SetEndAction(delegate
         {
             try
@@ -2617,6 +2878,11 @@ public static class CartelPeer
 [HarmonyPatch(typeof(StoreClientDialogList), "CreateAfterBuyingFromClientDialog")]
 public static class CartelPeerAfterBuyPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(string clientName, Dialogue __result)
     {
         try
@@ -2760,6 +3026,11 @@ public static class CartelTourist
 [HarmonyPatch(typeof(StoreClientManager), "HandleNormalClient")]
 public static class CartelTouristNormalClientPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Prefix(StoreClientManager __instance, out HashSet<StoreClient> __state)
     {
         __state = __instance != null && __instance.clientStack != null ? new HashSet<StoreClient>(__instance.clientStack) : null;
@@ -2775,6 +3046,11 @@ public static class CartelTouristNormalClientPatch
 [HarmonyPatch(typeof(StoreClient), "IsClientRefusingItem")]
 public static class CartelTouristRefusalPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(StoreClient __instance, GameItem gameItem, ref bool __result)
     {
         if (!__result && CartelTourist.IsTourist(__instance) && gameItem != null && !ContrabandHelper.IsContraband(gameItem))
@@ -2788,6 +3064,11 @@ public static class CartelTouristRefusalPatch
 [HarmonyPatch(typeof(StoreClientDialogList), "CreateAfterSellingToClientDialog")]
 public static class CartelTouristAfterSellPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(string clientName, Dialogue __result)
     {
         try
@@ -2811,6 +3092,11 @@ public static class CartelTouristAfterSellPatch
 [HarmonyPatch(typeof(SecData), "ApplyCrimeModifier", new Type[] { typeof(StoreClient), typeof(int) })]
 public static class CartelMerchantCrimePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(StoreClient client, int value, ref int __result)
     {
         if (IaSettings.CartelEnabled && (CartelTrader.IsTrader(client) || CartelPeer.IsPeer(client) || CartelTourist.IsTourist(client)))
@@ -2833,6 +3119,11 @@ public static class CartelTradeRep
 [HarmonyPatch(typeof(StoreReputation), "OnItemTraded")]
 public static class CartelTouristTradeRepPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool busy;
 
     private static void Postfix(string factionId, int value, int originalValue, StoreClient storeClient, bool isPlayerSold, GameItem gameItem)

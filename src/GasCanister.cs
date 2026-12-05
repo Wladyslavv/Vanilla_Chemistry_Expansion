@@ -641,6 +641,11 @@ public static class GasCanister
 [HarmonyPatch(typeof(MachineHeatingPlate), "HeatingPlate")]
 public static class HeatingPlateCanisterPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem __result)
     {
         try
@@ -691,6 +696,11 @@ public static class HeatingPlateCanisterPatch
 [HarmonyPatch(typeof(MachineFridge), "MayZoneAcceptItem")]
 public static class CanisterFridgeAcceptPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem item, ref bool __result)
     {
         try
@@ -712,6 +722,11 @@ public static class CanisterFridgeAcceptPatch
 [HarmonyPatch(typeof(MachineFridge), "CoolZoneContainers")]
 public static class CanisterFridgeCoolPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameGridInventory zone, double targetTemp, double degreesPerSecond)
     {
         try
@@ -745,6 +760,11 @@ public static class CanisterFridgeCoolPatch
 [HarmonyPatch(typeof(ItemContextHandler), "SetButtonColor")]
 public static class CanisterVentLabelPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(RichTextElement button, RichTextElement selectedButton, bool isEnabled, GameItem ___currentItem,
         RichTextElement ___buttonToggle, RenderHandler.ColorPalette ___textColor, RenderHandler.ColorPalette ___textDisabledColor,
         RenderHandler.ColorPalette ___textSelectColor, RenderHandler.ColorPalette ___textSelectDisabledColor)

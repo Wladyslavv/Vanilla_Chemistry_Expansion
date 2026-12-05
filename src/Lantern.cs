@@ -508,6 +508,11 @@ public static class Lantern
 [HarmonyPatch(typeof(RenderHandler), "LoadFromAtlas")]
 public static class LanternMachineSpritePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool Prefix(string name, ref Sprite __result)
     {
         if (name == null || !name.StartsWith(Lantern.GROWING_PREFIX))
@@ -558,6 +563,11 @@ public static class LanternBuyers
 [HarmonyPatch(typeof(StoreClient), "IsClientRefusingItem")]
 public static class LanternRefusePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(StoreClient __instance, GameItem gameItem, ref bool __result)
     {
         if (!__result && LanternBuyers.Refuses(__instance, gameItem))
@@ -718,6 +728,11 @@ public static class LanternEvidence
 [HarmonyPatch(typeof(SecData), "CheckSoldContraband")]
 public static class LanternSoldPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem gameItem, StoreClient client)
     {
         try
@@ -735,6 +750,11 @@ public static class LanternSoldPatch
 [HarmonyPatch(typeof(PlayerStore), "SellItemFromTable")]
 public static class LanternSaleLinePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Prefix()
     {
         try
@@ -751,6 +771,11 @@ public static class LanternSaleLinePatch
 [HarmonyPatch(typeof(PlayerStore), "AcceptBarter")]
 public static class LanternBarterLinePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Prefix()
     {
         try

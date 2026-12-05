@@ -18,8 +18,9 @@ cp "$PROJECT"/src/*.cs "$BUILD/"
 refs=()
 # UnityEngine.UI: the electrolyzer's window connector subclasses a vanilla UI element (SpritePixelElement), and the
 # handbook styles the paper UI's images (Canvas is in UnityEngine.UIModule). Unity.TextMeshPro: the handbook styles its
-# page number text.
-for dll in mscorlib netstandard System System.Core Assembly-CSharp UnityEngine.CoreModule UnityEngine.UI UnityEngine.UIModule UnityEngine.TextRenderingModule Unity.TextMeshPro 0Harmony; do
+# page number text and finds its hyperlinks. InputLegacyModule: the handbook watches the mouse for link clicks.
+# Unity.Localization and Unity.ResourceManager: patches wait for the game's localization initialization (DeferredPatches).
+for dll in mscorlib netstandard System System.Core Assembly-CSharp UnityEngine.CoreModule UnityEngine.UI UnityEngine.UIModule UnityEngine.InputLegacyModule UnityEngine.TextRenderingModule Unity.TextMeshPro Unity.Localization Unity.ResourceManager 0Harmony; do
     refs+=("-r:$MANAGED/$dll.dll")
 done
 

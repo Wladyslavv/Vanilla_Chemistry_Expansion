@@ -183,6 +183,11 @@ public static class Condenser
                 }
                 ApplyCondenserSprite(self);
             };
+            // Right-click "Vent" (the vanilla toggle button, as on the gas canister) empties the vapour chamber the
+            // condenser keeps when it is taken off a still. A double-click never gets there: a liquid container selects.
+            item.mayToggleSlotItemFunc = (GameItem s, GameInventory _, SlotMarker __) => IsCondenser(s) && GeneralHelper.IsItemOwned(s);
+            item.canToggleSlotItemFunc = (GameItem s, GameInventory _, SlotMarker __) => HasVapourTag(s);
+            item.onToggleSlotItemFunc = delegate(GameItem s, GameInventory _, SlotMarker __) { VentCondenser(s); };
             ModHelper.SetSource(item, DreamToxinMod.MOD_ID, DreamToxinMod.MOD_NAME);
             ApplyCondenserSprite(item);
         }
@@ -242,7 +247,11 @@ public static class Condenser
                     new MachineryText(Text.Get(ModeKeys[m]), 6, HorizontalAlignmentOptions.Left, false))
                     .SetMainAlign(MachineryStack.Align.Start));
             }
-            List<PixelElement> modeRows = new List<PixelElement> { switchRows, ui.Info, ui.Status };
+            // Vent: the still's right-click toggle already takes the condenser off, and an activate entry would fire on
+            // every double-click that opens this window, so venting the chamber is a button here.
+            MachineryButton vent = new MachineryButton(Text.Get("still_btn_vent"));
+            vent.SetCallback(delegate { VentStill(still); });
+            List<PixelElement> modeRows = new List<PixelElement> { switchRows, ui.Info, vent, ui.Status };
 
             row.Add(MachineHelper.Panel(Text.Get("still_label_battery"), ui.Battery, "battery", true));
             row.Add(MachineHelper.Panel(Text.Get("still_label_collect"), MachineHelper.WrapInIntake(ui.Receiver, true),
@@ -1082,6 +1091,38 @@ public static class Condenser
         return colour;
     }
 
+    // ---- venting ---------------------------------------------------------------------------------------------------
+
+    private static bool HasVapourTag(GameItem item)
+    {
+        return item != null && item.IsTag(VAPOUR_TAG) && !string.IsNullOrEmpty(item.GetTagReadonly(VAPOUR_TAG).GetString());
+    }
+
+    // A loose condenser: drop the vapour it carried off the still.
+    public static void VentCondenser(GameItem condenser)
+    {
+        if (!IsCondenser(condenser) || !HasVapourTag(condenser))
+        {
+            return;
+        }
+        condenser.DisableTag(VAPOUR_TAG, true);
+        Notify(Text.Get("condenser_vented"));
+    }
+
+    // A still: empty its vapour chamber (the window's Vent button).
+    public static void VentStill(GameItem still)
+    {
+        Ui ui;
+        if (!stills.TryGetValue(still, out ui))
+        {
+            return;
+        }
+        ui.Vapour = new List<Dictionary<string, int>>();
+        SaveVapour(still, ui);
+        Notify(Text.Get("condenser_vented"));
+        Refresh(still);
+    }
+
     private static void Notify(string text)
     {
         if (StoreUIManager.Instance != null)
@@ -1165,6 +1206,11 @@ public static class Condenser
 [HarmonyPatch(typeof(ChemicalHelper), "HandleBoilingReaction")]
 public static class StillBoilingPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     [HarmonyPriority(Priority.First)]
     private static void Prefix(GameItem container, out Dictionary<string, int> __state)
     {
@@ -1233,6 +1279,11 @@ public static class StillBoilingPatch
 [HarmonyPatch(typeof(MachineHeatingPlate), "HeatingPlate")]
 public static class HeatingPlateRefuseCondenserPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem __result)
     {
         try
@@ -1257,20 +1308,27 @@ public static class HeatingPlateRefuseCondenserPatch
 [HarmonyPatch(typeof(ItemContextHandler), "SetButtonColor")]
 public static class StillDetachLabelPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(RichTextElement button, RichTextElement selectedButton, bool isEnabled, GameItem ___currentItem,
         RichTextElement ___buttonToggle, RenderHandler.ColorPalette ___textColor, RenderHandler.ColorPalette ___textDisabledColor,
         RenderHandler.ColorPalette ___textSelectColor, RenderHandler.ColorPalette ___textSelectDisabledColor)
     {
         try
         {
-            if (button == null || button != ___buttonToggle || !Condenser.IsStill(___currentItem))
+            bool still = Condenser.IsStill(___currentItem);
+            if (button == null || button != ___buttonToggle || (!still && !Condenser.IsCondenser(___currentItem)))
             {
                 return;
             }
             bool selected = button == selectedButton;
             RenderHandler.ColorPalette color = !isEnabled ? (selected ? ___textSelectDisabledColor : ___textDisabledColor)
                 : (selected ? ___textSelectColor : ___textColor);
-            button.SetText(Text.Get("still_detach"), 10000, color);
+            // On a still it takes the condenser off; on a loose condenser it vents the vapour it carries.
+            button.SetText(Text.Get(still ? "still_detach" : "condenser_vent"), 10000, color);
         }
         catch (Exception e)
         {

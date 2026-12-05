@@ -127,6 +127,11 @@ public static class ChlorineTablets
 [HarmonyPatch(typeof(MachineChemFinisher), "ChemFinisher")]
 public static class ChemFinisherCanisterSlotPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(GameItem __result)
     {
         try
@@ -161,6 +166,11 @@ public static class ChemFinisherCanisterSlotPatch
 [HarmonyPatch(typeof(MachineChemFinisher), "CanOutput")]
 public static class ChemFinisherCanisterOutputPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool Prefix(GameItem machine, GameSlotInventory containerSlot, ref bool __result)
     {
         try
@@ -190,6 +200,11 @@ public static class ChemFinisherCanisterOutputPatch
 [HarmonyPatch(typeof(ChemicalHelper), "TransferLiquidToChem")]
 public static class ChemFinisherCanisterTransferPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool Prefix(GameItem container, GameItem chemicalItem, int volumeInPart)
     {
         if (!GasCanister.IsCanister(container))
@@ -213,6 +228,11 @@ public static class ChemFinisherCanisterTransferPatch
 [HarmonyPatch(typeof(ChemicalProductHelper), "GradeProduct")]
 public static class ChlorineTabletsGradePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool Prefix(GameItem item)
     {
         if (item == null || item.identifier != ChlorineTablets.ITEM_ID)
@@ -235,6 +255,11 @@ public static class ChlorineTabletsGradePatch
 [HarmonyPatch(typeof(AchievementTracker), "CheckLabPure")]
 public static class ChlorineTabletsAchievementPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool Prefix(GameItem outputItem)
     {
         return outputItem == null || outputItem.identifier != ChlorineTablets.ITEM_ID;

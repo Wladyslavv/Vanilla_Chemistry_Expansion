@@ -26,10 +26,18 @@ public static class SaltOre
 
     // Salt dissolves (particle size 5, passes every filter) and does not boil off.
     public const string SALT_ID = "vce_salt";
-    // Millilitres per ore at no blender loss: twice the powder of a metal ore (about 40 mL), nearly all salt.
-    public const double SALT_ML = 80.0;
-    public const double CLAY_ML = 4.0;
-    public const double MINERAL_ML = 3.0;
+    // Millilitres per ore at no blender loss: scaled 5x alongside metal ore (now ~200 mL), nearly all salt.
+    public const double SALT_ML = 400.0;
+    public const double CLAY_ML = 20.0;
+    public const double MINERAL_ML = 15.0;
+
+    public static void ApplyContents(GameItem item)
+    {
+        ChemicalHelper.InitChemItem(item, true, false);
+        ChemicalHelper.SetChemContentML(item, SALT_ID, SALT_ML);
+        ChemicalHelper.SetChemContentML(item, "physical_contaminant", CLAY_ML);
+        ChemicalHelper.SetChemContentML(item, "mineral", MINERAL_ML);
+    }
 
     // From Content.EnsureRegistered, once the game language is set.
     public static void Register()
@@ -81,10 +89,7 @@ public static class SaltOre
             item.SetGameItemType("BASIC_MATERIAL");
             AudioHelper.InitSolidMetal(item);
             // Blendable in any blender; vanilla's module loss (35% with none, 0 with four) still applies.
-            ChemicalHelper.InitChemItem(item, true, false);
-            ChemicalHelper.SetChemContentML(item, SALT_ID, SALT_ML);
-            ChemicalHelper.SetChemContentML(item, "physical_contaminant", CLAY_ML);
-            ChemicalHelper.SetChemContentML(item, "mineral", MINERAL_ML);
+            ApplyContents(item);
             BeerSprites.Apply(item, SPRITE);
             ModHelper.SetSource(item, DreamToxinMod.MOD_ID, DreamToxinMod.MOD_NAME);
         }
@@ -126,6 +131,11 @@ public static class SaltOre
 [HarmonyPatch(typeof(PhoneDialogList), "MiningRegular")]
 public static class SaltOrderPhonePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     public const int PHONE_CHOICES = 3;
 
     private static void Postfix(Dialogue __result)
@@ -243,6 +253,11 @@ public static class SaltOrderPhonePatch
 [HarmonyPatch(typeof(StoreClientListSupplier), "CreateCourrierMining")]
 public static class SaltOrderCourierPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(StoreClient __result)
     {
         try

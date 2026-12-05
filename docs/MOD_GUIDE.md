@@ -332,6 +332,29 @@ beer_table_alcohol,"[[row:酒精|5-8%|8-12%|其余]]"
 - 申请 `reflection-external`，用于延迟安装 Harmony 补丁以及调用原版私有的罚款对话；不读写文件。
 - 卸载前请先处理掉含有本 Mod 液体的容器、注射剂、钚安瓿、打开的核废料和配方便条。
 
+## 本地化与静态初始化（开发者必读）
+
+原版有一批类在静态初始化时同步翻译文字并缓存在静态字段里：`Liquid`（液体名）、`WaterFeatureHelper`（水质标签）、`ItemConditionList`（物品状态，水质状态的 identifier 就是水质标签）、`ItemFeatureList`（分类名）、`ChemFinisherRecipe`（成型机配方名）等。这些初始化什么时候跑，取决于谁先碰到这个类：打补丁时 Mono 编译目标方法会触发，我们自己的代码会触发，别的 mod 也会触发。时机不对就出问题，已经出过六次：
+
+| 版本 | 症状 | 原因 |
+|---|---|---|
+| 1.3.1 | 系统语言和游戏语言不同时水卖不出去，液体名错或空白 | 加载时打补丁提前触发初始化，文字按系统语言缓存 |
+| 1.7.1 | 游戏有时整局卡在英文 | 打补丁触发 `ItemFeatureList`、`ChemFinisherRecipe` 初始化时本地化还没初始化完，Unity 报 invalid operation handle，本地化整局坏掉 |
+| 1.11.0 | 与 AdvancedUI 同开时顾客拒收所有水（issue #6） | 别的 mod 用加载时缓存的旧水质标签做比较 |
+| 1.11.1 后 | mod 加载失败，液体整局失效 | `TransferLiquid` 补丁触发 `Liquid` 初始化，同 1.7.1 |
+| 同上 | 同上 | `LabelerUIManager.Repeat` 补丁触发 `ItemConditionList`，靠扫描挑“危险补丁”漏掉了它 |
+| 同上 | 成分分析仪对所有容器报 NullReferenceException | 在本地化完成回调里装补丁，回调被嵌在 `WaterFeatureHelper` 的初始化中间同步调用，`ItemConditionList` 读到还没赋值的水质标签，六个水质状态的 identifier 全为空 |
+
+规则：
+
+- 本 mod 不在加载时安装任何补丁。每个 `[HarmonyPatch]` 类都必须有 `Prepare()` 返回 `DeferredPatches.Ready`（已有条件的写成 `DeferredPatches.Ready && ...`）。不要靠扫描反编译代码判断哪些补丁“安全”。
+- 补丁只在一个地方安装：`DeferredPatches.Runner` 的 `Update` 发现 `LocalizationSettings.InitializationOperation` 完成后的那一帧；兜底是初始化物品目录时的 `Content.EnsureRegistered`。
+- 不在可能被同步调用的回调里做重活（本地化或 Addressables 的 Completed 事件等）：它可能被嵌在任何人的调用中间，包括别的类的静态初始化。要做就记一个标记，留到自己的 `Update` 里做。
+- `Init()`、`OnEnable()` 和本 mod 类的静态字段初始化里，不碰上面这些原版类，也不调用原版 `LocHelper`。
+- 依赖原版缓存文字的地方，装完补丁和重新翻译之后都要检查并修复（`VanillaTextRepair.CheckWaterConditions`），读档后修复存档里已经坏掉的数据（`WaterConditionSaveRepair`）。
+- 看玩家日志：加载器那行 `Harmony: 0 method(s) patched` 是正常的；看 `[VanillaChemExt] deferred patches installed`、`water conditions check` 和 `localization check`。如果 `localization check` 报“already broken”，说明本地化在我们装补丁之前就被游戏或更早加载的 mod 弄坏了，找日志里第一条 invalid operation handle。
+- 根本问题在游戏的 mod 加载器：它在 `Awake` 里同步加载所有 mod，不等本地化初始化。mod 无法可靠地替它修，应报告给开发者。
+
 ## 开发者调试（调试面板的 Modding 分类）
 
 - **Dream Toxin: test kit / pre-mixed bottle (2% acid) / formula note**：毒素测试用。

@@ -386,7 +386,10 @@ public static class Hplc
         // The same fraction of every solute, limited by the rate, by the solvent there is to carry it and by the
         // methanol there is to pay for it.
         double fraction = Math.Min(1.0, Math.Min((double)RATE_UL / soluteTotal, (double)solventTotal / soluteTotal));
-        fraction = Math.Min(fraction, methanol / (cost * soluteTotal));
+        if (cost > 0)
+        {
+            fraction = Math.Min(fraction, methanol / (cost * soluteTotal));
+        }
         int[] moved = new int[solutes.Count];
         long[] perSlot = new long[FRACTIONS];
         long movedTotal = 0;
@@ -452,7 +455,8 @@ public static class Hplc
     }
 
     // Methanol per uL of solute: METHANOL_COST x (POLARITY_BASE + the highest polarity in the sample). All solutes
-    // run out together, so the highest polarity stays the same for the whole run.
+    // run out together, so the highest polarity stays the same for the whole run. Scaled by the mod setting
+    // (IaSettings.HplcMethanolPercent, 100 = this default).
     private static double CostPerUl(List<Solute> solutes)
     {
         int highest = 0;
@@ -460,7 +464,7 @@ public static class Hplc
         {
             highest = Math.Max(highest, s.Polarity);
         }
-        return METHANOL_COST * (POLARITY_BASE + highest);
+        return METHANOL_COST * (POLARITY_BASE + highest) * IaSettings.HplcMethanolPercent / 100.0;
     }
 
     // ---- the polarity table -----------------------------------------------------------------------------------------

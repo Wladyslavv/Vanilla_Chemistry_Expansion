@@ -88,6 +88,11 @@ public static class PortraitPreview
 [HarmonyPatch(typeof(SpriteDict), "GetSprite", new Type[] { typeof(string) })]
 public static class PortraitPreviewSpritePatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static bool Prefix(string key, ref Sprite __result)
     {
         if (key == null || !key.StartsWith(PortraitPreview.SPRITE_PREFIX, StringComparison.Ordinal))

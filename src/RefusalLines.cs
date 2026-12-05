@@ -7,6 +7,11 @@ using HarmonyLib;
 [HarmonyPatch(typeof(StoreClient), "CompleteClientCreation")]
 public static class RefusalLinesPatch
 {
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
     private static void Postfix(StoreClient __instance)
     {
         try
