@@ -36,10 +36,14 @@ public static class IaSettings
     public const string HPLC_SECTION = "色谱仪 / HPLC";
     private static ConfigEntry<int> hplcMethanolPercent;
 
-    // Methanol the HPLC uses up per mL of solute (Hplc.CostPerUl), as a percentage of the default. 0 makes it free.
+    // Methanol the HPLC uses up per mL of solute (Hplc.CostPerUl), as a percentage of the default (0..500). 0 makes it free.
     public static int HplcMethanolPercent
     {
-        get { return hplcMethanolPercent != null ? Math.Max(0, hplcMethanolPercent.Value) : 100; }
+        get
+        {
+            int value = hplcMethanolPercent != null ? hplcMethanolPercent.Value : 100;
+            return Math.Max(0, Math.Min(500, value));
+        }
     }
 
     public const string FILTER_SECTION = "过滤 / Filtering";
@@ -78,25 +82,36 @@ public static class IaSettings
         get { return cartelPeerEnabled == null || cartelPeerEnabled.Value; }
     }
 
-    // Speed at which yeast turns sugar into alcohol overnight, as a percentage of the base rate (24 uL of
-    // sugar per uL of yeast per night).
+    // Speed at which yeast turns sugar into alcohol overnight, as a percentage of the base rate (25..1000).
     public static int FermentPercent
     {
-        get { return fermentPercent != null ? fermentPercent.Value : 100; }
+        get
+        {
+            int value = fermentPercent != null ? fermentPercent.Value : 100;
+            return Math.Max(25, Math.Min(1000, value));
+        }
     }
 
     // Speed at which a powered fridge moves its containers toward 3 C (chill) or -18 C (freezer), as a
-    // percentage of vanilla (0.5 and 1 C per second).
+    // percentage of vanilla (100..2000).
     public static int FridgeCoolPercent
     {
-        get { return fridgeCoolPercent != null ? fridgeCoolPercent.Value : 100; }
+        get
+        {
+            int value = fridgeCoolPercent != null ? fridgeCoolPercent.Value : 400;
+            return Math.Max(100, Math.Min(2000, value));
+        }
     }
 
-    // Speed of vanilla boiling (every evaporative liquid above its boiling point), as a percentage of vanilla. The config
-    // key is still "water_boil_percent" (up to 1.10 it only scaled water), so a saved setting carries over.
+    // Speed of vanilla boiling (every evaporative liquid above its boiling point), as a percentage of vanilla (10..1000).
+    // The config key is still "water_boil_percent" (up to 1.10 it only scaled water), so a saved setting carries over.
     public static int BoilPercent
     {
-        get { return waterBoilPercent != null ? waterBoilPercent.Value : 100; }
+        get
+        {
+            int value = waterBoilPercent != null ? waterBoilPercent.Value : 100;
+            return Math.Max(10, Math.Min(1000, value));
+        }
     }
 
     // Speed of this mod's real-time chemical reactions (liquid reactions and gas canister synthesis), as a percentage
@@ -117,21 +132,23 @@ public static class IaSettings
     {
         try
         {
+            // No min/max on numeric entries: the mod settings window draws a ranged number as a slider and an
+            // unranged one as a text input field. Each getter clamps typed values to its valid range.
             ModConfig config = ModConfig.For(DreamToxinMod.MOD_ID);
             waterBoilPercent = config.Define("water_boil_percent", 100, SECTION,
-                () => IaText.Get("setting_water_boil"), (int?)10, (int?)1000,
+                () => IaText.Get("setting_water_boil"), (int?)null, (int?)null,
                 () => IaText.Get("setting_water_boil_tooltip"), false);
             reactionSpeedPercent = config.Define("reaction_speed_percent", 100, REACTION_SECTION,
-                () => IaText.Get("setting_reaction_speed"), (int?)10, (int?)1000,
+                () => IaText.Get("setting_reaction_speed"), (int?)null, (int?)null,
                 () => IaText.Get("setting_reaction_speed_tooltip"), false);
             vanillaReactionSpeedPercent = config.Define("vanilla_reaction_speed_percent", 100, REACTION_SECTION,
-                () => IaText.Get("setting_vanilla_reaction_speed"), (int?)10, (int?)1000,
+                () => IaText.Get("setting_vanilla_reaction_speed"), (int?)null, (int?)null,
                 () => IaText.Get("setting_vanilla_reaction_speed_tooltip"), false);
             fridgeCoolPercent = config.Define("fridge_cool_percent", 400, FRIDGE_SECTION,
-                () => IaText.Get("setting_fridge_cool"), (int?)100, (int?)2000,
+                () => IaText.Get("setting_fridge_cool"), (int?)null, (int?)null,
                 () => IaText.Get("setting_fridge_cool_tooltip"), false);
             fermentPercent = config.Define("ferment_percent", 100, FERMENT_SECTION,
-                () => IaText.Get("setting_ferment"), (int?)25, (int?)1000,
+                () => IaText.Get("setting_ferment"), (int?)null, (int?)null,
                 () => IaText.Get("setting_ferment_tooltip"), false);
             cartelEnabled = config.Define("cartel_expansion", false, CARTEL_SECTION,
                 () => IaText.Get("setting_cartel"), () => IaText.Get("setting_cartel_tooltip"), false);
@@ -142,10 +159,8 @@ public static class IaSettings
             keepFilterResidue = config.Define("keep_filter_residue", true, FILTER_SECTION,
                 () => IaText.Get("setting_filter_residue"), () => IaText.Get("setting_filter_residue_tooltip"), false);
             hplcMethanolPercent = config.Define("hplc_methanol_percent", 100, HPLC_SECTION,
-                () => IaText.Get("setting_hplc_methanol"), (int?)0, (int?)500,
+                () => IaText.Get("setting_hplc_methanol"), (int?)null, (int?)null,
                 () => IaText.Get("setting_hplc_methanol_tooltip"), false);
-            // No min/max: the mod settings window draws a ranged number as a slider and an unranged one as a text
-            // field, and this one is typed in. AdvancedFabricRepair clamps it instead.
             advancedFabricRepair = config.Define("advanced_fabric_repair", AdvancedFabric.DAILY_REPAIR, FILTER_SECTION,
                 () => IaText.Get("setting_fabric_repair"), (int?)null, (int?)null,
                 () => IaText.Get("setting_fabric_repair_tooltip"), false);
@@ -299,36 +314,17 @@ public static class ReactionClock
     }
 }
 
-// Computes the vanilla reaction step count once per HandleTemperatureReaction execution without blocking or looping
-// HandleTemperatureReaction itself, so other mods (QuickReactions, ChemExt, DeepSpaceBrewing), boiling, and our own
-// mod reactions remain completely unaffected.
-[HarmonyPatch(typeof(ChemicalHelper), "HandleTemperatureReaction")]
-public static class VanillaReactionScopePatch
-{
-    public static int CurrentSteps = 1;
-
-    private static bool Prepare()
-    {
-        return DeferredPatches.Ready;
-    }
-
-    [HarmonyPriority(Priority.Last)]
-    private static void Prefix(GameItem container, out int __state)
-    {
-        __state = CurrentSteps;
-        CurrentSteps = IaSettings.VanillaReactionPercent == 100 ? 1 : ReactionClock.StepsVanilla(container);
-    }
-
-    private static void Finalizer(int __state)
-    {
-        CurrentSteps = __state;
-    }
-}
-
-// Scales only vanilla's 21 non-boiling reaction methods inside HandleTemperatureReaction.
+// Scales only vanilla's 21 non-boiling reaction methods directly, without patching HandleTemperatureReaction.
+// Each method tracks its own per-container fractional credit and passes the step count via local __state, so mods
+// that replace or short-circuit HandleTemperatureReaction (such as ChemExt and QuickReactions) never interfere.
 [HarmonyPatch]
 public static class VanillaReactionStepPatch
 {
+    private class Bucket
+    {
+        public double Credit;
+    }
+
     private static readonly string[] MethodNames =
     {
         "HandleMicrobeHeat",
@@ -355,6 +351,8 @@ public static class VanillaReactionStepPatch
     };
 
     private static readonly Dictionary<MethodBase, Func<GameItem, int>> runners = new Dictionary<MethodBase, Func<GameItem, int>>();
+    private static readonly Dictionary<MethodBase, ConditionalWeakTable<GameItem, Bucket>> buckets =
+        new Dictionary<MethodBase, ConditionalWeakTable<GameItem, Bucket>>();
     private static bool inStep;
 
     private static bool Prepare()
@@ -375,13 +373,44 @@ public static class VanillaReactionStepPatch
         }
     }
 
-    private static bool Prefix(ref int __result)
+    private static int NextSteps(GameItem container, MethodBase method, int pct)
+    {
+        if (container == null || method == null)
+        {
+            return 1;
+        }
+        ConditionalWeakTable<GameItem, Bucket> table;
+        if (!buckets.TryGetValue(method, out table))
+        {
+            table = new ConditionalWeakTable<GameItem, Bucket>();
+            buckets[method] = table;
+        }
+        Bucket b = table.GetOrCreateValue(container);
+        b.Credit += pct / 100.0;
+        int steps = (int)Math.Floor(b.Credit + 1e-6);
+        if (steps > 0)
+        {
+            b.Credit = Math.Max(0.0, b.Credit - steps);
+        }
+        return steps;
+    }
+
+    private static bool Prefix(GameItem __0, MethodBase __originalMethod, out int __state, ref int __result)
     {
         if (inStep)
         {
+            __state = 1;
             return true;
         }
-        if (VanillaReactionScopePatch.CurrentSteps <= 0)
+        int pct = IaSettings.VanillaReactionPercent;
+        if (pct == 100)
+        {
+            __state = 1;
+            return true;
+        }
+        int steps = NextSteps(__0, __originalMethod, pct);
+        __state = steps;
+        if (steps <= 0)
         {
             __result = 0;
             return false;
@@ -389,14 +418,9 @@ public static class VanillaReactionStepPatch
         return true;
     }
 
-    private static void Postfix(GameItem __0, MethodBase __originalMethod, ref int __result)
+    private static void Postfix(GameItem __0, MethodBase __originalMethod, int __state, ref int __result)
     {
-        if (inStep || __result <= 0)
-        {
-            return;
-        }
-        int steps = VanillaReactionScopePatch.CurrentSteps;
-        if (steps <= 1 || __0 == null || __originalMethod == null)
+        if (inStep || __result <= 0 || __state <= 1 || __0 == null || __originalMethod == null)
         {
             return;
         }
@@ -414,7 +438,7 @@ public static class VanillaReactionStepPatch
         inStep = true;
         try
         {
-            for (int i = 1; i < steps; i++)
+            for (int i = 1; i < __state; i++)
             {
                 if (runner(__0) <= 0)
                 {

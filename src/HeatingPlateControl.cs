@@ -1,8 +1,6 @@
-// Heating plate (and still) temperature controls:
-//   - Adds a MachinerySlider at the bottom of the target-temperature panel so the target temperature (26-160 C) can
-//     be dragged directly once 2+ chem modules unlock temperature regulation, snapping by the configured step size.
-//   - Adds right-click > Configure (modeled on Hose.cs) to choose the step size from 1 to 5 C for both the +/- buttons
-//     and the slider (saved on the machine in VCE_PLATE_STEP_INT, carried over when joining/detaching a condenser).
+// Heating plate (and still) temperature step controls:
+//   - Adds right-click > Configure (modeled on Hose.cs) to choose the step size from 1 to 5 C for the +/- buttons
+//     (saved on the machine in VCE_PLATE_STEP_INT, carried over when joining/detaching a condenser).
 // Written for C# 5 (see DreamToxinMod.cs).
 using System;
 using System.Runtime.CompilerServices;
@@ -33,7 +31,6 @@ public static class HeatingPlateControl
         public MachineryButton ButtonMinus;
         public MachineryButton ButtonPlus;
         public MachineryText TempControl;
-        public MachinerySlider Slider;
         public int LastStep = -1;
     }
 
@@ -119,31 +116,17 @@ public static class HeatingPlateControl
             return;
         }
 
-        MachinerySlider slider = new MachinerySlider(TargetTemp(plate), SLIDER_WIDTH)
-            .SetRange(MIN_TEMP, HIGH_MAX_TEMP, 0f)
-            .SetFillWidth(true);
-        slider.SetDisabled(MachineBlender.GetUpgradeCount(plate) < 2);
-
-        targetPanel.Detach(buttonRow);
-        MachineryStack stack = new MachineryStack(true, 6);
-        stack.Add(buttonRow);
-        stack.Add(slider);
-        targetPanel.SetContent(stack);
-        plate.contentWindow.Validate();
-
         PlateUi ui = new PlateUi
         {
             ButtonMinus = buttonMinus,
             ButtonPlus = buttonPlus,
-            TempControl = tempControl,
-            Slider = slider
+            TempControl = tempControl
         };
         plates.Remove(plate);
         plates.Add(plate, ui);
 
         buttonMinus.SetCallback(delegate { AdjustByStep(plate, -1); });
         buttonPlus.SetCallback(delegate { AdjustByStep(plate, 1); });
-        slider.onChanged = delegate(float value) { OnSliderChanged(plate, value); };
 
         GameGridInventory moduleGrid = MachineHelper.GetBodyStorage(plate, 0) as GameGridInventory;
         if (moduleGrid != null)
@@ -209,52 +192,6 @@ public static class HeatingPlateControl
         }
     }
 
-    private static void OnSliderChanged(GameItem plate, float value)
-    {
-        try
-        {
-            if (plate == null)
-            {
-                return;
-            }
-            if (MachineBlender.GetUpgradeCount(plate) < 2)
-            {
-                Sync(plate);
-                return;
-            }
-            int maxTemp = HIGH_MAX_TEMP;
-            int next = SnapTemp(value, Step(plate), maxTemp);
-            if (TargetTemp(plate) != next)
-            {
-                plate.ModifyTag(MachineHeatingPlate.CURRENT_TARGET_TEMP,
-                    delegate(TagState state) { state.Enable().SetInt(next); }, false);
-            }
-            Sync(plate);
-        }
-        catch (Exception e)
-        {
-            Log.Error("heating plate slider change failed", e);
-        }
-    }
-
-    private static int SnapTemp(float raw, int step, int maxTemp)
-    {
-        if (raw <= MIN_TEMP + 0.5f)
-        {
-            return MIN_TEMP;
-        }
-        if (raw >= maxTemp - 0.5f)
-        {
-            return maxTemp;
-        }
-        if (step <= 1)
-        {
-            return Math.Max(MIN_TEMP, Math.Min(maxTemp, (int)Math.Round(raw, MidpointRounding.AwayFromZero)));
-        }
-        int snapped = (int)Math.Round(raw / step, MidpointRounding.AwayFromZero) * step;
-        return Math.Max(MIN_TEMP, Math.Min(maxTemp, snapped));
-    }
-
     private static void ApplyTargetTemp(GameItem plate, int next)
     {
         plate.ModifyTag(MachineHeatingPlate.CURRENT_TARGET_TEMP,
@@ -269,23 +206,13 @@ public static class HeatingPlateControl
         {
             return;
         }
-        if (!UiGuard.Shown(plate) || !Alive(ui.Slider) || !Alive(ui.ButtonMinus) || !Alive(ui.ButtonPlus))
+        if (!UiGuard.Shown(plate) || !Alive(ui.ButtonMinus) || !Alive(ui.ButtonPlus))
         {
             return;
         }
         try
         {
-            int upgrades = MachineBlender.GetUpgradeCount(plate);
-            bool disabled = upgrades < 2;
-            if (ui.Slider.isDisabled != disabled)
-            {
-                ui.Slider.SetDisabled(disabled);
-            }
             int target = TargetTemp(plate);
-            if (!Mathf.Approximately(ui.Slider.value, target))
-            {
-                ui.Slider.SetInt(target, false);
-            }
             UiGuard.SetText(ui.TempControl, MetaHelper.FormatTemperature(target));
 
             int step = Step(plate);
