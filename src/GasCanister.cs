@@ -351,24 +351,34 @@ public static class GasCanister
             {
                 SetTemp(item, AMBIENT + (temp - AMBIENT) * Math.Exp(-COOL_PER_SECOND));
             }
+            int steps = ReactionClock.Steps(item, ReactionClock.CHANNEL_GAS);
             bool changed = false;
-            int h2 = Amount(item, HYDROGEN), cl2 = Amount(item, CHLORINE);
-            if (temp >= REACT_TEMP && h2 > 0 && cl2 > 0)
+            for (int i = 0; i < steps; i++)
             {
-                int limiting = Math.Min(h2, cl2);
-                int pair = Math.Min(limiting, Math.Max(REACT_MIN_UL, (int)Math.Round(limiting * REACT_RATE)));
-                h2 -= pair;
-                SetAmount(item, HYDROGEN, h2);
-                SetAmount(item, CHLORINE, cl2 - pair);
-                SetAmount(item, HCL, Amount(item, HCL) + 2 * pair);
-                changed = true;
-            }
-            // Hydrogen left over at 150 C+ takes carbon dioxide from the air: 1 part makes 1 part of methanol vapour.
-            if (temp >= METHANOL_TEMP && h2 > 0)
-            {
-                int used = Math.Min(h2, Math.Max(REACT_MIN_UL, (int)Math.Round(h2 * REACT_RATE)));
-                SetAmount(item, HYDROGEN, h2 - used);
-                SetAmount(item, METHANOL, Amount(item, METHANOL) + Math.Max(1, used / METHANOL_H2_PER_PART));
+                bool step = false;
+                int h2 = Amount(item, HYDROGEN), cl2 = Amount(item, CHLORINE);
+                if (temp >= REACT_TEMP && h2 > 0 && cl2 > 0)
+                {
+                    int limiting = Math.Min(h2, cl2);
+                    int pair = Math.Min(limiting, Math.Max(REACT_MIN_UL, (int)Math.Round(limiting * REACT_RATE)));
+                    h2 -= pair;
+                    SetAmount(item, HYDROGEN, h2);
+                    SetAmount(item, CHLORINE, cl2 - pair);
+                    SetAmount(item, HCL, Amount(item, HCL) + 2 * pair);
+                    step = true;
+                }
+                // Hydrogen left over at 150 C+ takes carbon dioxide from the air: 1 part makes 1 part of methanol vapour.
+                if (temp >= METHANOL_TEMP && h2 > 0)
+                {
+                    int used = Math.Min(h2, Math.Max(REACT_MIN_UL, (int)Math.Round(h2 * REACT_RATE)));
+                    SetAmount(item, HYDROGEN, h2 - used);
+                    SetAmount(item, METHANOL, Amount(item, METHANOL) + Math.Max(1, used / METHANOL_H2_PER_PART));
+                    step = true;
+                }
+                if (!step)
+                {
+                    break;
+                }
                 changed = true;
             }
             if (changed)

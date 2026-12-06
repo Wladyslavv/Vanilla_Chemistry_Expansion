@@ -1,16 +1,19 @@
 // Mod settings (mod list -> this mod -> settings). Written for C# 5 (see DreamToxinMod.cs).
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 
 public static class IaSettings
 {
     // Section names are plain strings and mod localization is not loaded during OnEnable, so it is bilingual.
     public const string SECTION = "蒸发 / Evaporation";
+    public const string REACTION_SECTION = "反应 / Reactions";
     public const string FRIDGE_SECTION = "冰箱 / Fridge";
     public const string FERMENT_SECTION = "发酵 / Fermentation";
 
     private static ConfigEntry<int> waterBoilPercent;
+    private static ConfigEntry<int> reactionSpeedPercent;
     private static ConfigEntry<int> fridgeCoolPercent;
     private static ConfigEntry<int> fermentPercent;
 
@@ -94,6 +97,13 @@ public static class IaSettings
         get { return waterBoilPercent != null ? waterBoilPercent.Value : 100; }
     }
 
+    // Speed of this mod's real-time chemical reactions (liquid reactions and gas canister synthesis), as a percentage
+    // of the default rate (10%..1000%).
+    public static int ReactionPercent
+    {
+        get { return reactionSpeedPercent != null ? Math.Max(10, Math.Min(1000, reactionSpeedPercent.Value)) : 100; }
+    }
+
     public static void Register()
     {
         try
@@ -102,6 +112,9 @@ public static class IaSettings
             waterBoilPercent = config.Define("water_boil_percent", 100, SECTION,
                 () => IaText.Get("setting_water_boil"), (int?)10, (int?)1000,
                 () => IaText.Get("setting_water_boil_tooltip"), false);
+            reactionSpeedPercent = config.Define("reaction_speed_percent", 100, REACTION_SECTION,
+                () => IaText.Get("setting_reaction_speed"), (int?)10, (int?)1000,
+                () => IaText.Get("setting_reaction_speed_tooltip"), false);
             fridgeCoolPercent = config.Define("fridge_cool_percent", 400, FRIDGE_SECTION,
                 () => IaText.Get("setting_fridge_cool"), (int?)100, (int?)2000,
                 () => IaText.Get("setting_fridge_cool_tooltip"), false);
@@ -199,5 +212,66 @@ public static class BoilSpeedPatch
             int scaled = (int)Math.Min((long)entry.Value, (long)removed * percent / 100);
             IaLiquids.Set(container, entry.Key, entry.Value - scaled);
         }
+    }
+}
+
+// Accumulates fractional ticks for IaSettings.ReactionPercent per item and reaction channel, so accelerating or
+// slowing mod reactions preserves exact stoichiometry and side-reaction ratios.
+public static class ReactionClock
+{
+    public const int CHANNEL_MAIN = 0;
+    public const int CHANNEL_IA = 1;
+    public const int CHANNEL_NC = 2;
+    public const int CHANNEL_GAS = 3;
+
+    private class Bucket
+    {
+        public double Credit;
+    }
+
+    private static readonly ConditionalWeakTable<GameItem, Bucket>[] channels =
+    {
+        new ConditionalWeakTable<GameItem, Bucket>(),
+        new ConditionalWeakTable<GameItem, Bucket>(),
+        new ConditionalWeakTable<GameItem, Bucket>(),
+        new ConditionalWeakTable<GameItem, Bucket>()
+    };
+
+    public static int Steps(GameItem item, int channel)
+    {
+        int pct = IaSettings.ReactionPercent;
+        if (pct == 100)
+        {
+            return 1;
+        }
+        if (item == null || channel < 0 || channel >= channels.Length)
+        {
+            return 0;
+        }
+        Bucket b = channels[channel].GetOrCreateValue(item);
+        b.Credit += pct / 100.0;
+        int steps = (int)Math.Floor(b.Credit + 1e-6);
+        if (steps > 0)
+        {
+            b.Credit = Math.Max(0.0, b.Credit - steps);
+        }
+        return steps;
+    }
+
+    public static int ReadTickTag(GameItem item, string tag)
+    {
+        return item != null && item.IsTag(tag) ? item.GetTagReadonly(tag).GetInt() : 0;
+    }
+
+    public static void WriteTickTag(GameItem item, string tag, int value)
+    {
+        if (item == null || value <= 0)
+        {
+            return;
+        }
+        item.ModifyTag(tag, delegate(TagState state)
+        {
+            state.Enable().SetInt(value);
+        }, true);
     }
 }

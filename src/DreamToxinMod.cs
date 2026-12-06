@@ -772,7 +772,33 @@ public static class TemperatureReactionPatch
     {
         try
         {
-            int changed = ToxinReaction.Run(container) | OreReactions.Run(container) | Crackine.Run(container) | Lantern.Run(container);
+            int steps = ReactionClock.Steps(container, ReactionClock.CHANNEL_MAIN);
+            if (steps <= 0)
+            {
+                return;
+            }
+            int chillBefore = steps > 1 ? ReactionClock.ReadTickTag(container, ToxinReaction.CHILL_TAG) : 0;
+            int freezeBefore = steps > 1 ? ReactionClock.ReadTickTag(container, OreReactions.FREEZE_TAG) : 0;
+            int changed = 0;
+            for (int i = 0; i < steps; i++)
+            {
+                if (i > 0)
+                {
+                    ReactionClock.WriteTickTag(container, ToxinReaction.CHILL_TAG, chillBefore);
+                    ReactionClock.WriteTickTag(container, OreReactions.FREEZE_TAG, freezeBefore);
+                }
+                int step = ToxinReaction.Run(container) | OreReactions.Run(container) | Crackine.Run(container) | Lantern.Run(container);
+                changed |= step;
+                if (step == 0)
+                {
+                    break;
+                }
+            }
+            if (steps > 1)
+            {
+                if (chillBefore > 1) ReactionClock.WriteTickTag(container, ToxinReaction.CHILL_TAG, chillBefore - 1);
+                if (freezeBefore > 1) ReactionClock.WriteTickTag(container, OreReactions.FREEZE_TAG, freezeBefore - 1);
+            }
             if (changed > 0)
             {
                 ItemFeature waterFeature = WaterFeatureHelper.GetWaterFeature(container);

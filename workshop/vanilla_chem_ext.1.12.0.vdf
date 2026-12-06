@@ -6,7 +6,7 @@
 	"previewfile"		"C:\\Program Files (x86)\\Steam\\steamapps\\common\\Probably Stolen\\Mods\\vanilla_chem_ext\\preview.png"
 	"visibility"		"0"
 	"title"		"原版化学扩展 / Vanilla Chemistry Expansion"
-	"description"		"[b]Languages:[/b] English, 简体中文, Русский, Français
+	"description"		"[b]Languages:[/b] English, 简体中文, Русский, Français, Español
 
 Not a big mod, but there is a lot going on in it. If you're interested, join the Discord server to report bugs, contribute code, suggest changes or make a wish~
 https://discord.gg/asb4NyPTm
@@ -77,5 +77,5 @@ Gunsmiths may also want: Ammo Printer https://steamcommunity.com/sharedfiles/fil
 [h3]Characters[/h3][list][*][b]Cartel Vendor[/b]: from day 5, every 7 days with the Retired Chemist (Joe Wild's upgrade, or the Chemist start), otherwise every 28 days; sells this mod's machines, handbook, batteries, strains, seeds and gas canisters.
 [*][b]Waste Broker[/b]: from day 7, every 7 days; sells nuclear waste.
 [*]The cartel network's contacts, traders, couriers and Security officers (cartel expansion, off by default).[/list]"
-	"changenote"		"1.12.0: New endgame nuclear device chain & storyline! Added Uranium Ore, Laser Isotope Separator (500-2000 MW uranium enrichment, 2000+ MW plutonium breeding, 2600+ MW pure-water compressed LiD synthesis, universal module bay, manual, and live calculator), new explosives (Urotropine & HMX), and the Nuclear Device Assembly Bench (Gun-type, Implosion-Boosted, and Teller-Ulam configurations with built-in recessed liquid wells, K/confinement/yield physics, and calculator). Added 3 sequential process notes, Primo Durruti / Revolutionary Radical storyline & phone line (51904), Odin warning visit, custom Security charge (Nuclear Testing), right-click Nuclear Test (7-day Nuclear Panic hoarding surge + guaranteed haggling above 20 kt) & Ignite actions, and the new ending 'Long Live the Revolution'. / 1.12.0：新增核装置终局制作链与剧情线！新增铀矿石、激光同位素分离机（500–2000 MW 提纯铀、2000 MW 以上增殖产钚、2600 MW 以上纯水制取压缩氘化锂，带通用模组槽、说明书与计算器）、新炸药（乌洛托品与奥克托今）与核装置装配台（枪式、内爆-助爆式、泰勒–乌拉姆式三档构型，内置凹槽容器、K 值/当量实时读数与计算器）。新增三张递进装配纸条、普里莫·杜鲁蒂/革命军激进派完整剧情与电话线（51904）、奥丁警告来访、治安部新罪名「核试验」、成品右键「核试验」（不消耗成品，次日起 7 天核恐慌囤货潮，超 20 kt 议价必成）与「点燃」交互，以及新结局「革命万岁」。"
+	"changenote"		"1.12.0 update: Added Mod Chemical Reaction Speed slider (10%-1000%) covering all mod real-time liquid & gas canister reactions; ice now counts as water when calculating water purity (PR #13); added Spanish (Espanol) localization; added heating plate temperature slider & step size option (PR #12); fixed Isotope Separator dry-fire, preserved tamper ingot purity in Nuclear Assembly Bench, blocked HPLC from purifying U/Pu, and removed physical contaminant from Uranium Ore. / 1.12.0 更新：新增模组化学反应速度滑条（10%–1000%，覆盖全部本模组实时液体反应与气瓶加热合成）；计算水纯度时将冰视为水（PR #13）；新增西班牙语（Español）本地化；新增加热板温度滑条与步进调节（PR #12）；修复同位素分离机空烧、装配台惰层金属锭纯度重置、禁止色谱仪提纯铀/钚并移除铀矿石物理污染物。"
 }

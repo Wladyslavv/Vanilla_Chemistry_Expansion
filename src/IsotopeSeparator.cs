@@ -119,9 +119,10 @@ public static class IsotopeSeparator
             new string[] { LID, "liquid_lid", "7ad4e0" },
         })
         {
-            // Metals carried as fine powder: smaller than a water filter's mesh (22), so filtering only takes the ore's
-            // physical contaminant out; the purifier and the evaporator leave them alone.
-            Liquid liquid = IaLiquids.AddLiquid(l[0], l[1], 5, l[2], 2);
+            // Uranium and plutonium isotopes are coarse particles (size 100 > water filter pore 22) so the HPLC
+            // naturally rejects them as particles; compressed LiD stays fine (size 5).
+            int particleSize = l[0] == LID ? 5 : 100;
+            Liquid liquid = IaLiquids.AddLiquid(l[0], l[1], particleSize, l[2], 2);
             if (liquid != null)
             {
                 liquid.canBeRemovedByPurifier = false;
@@ -632,33 +633,37 @@ public static class IsotopeSeparator
             return;
         }
         int actualDraw = ActualDraw(machine, r.Draw);
-        if (actualDraw > 0)
+        Func<bool> consume = delegate
         {
-            bool powered = CurrentConverterHelper.IsCurrentConverter(battery)
-                ? CurrentConverterHelper.Supply(battery, actualDraw)
-                : PowerHelper.DrawPowerSource(battery, actualDraw);
-            if (!powered)
+            if (actualDraw > 0)
             {
-                Log.Info("isotope separator: the power source could not give " + actualDraw);
-                return;
+                bool powered = CurrentConverterHelper.IsCurrentConverter(battery)
+                    ? CurrentConverterHelper.Supply(battery, actualDraw)
+                    : PowerHelper.DrawPowerSource(battery, actualDraw);
+                if (!powered)
+                {
+                    Log.Info("isotope separator: the power source could not give " + actualDraw);
+                    return false;
+                }
             }
-        }
-        // The ingots are the vapour: used up by a night's run.
-        foreach (GameSlotInventory slot in ui.Ingots)
-        {
-            GameItem ingot = slot.childItem;
-            if (ingot != null)
+            // The ingots are the vapour: used up only when a night's run actually produces output.
+            foreach (GameSlotInventory slot in ui.Ingots)
             {
-                slot.Expel(ingot);
-                ingot.Destroy();
+                GameItem ingot = slot.childItem;
+                if (ingot != null)
+                {
+                    slot.Expel(ingot);
+                    ingot.Destroy();
+                }
             }
-        }
-        string done = (r.PureWater && r.Heat >= P_LID) ? SynthesizeLid(machine, ui, r)
-            : r.Heat >= P_BREED ? Breed(machine, ui, r) : Enrich(machine, ui, r);
+            return true;
+        };
+        string done = (r.PureWater && r.Heat >= P_LID) ? SynthesizeLid(machine, ui, r, consume)
+            : r.Heat >= P_BREED ? Breed(machine, ui, r, consume) : Enrich(machine, ui, r, consume);
         Log.Info("isotope separator night: " + Num(r.Heat, 0) + " MW, draw " + actualDraw + " (set " + r.Draw + "), " + done);
     }
 
-    private static string Enrich(GameItem machine, Ui ui, Reading r)
+    private static string Enrich(GameItem machine, Ui ui, Reading r, Func<bool> consume)
     {
         GameItem source = ui.Uranium.childItem;
         GameItem product = ui.OutU235.childItem;
@@ -692,6 +697,10 @@ public static class IsotopeSeparator
         if (made < 1)
         {
             return "no room in the output containers";
+        }
+        if (!consume())
+        {
+            return "aborted (power source insufficient)";
         }
         int take235 = Math.Min(u235, (int)Math.Floor(made * p));
         int take238 = Math.Min(u238, (int)Math.Floor(made) - take235);
@@ -732,7 +741,7 @@ public static class IsotopeSeparator
             + Num(p * 100.0, 1) + "% (efficiency " + Num(r.Efficiency * 100.0, 0) + "%), " + tailsNote;
     }
 
-    private static string Breed(GameItem machine, Ui ui, Reading r)
+    private static string Breed(GameItem machine, Ui ui, Reading r, Func<bool> consume)
     {
         GameItem source = ui.Uranium.childItem;
         GameItem product = ui.OutPu.childItem;
@@ -751,6 +760,10 @@ public static class IsotopeSeparator
         if (made < 1)
         {
             return "no plutonium (" + Num(r.BreedMl, 2) + " mL predicted, or no room)";
+        }
+        if (!consume())
+        {
+            return "aborted (power source insufficient)";
         }
         int madeUl = (int)Math.Floor(made);
         int feedUl = Math.Min(totalU, (int)Math.Round((madeUl / qm) * BREED_FEED_RATIO));
@@ -773,7 +786,7 @@ public static class IsotopeSeparator
         return "bred " + pu239 + " uL Pu-239 and " + pu240 + " uL Pu-240 from " + feedUl + " uL uranium";
     }
 
-    private static string SynthesizeLid(GameItem machine, Ui ui, Reading r)
+    private static string SynthesizeLid(GameItem machine, Ui ui, Reading r, Func<bool> consume)
     {
         GameItem source = ui.Uranium.childItem;
         GameItem product = ui.OutPu.childItem;
@@ -788,6 +801,10 @@ public static class IsotopeSeparator
         if (made < 1)
         {
             return "no room or not enough water for compressed LiD";
+        }
+        if (!consume())
+        {
+            return "aborted (power source insufficient)";
         }
         int madeUl = (int)Math.Floor(made);
         int waterUsed = Math.Min(water, (int)Math.Round((madeUl / qm) * LID_WATER_RATIO));

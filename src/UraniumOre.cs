@@ -43,14 +43,11 @@ public static class UraniumOre
     public static void ApplyContents(GameItem item)
     {
         double u235Share = 0.04 + rng.NextDouble() * 0.015;      // 4.0% - 5.5%
-        double contamShare = 0.02 + rng.NextDouble() * 0.02;     // 2.0% - 4.0%
         double u235Ml = Math.Round(TOTAL_ML * u235Share, 1);
-        double contamMl = Math.Round(TOTAL_ML * contamShare, 1);
-        double u238Ml = Math.Max(0.0, TOTAL_ML - u235Ml - contamMl);
+        double u238Ml = Math.Max(0.0, TOTAL_ML - u235Ml);
 
         ChemicalHelper.InitChemItem(item, true, false);
         ChemicalHelper.SetChemContentML(item, IsotopeSeparator.U235, u235Ml);
         ChemicalHelper.SetChemContentML(item, IsotopeSeparator.U238, u238Ml);
-        ChemicalHelper.SetChemContentML(item, "physical_contaminant", contamMl);
     }
 }

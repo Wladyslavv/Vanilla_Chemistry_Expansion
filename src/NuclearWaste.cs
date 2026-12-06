@@ -492,16 +492,30 @@ public static class NcTemperatureReactionPatch
             {
                 return;
             }
-            int changed = 0;
-            if (Barrel.IsOpened(container))
+            int steps = ReactionClock.Steps(container, ReactionClock.CHANNEL_NC);
+            if (steps <= 0)
             {
-                changed |= Barrel.Tick(container);
-                if (!Barrel.IsOpened(container))
+                return;
+            }
+            int changed = 0;
+            for (int i = 0; i < steps; i++)
+            {
+                int step = 0;
+                if (Barrel.IsOpened(container))
                 {
-                    return;
+                    step |= Barrel.Tick(container);
+                    if (!Barrel.IsOpened(container))
+                    {
+                        return;
+                    }
+                }
+                step |= Extraction.Run(container) | Extraction.Release(container) | IsotopeSeparator.ConvertWastePlutonium(container);
+                changed |= step;
+                if (step == 0)
+                {
+                    break;
                 }
             }
-            changed |= Extraction.Run(container) | Extraction.Release(container) | IsotopeSeparator.ConvertWastePlutonium(container);
             if (changed > 0)
             {
                 ItemFeature waterFeature = WaterFeatureHelper.GetWaterFeature(container);

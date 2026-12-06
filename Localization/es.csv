@@ -1,0 +1,909 @@
+liquid_dream_toxin,Toxina del sueño
+injector_name,Inyector de toxina del sueño
+injector_desc,"Un producto muy codiciado en las clínicas estéticas del Nivel Superior. Las microdosis de toxina del sueño purificada inyectadas en los músculos faciales alisan las arrugas en cuestión de horas y congelan tu expresión en su pose más fotogénica. Las clínicas solo aceptan grado farmacéutico o superior."
+injector_flavor,Sonreír es un accesorio opcional.
+formula_name,Fórmula de la toxina del sueño
+formula_step_1,"[[section:Paso 1: Ingredientes]]\n[[image:vanilla_chem_ext:heating_plate_b|w=24|h=24|gap=6|float=left]]\n- Prepara Extracto de seta onírica y Extracto de pesadilla por separado\n- Consulta la sección de Polvo onírico de la Guía de Química 101 para saber cómo"
+formula_step_2,"[[gap:-4]]\n[[section:Paso 2: Mezclar y enfriar]]\n[[image:vanilla_chem_ext:fridge|w=24|h=24|gap=6|float=left]]\n- Mezcla los dos extractos en proporción 1:1\n- Añade un poco de ácido para obtener una mezcla ligeramente ácida: el ácido debe representar entre el 0,5% y el 5% de todo el líquido del recipiente"
+formula_step_3,"- Enfríalo a 2-8 °C en la zona de refrigeración del refrigerador; los ingredientes se convertirán en toxina del sueño"
+formula_step_4,"[[section:Paso 3: Limpieza (opcional)]]\n[[image:vanilla_chem_ext:heating_plate_b|w=24|h=24|gap=6|float=left]]\n- (Opcional) Quema cualquier extracto sobrante calentando por encima de 100 °C; la toxina del sueño en sí es estable al calor\n- (Opcional) Añade tanta base como ácido haya para neutralizarlo y filtra los residuos"
+formula_step_5,"[[section:Paso 4: Evaporar]]\n[[image:vanilla_chem_ext:evaporator_b|w=24|h=24|gap=6|float=left]]\n- Coloca el recipiente en el Evaporador\n- Asegúrate de que el Evaporador tenga una Célula de energía para funcionar\n- Espera hasta el día siguiente a que el Evaporador termine"
+formula_step_6,"[[section:Paso 5: Finalizar]]\n[[image:vanilla_chem_ext:chem_finisher_b|w=24|h=24|gap=6|float=left]]\n- (Obligatorio) Una vez que toda el agua y el alcohol se hayan evaporado, coloca el recipiente en el Terminador químico\n- Selecciona la receta Inyector de toxina del sueño\n- Pulsa «Salida»\n- (Opcional) Comprueba la pureza con un Espectrómetro de composición"
+liquid_calcite,Calcita
+liquid_quartz,Arena de cuarzo
+liquid_quicklime,Cal viva
+liquid_calcium_carbonate,Carbonato de calcio
+liquid_water_glass,Vidrio soluble
+liquid_silica_gel,Gel de sílice
+ore_notes_name,Notas de química de minerales
+ore_notes_intro,"[[section:Introducción]]\n[[image:vanilla_chem_ext:chem_module|w=24|h=24|gap=6|float=left]]\n- Solo una Licuadora con 4 Módulos de equipo químico puede triturar mineral metálico\n- Solo una Placa calefactora con un Módulo de equipo químico puede alcanzar 120 °C y 150 °C"
+ore_notes_base,"[[section:Rama 1: Purificar base|fill=#41603F]]"
+ore_notes_base_1,"[[section:Paso 1: Ingredientes]]\n[[image:vanilla_chem_ext:blender_b|w=24|h=24|gap=6|float=left]]\n- Conecta un recipiente de líquido a la Licuadora\n- Añade algo de mineral metálico\n- Licúalo para obtener calcita\n- (Opcional) Filtra el resultado con Tela de kotton para eliminar la arena de cuarzo"
+ore_notes_base_2,"[[section:Paso 2: Calcinar]]\n[[image:vanilla_chem_ext:heating_plate_b|w=24|h=24|gap=6|float=left]]\n- Toma el recipiente del paso anterior\n- Ponlo en la Placa calefactora\n- Calienta la mezcla por encima de 150 °C para calcinar la calcita y convertirla en cal viva\n[[gap:4]]\n[[text:Nota: mantenla seca mientras haces cal viva.|color=#853737|align=center]]"
+ore_notes_base_3,"[[gap:-4]]\n[[section:Paso 3: Purificar]]\n- Añade la cal viva que preparaste a la base que deseas purificar (nota: la base debe superar el 50% de todo el líquido), usando un poco más de cal viva que la cantidad de contaminante químico, y espera a que reaccione por completo\n- Con la base por encima del 50%, el metal pesado precipita por sí solo en forma de residuos de hidróxido.\n- (Opcional) Calienta la mezcla a 80-120 °C para acelerar el proceso\n- (Opcional) Filtra el carbonato de calcio y la cal viva sobrante con un Filtro de agua"
+ore_notes_base_4,"[[section:Paso 4: Recoger la base purificada]]\n- Conserva la base purificada\n- (Opcional) Comprueba la pureza con un Espectrómetro de composición"
+ore_notes_acid,"[[page]]\n[[section:Rama 2: Purificar ácido|fill=#41603F]]"
+ore_notes_acid_1,"[[section:Paso 1: Ingredientes]]\n[[image:vanilla_chem_ext:blender_b|w=24|h=24|gap=6|float=left]]\n- Pon mineral metálico en la Licuadora\n- Licúalo para obtener arena de cuarzo"
+ore_notes_acid_2,"[[section:Paso 2: Calentar]]\n[[image:vanilla_chem_ext:heating_plate_b|w=24|h=24|gap=6|float=left]]\n- Toma el recipiente del paso anterior\n- Ponlo en la Placa calefactora\n- Añade tanta base como arena de cuarzo haya (nota: la base y la arena de cuarzo reaccionan 1:1)\n- Calienta por encima de 120 °C para disolver la arena de cuarzo en vidrio soluble"
+ore_notes_acid_3,"[[gap:-4]]\n[[section:Paso 3: Purificar]]\n- Toma el recipiente del paso anterior\n- Filtra la solución con un Filtro de agua\n- Añade tanto ácido como vidrio soluble haya y espera a que se forme gel de sílice\n- (Opcional) Elimina los contaminantes gruesos con Tela de kotton\n- Añade el gel de sílice que preparaste al ácido que deseas purificar (nota: el ácido debe superar el 80% de todo el líquido) y calienta por encima de 100 °C, añadiendo una cuarta parte de gel de sílice respecto a la cantidad de contaminante químico; luego espera a que reaccione por completo\n[[section:Paso 4: Limpieza (opcional)]]\n[[image:vanilla_chem_ext:heating_plate_b|w=24|h=24|gap=6|float=left]]\n- (Opcional) Coloca el recipiente en la zona de congelación del refrigerador para eliminar el metal pesado\n- (Opcional) Filtra la solución con un Filtro de agua"
+ore_notes_acid_4,"[[section:Paso 5: Recoger el ácido purificado]]\n- Conserva el ácido purificado\n- (Opcional) Comprueba la pureza con un Espectrómetro de composición"
+liquid_yeast_wine,Levadura de vino viva
+liquid_yeast_super,Superlevadura viva
+liquid_yeast_red,Levadura roja viva
+liquid_methanol,Metanol
+liquid_ice,Hielo
+yeast_hint,"Arrastra a un recipiente para disolver: añade {0} mL de levadura viva."
+yeast_hint_microbes,"Arrastra a un recipiente para disolver: añade {0} mL de levadura viva y {1} mL de microbios."
+yeast_hint_reusable,"Arrastra a un recipiente: añade {0} mL de levadura viva. Nunca se agota; sirve tantas veces como quieras."
+scanner_temperature," ({0} °C)"
+liquid_acetic_acid,Ácido acético
+liquid_ethyl_acetate,Acetato de etilo
+recipe_blended_wine,Vino mezclado (750 mL)
+blended_wine_name,{0} mezclado
+blended_wine_desc,"Vino mezclado a partir de alcohol, agua y acetato de etilo, etiquetado honestamente como tal."
+setting_water_boil,Velocidad de ebullición de líquidos (%)
+setting_water_boil_tooltip,"Qué tan rápido se evapora un líquido al hervir una vez que el recipiente supera su punto de ebullición; 100 es el valor del juego base (2% de ese líquido por segundo, mínimo 0,1 mL). Se aplica a todos los líquidos que hierven; solo afecta a la ebullición, no al evaporador."
+label_genuine,Genuino
+label_blended,Mezclado
+category_blended_wine,Calidad del vino
+category_wine_blend,Producción
+making_notes_name,Receta de vino mezclado
+making_1,"[[image:vanilla_chem_ext:blender_b|w=24|h=24|gap=6|float=left]]\n- Conecta un recipiente de líquido a la Licuadora\n- Añade cualquier ingrediente que produzca materia vegetal, como Setas oníricas comestibles, Setas oníricas o Setas de pesadilla\n- Licúalos; el puré de Seta onírica y de Seta de pesadilla también se convierte en materia vegetal al calentarlo\n[[section:Paso 8: Preparar ácido acético]]\n[[image:vanilla_chem_ext:heating_plate_b|w=24|h=24|gap=6|float=left]]\n- Toma el recipiente del paso anterior\n- Ponlo en la Placa calefactora\n- Hiérvelo hasta secarlo por encima de 100 °C y luego destílalo en seco por encima de 150 °C: la materia vegetal se convierte en ácido acético y carbón"
+making_2,"[[section:Paso 9: Preparar acetato de etilo]]\n[[image:vanilla_chem_ext:heating_plate_b|w=24|h=24|gap=6|float=left]]\n- Añade tanto alcohol como ácido acético haya\n- Añade ácido hasta que represente el 1% de todo el líquido\n- Calienta la mezcla a 60-75 °C: el ácido acético y el alcohol forman acetato de etilo"
+making_3,"[[section:Paso 10: Purificar el producto (opcional)]]\n- Una vez terminada la esterificación, neutraliza con base: primero consume el ácido y luego cualquier resto de ácido acético\n- Filtra los residuos con un Filtro de agua; el acetato de etilo, el alcohol y el agua restantes pueden usarse tal cual"
+making_4,"- Mezcla hasta lograr un 20-25% de alcohol del líquido total, con 1-2 mL de acetato de etilo por cada 1000 mL de líquido, y sin que otras impurezas superen el 1% del líquido"
+making_5,"[[section:Paso 12: Finalizar]]\n[[image:vanilla_chem_ext:chem_finisher_b|w=24|h=24|gap=6|float=left]]\n- Coloca el recipiente en el Terminador químico\n- Selecciona la receta Vino mezclado\n- Pulsa «Salida»\n- (Opcional) Comprueba la pureza con un Espectrómetro de composición\n[[gap:8]]\n[[text:Nota: el vino mezclado no se puede añejar; cada botella contiene 750 mL|color=#3D823F|align=center]]"
+making_6,"[[section:Advertencia: más de 0,1% de metanol es un peligro público|fill=#853737|color=#FFFFFF]]"
+selling_notes_name,Vender vino mezclado
+selling_1,"[[section:Puntuación de calidad del vino mezclado]]\n- Base: +1\n- Alcohol por encima del 25% del líquido: +2\n- Alcohol entre el 20% y el 25% del líquido: +3\n- Alcohol entre el 5% y el 20% del líquido: +2\n- Alcohol por debajo del 5% del líquido: -3\n- Sin acetato de etilo: -2\n- Menos de 0,5 mL de acetato de etilo por cada 1000 mL de líquido: -1\n- Más de 4 mL de acetato de etilo por cada 1000 mL de líquido: -1\n- 1-2 mL de acetato de etilo por cada 1000 mL de líquido: +1\n- Impurezas (cualquier cosa salvo agua, alcohol y acetato de etilo) por encima del 2% del líquido: -1\n- Impurezas por debajo del 1% del líquido: +1"
+selling_2,"[[gap:4]]\n[[section:Niveles de calidad del vino mezclado]]\n- 6 o más: Cosecha Maestra\n- 5: Reserva\n- 3-4: Vino de producción\n- 2: Vino casero\n- 1: Brebaje de cubo"
+selling_3,"[[section:Etiquetas del vino mezclado]]\n- El vino mezclado tiene dos etiquetas que la etiquetadora puede cambiar: calidad del vino y producción (genuino/mezclado)\n- Etiquetado como mezclado: precio -15%\n- Los clientes de los Niveles Superiores no compran vino mezclado"
+selling_4,"[[page]]\n[[section:Cuándo se detectan las etiquetas falsas]]\n- Calidad etiquetada 2 o más niveles por encima: cualquier cliente se da cuenta\n- Calidad etiquetada 1 nivel por encima: los clientes de los Niveles Superiores, los turistas y los clientes que analizan sustancias químicas se dan cuenta"
+selling_5,"- Etiquetado como genuino con su calidad real: solo los clientes que analizan sustancias químicas se dan cuenta\n- Calidad real de nivel 4 o superior etiquetada 1 nivel por debajo: nadie se da cuenta"
+selling_6,"- Los pedidos del tablón comercial detectan cualquier etiqueta falsa"
+selling_7,"- Si te descubren, se vende como vino mezclado de su calidad real\n- Las etiquetas falsas que se venden sin ser descubiertas se suman al fraude"
+making_alcohol,"[[section:Paso 1: Ingredientes]]"
+making_alcohol_1,"[[image:vanilla_chem_ext:blender_b|w=24|h=24|gap=6|float=left]]\n- Conecta un recipiente de líquido a la Licuadora\n- Añade unas cuantas Nutrifrutas\n- Licúalas para obtener puré de nutrifruta"
+making_alcohol_2,"[[section:Paso 2: Preparar azúcar]]\n[[image:vanilla_chem_ext:heating_plate_b|w=24|h=24|gap=6|float=left]]\n- Toma el recipiente del paso anterior\n- Ponlo en la Placa calefactora\n- Añade ácido hasta que represente entre el 0,5% y el 1% del líquido\n- Calienta la mezcla por encima de 90 °C para hidrolizar el almidón en azúcar\n[[gap:8]]\n[[text:Nota: el calor de este paso también elimina los microbios|color=#3D823F|align=center]]"
+making_alcohol_3,"[[gap:-4]]\n[[section:Paso 3: Neutralizar]]\n- Añade base hasta que el ácido y la base juntos estén por debajo del 1% del líquido\n[[section:Paso 4: Fermentar]]\n[[image:vanilla_chem_ext:heating_plate_b|w=24|h=24|gap=6|float=left]]\n- Enfríalo por debajo de 45 °C"
+making_alcohol_4,"- Disuelve levadura en el recipiente y mantenlo a 20-35 °C durante la noche: la levadura crece y fermenta el azúcar en alcohol en proporción 1:1 por volumen\n- La Levadura de vino deja de fermentar al 12% de alcohol, y la Superlevadura al 18%\n- Para un puré azucarado, se recomienda Superlevadura\n[[gap:8]]\n[[text:Nota: la Levadura roja y un puré mal esterilizado producen metanol al fermentar; calienta a 65-75 °C para hervirlo y eliminarlo|color=#853737]]"
+making_alcohol_5,"[[gap:-4]]\n[[section:Paso 5: Concentrar el alcohol]]\n[[image:vanilla_chem_ext:fridge|w=24|h=24|gap=6|float=left]]\n- Coloca el recipiente en la zona de congelación del refrigerador y deja que el agua se congele; sácalo cuando todo lo demás represente aproximadamente el 25% del líquido (sin contar el hielo)\n- Filtra el hielo con Tela de kotton; el alcohol se concentra hasta un máximo de alrededor del 25% del total\n[[section:Paso 6: Purificar el alcohol (opcional)]]\n[[image:vanilla_chem_ext:evaporator_b|w=24|h=24|gap=6|float=left]]\n- Coloca el recipiente en un Evaporador con un Módulo de recuperación de disolventes para evaporador\n- Asegúrate de que el Evaporador tenga una Célula de energía para funcionar\n- Espera hasta el día siguiente a que el Evaporador termine"
+making_ester,"[[section:Paso 7: Ingredientes para el ácido acético]]"
+making_wine,"[[section:Paso 11: Mezclar]]"
+advanced_fabric_name,Tela de kotton avanzada
+advanced_fabric_desc,"Filtra partículas gruesas como la Tela de kotton (poro 150) y recupera 1000 de durabilidad cada día."
+advanced_fabric_flavor,"Tejida con un recubrimiento autolimpiante. No necesita lavado."
+effect_production,"+{0} mL de {1} por cada 100 g de fruta (+{2} mL por unidad en otros cultivos)"
+setting_fridge_cool,Velocidad de enfriamiento del refrigerador (%)
+setting_fridge_cool_tooltip,"Qué tan rápido un refrigerador con energía lleva los recipientes a su temperatura objetivo; 100 es el valor del juego base (zona de refrigeración 0,5 °C/s, congelador 1 °C/s). Predeterminado: 400."
+setting_ferment,Velocidad de fermentación de la levadura (%)
+setting_ferment_tooltip,"Qué tan rápido la levadura convierte el azúcar en alcohol durante la noche. 100 es el valor predeterminado: cada mL de levadura viva convierte 24 mL de azúcar en 24 mL de alcohol por noche."
+guide_book_name,Manual de Química Avanzada
+guide_book_desc,Las notas de proceso recopiladas por un químico jubilado.
+guide_book_intro,"[[gap:6]]\nEste manual cubre la toxina del sueño, la química de minerales, la elaboración y venta de vino mezclado, el reprocesamiento de residuos nucleares, la elaboración de cerveza, el refinado de Crackine, la producción de incapacitantes y la electrólisis de salmuera."
+liquid_spent_fuel,Combustible gastado
+liquid_pu_dissolved,Plutonio disuelto
+liquid_fission_products,Productos de fisión
+liquid_pu_extract,Extracto de plutonio
+liquid_plutonium,Plutonio
+opened_waste_name,Residuos nucleares abiertos
+opened_waste_desc,"Contiene 500 mL de combustible gastado. Mientras contenga líquidos evaporativos (agua, alcohol, acetato de etilo), el calor de desintegración lo mantiene a 70 °C; una vez disuelto el combustible y vertidos esos líquidos, supera los 300 °C. Solo salen el extracto de plutonio y los líquidos evaporativos; el contenido radiactivo, el ácido y otras impurezas permanecen dentro. Solo cabe en el inventario principal, la vitrina y los mostradores interior y exterior."
+opened_waste_flavor,No lo mires fijamente demasiado tiempo.
+vitrified_name,Residuos vitrificados
+vitrified_desc,"Los productos de fisión están fundidos en vidrio y sellados en un cilindro de acero. Es inofensivo; puedes tirarlo."
+vitrified_flavor,Abrir de nuevo dentro de diez mil años.
+ampoule_name,Ampolla de plutonio
+ampoule_desc,"0,1 mL de solución de plutonio. Arrástrala sobre cualquier bebida o vino para añadir 50 a su valor y volverla nuclear, o sobre una batería química de plutonio para obtener 2 kJ de autocarga por noche."
+ampoule_flavor,"La etiqueta dice: no beber."
+nuclear_drink_name,{0} nuclear
+merchant_name,Intermediario de residuos
+out_of_stock_sign_section_vce,Expansión Química
+merchant_line,"Algunos me pagan para deshacerme de estos barriles. Otros me pagan para que se los venda. Tienes pinta de ser de los segundos."
+radiation_notice,"Te despiertas con náuseas y debilidad. Enfermedad por radiación: -{0}% al vender."
+radiation_cured,"El Immunivax alivia tu enfermedad por radiación. Ahora: -{0}%."
+radiation_immunivax_no_effect,"No sientes nada tras la inyección y la enfermedad por radiación no mejora. Puede que no fuera genuino."
+radiation_penalty,Enfermedad por radiación
+nightlog_radiation_new,"Te expusiste a la radiación y contrajiste enfermedad por radiación: -{0}% al vender."
+nightlog_radiation_worse,"Tu enfermedad por radiación empeoró: -{0}% al vender."
+nightlog_radiation_max,"Tu enfermedad por radiación está en su peor punto: -{0}% al vender."
+nc_notes_name,Notas de reprocesamiento de residuos nucleares
+nc_notes_warning,"[[section:Advertencia: ¡ábrelo solo si puedes neutralizarlo!|fill=#853737|color=#FFFFFF|w=259|h=16|align=center]]"
+nc_notes_1,"[[section:Paso 1: Abrir]]\n- Abre el barril con cuidado usando una Palanca y asegúrate de tratar los productos de fisión por medios químicos en los pasos siguientes\n- Mantén seguro el barril abierto: los productos de fisión no salen al verter, y nunca deberían hacerlo"
+nc_notes_2,"[[gap:-4]]\n[[section:Paso 2: Disolver]]\n- Vierte unos 500 mL de ácido fuerte en el barril y espera a que reaccione por completo. El ácido debe superar el 98% del líquido no radiactivo del barril"
+nc_notes_3,"[[section:Paso 3: Ajustar el estado de oxidación]]\n- Vierte unos 20 mL de Agente reductor en el barril"
+nc_notes_4,"[[section:Paso 4: Extraer]]\n- Vierte acetato de etilo (hecho en la Receta de vino mezclado, pasos 7-9) por el doble del volumen de los productos de fisión, unos 100 mL\n[[gap:4]]\n[[text:Consejo: añade los 100 mL de golpe para lograr la mejor extracción|color=#3D823F|align=center]]"
+nc_notes_5,"[[gap:-4]]\n[[section:Paso 5: Separar]]\n- Vierte el líquido del barril en un recipiente limpio y vacío. Solo salen el extracto de plutonio y los líquidos volátiles; el ácido y las impurezas se quedan en el barril"
+nc_notes_6,"[[section:Paso 6: Recuperar el plutonio]]\n[[image:vanilla_chem_ext:heating_plate_b|w=24|h=24|gap=6|float=left]]\n- Toma el recipiente del paso anterior\n- Ponlo en la Placa calefactora\n- Calienta la mezcla por encima de 100 °C para evaporar el agua, los compuestos orgánicos y el alcohol"
+nc_notes_7,"[[section:Paso 7: Vitrificar]]\n- Repite los pasos 5-6 hasta agotar el líquido del barril; el calor de desintegración elevará entonces el barril por encima de 300 °C\n- Vierte 50 mL de vidrio soluble (hecho en Notas de química de minerales, Rama 2, pasos 1-2) en el barril para fundir los productos de fisión en vidrio\n- Los productos de fisión quedan sellados en el recipiente de acero inoxidable y se pueden desechar con seguridad"
+nc_notes_8,"[[section:Paso 8: Plutonio]]\n[[image:vanilla_chem_ext:chem_finisher_b|w=24|h=24|gap=6|float=left]]\n- Coloca el recipiente con la solución de plutonio puro en el Terminador químico y selecciona la receta Ampolla de plutonio\n- Pulsa «Salida»\n[[gap:4]]\n[[text:Consejo: añadir una Ampolla de plutonio a cualquier bebida o vino crea una bebida nuclear que vale 50 créditos más|color=#3D823F|align=center]]"
+nc_notes_9,"[[gap:-2]]\n[[section:Seguridad: protección|fill=#853737]]\n- Nunca pases la noche con residuos sin procesar, o contraerás enfermedad por radiación que solo Immunivax puede curar."
+refuse_blended_wine,"Eso no entra en nuestra bodega."
+refuse_nuclear_drink,"No puedo permitirme una bebida así. Dame una normal."
+refuse_nuclear_drink_lower,"No puedo permitirme una bebida así. Dame una normal."
+ore_needs_modules,"El mineral metálico solo se tritura en una licuadora con {0} módulos químicos (esta tiene {1})."
+beer_keg_name,Barril de cerveza
+beer_keg_desc,"2 L de cerveza casera. Cada doble clic sirve una porción: una lata (unos 333 mL) a temperatura ambiente, o una cerveza de barril (500 mL) si está fría (2-8 °C)."
+beer_keg_flavor,"Grabado en la base: servir fría."
+beer_can_name,Cerveza en lata
+beer_can_desc,"Una lata de cerveza casera. Un refrigerador con energía la enfría."
+beer_can_flavor,"Lo mejor es el sonido que hace al abrirla."
+draft_beer_name,Cerveza de barril
+draft_beer_desc,"Recién tirada de un barril frío, aún con espuma. Pierde el gas durante la noche."
+draft_beer_flavor,"Bébetela mientras esté fría."
+flat_beer_name,Cerveza de barril sin gas
+flat_beer_desc,"La espuma desapareció hace rato; solo se vende al precio de una lata."
+beer_tier_undrinkable,Imbebible
+beer_tier_normal,Normal
+beer_tier_premium,Premium
+category_beer_quality,Calidad de la cerveza
+recipe_beer_keg,Barril de cerveza
+beer_tapped,"Serviste una cerveza de barril; quedan {0} mL en el barril."
+beer_split,"Serviste una lata de cerveza; quedan {0} mL en el barril."
+beer_keg_tooltip_cold,"Temperatura: {0} °C, quedan {1} mL: fría, haz doble clic para servir una cerveza de barril."
+beer_keg_tooltip_warm,"Temperatura: {0} °C, quedan {1} mL: haz doble clic para servir una lata; enfríalo a 2-8 °C para servir cerveza de barril."
+beer_notes_name,Notas de elaboración de cerveza
+beer_1,"[[section:Paso 1: Ingredientes]]\n[[image:vanilla_chem_ext:blender_b|w=24|h=24|gap=6|float=left]]\n- Conecta un recipiente de líquido a la Licuadora\n- Licúa Nutrifruta hasta que el recipiente contenga 600-750 mL de puré de nutrifruta (unas 3 Nutrifrutas normales o 4 pequeñas)\n[[section:Paso 2: Elaborar]]\n- Hidroliza y neutraliza el puré del paso anterior\n- Consulta los pasos 2-3 de la Receta de vino mezclado en este manual para saber cómo\n- (Opcional) Añade agua hasta llegar a 1,2 L para dar a la levadura un mejor entorno de fermentación\n- Añade un paquete de levadura y espera dos noches para que fermente en un mosto fermentado (el líquido fermentado que contiene alcohol)\n- Añade agua limpia para llevar el líquido a 2000 mL\n[[gap:6]]\n[[text:Nota: el Agua base en estos pasos produce cerveza normal; el Agua de alta calidad o el Agua pura producen cerveza premium|color=#3D823F|align=center]]"
+beer_2,"- Premium: alcohol 5-8% del total, levadura viva 0,1-1%, azúcar hasta 4%, proteína hasta 1%; impurezas (cualquier cosa salvo agua, alcohol, levadura, azúcar y proteína) como máximo 1% de agua + impurezas"
+beer_3,"- Normal: alcohol 8-12%, levadura viva por debajo de 0,1% o 1-2%, azúcar 4-8%, proteína 1-2%, impurezas 1-2%; cualquier valor fuera de eso es imbebible, al igual que el metanol por encima del 0,1% del total"
+beer_4,"[[gap:-2]]\n[[section:Paso 3: Finalizar]]\n[[image:vanilla_chem_ext:chem_finisher_b|w=24|h=24|gap=6|float=left]]\n- (Obligatorio) Asegúrate de que haya más de 2000 mL de líquido y de que contenga alcohol\n- Coloca el recipiente en el Terminador químico\n- Selecciona la receta Barril de cerveza\n- Pulsa «Salida»"
+beer_5,"[[gap:6]]\n[[text:Nota: el Terminador químico no añade impurezas al llenar un barril de cerveza, por lo que no se necesitan Módulos de equipo químico.|color=#3D823F|align=center]]"
+beer_6,"[[page]]\n[[section:Sobre la cerveza]]\n- Consejo: haz doble clic en un barril a temperatura ambiente para servir 1 lata de cerveza, hasta 6 latas por barril\n- Pon el barril en la zona de refrigeración de un refrigerador con energía; cuando esté a 2-8 °C, haz doble clic para servir una cerveza de barril, hasta 4 por barril\n- El refrigerador necesita dos mejoras de almacenamiento para que quepa un barril"
+beer_7,"- La cerveza de barril solo aguanta el día: durante la noche pierde casi todo el gas y se vende como mucho al precio de una lata\n- Las latas se pueden enfriar en el refrigerador para venderlas más caras"
+beer_keg_empty,"Serviste la última porción; el barril está vacío."
+beer_table_name,Tabla de calidad de la cerveza
+beer_table_head,"[[table:fills=#D8C6A2,#7F916C,#B99A63,#95645D|colors=#3A3A3A,#F4EEDB,#2F2A24,#F4EEDB|w=230|rowh=10.5|rowgap=1|cellgap=1|size=5.6|padding=2.5|align=left,center,center,center]]\n[[row:Medida|Premium|Normal|Imbebible|fill=#665441|color=#F5EAD1|head=1]]"
+beer_table_alcohol,"[[row:Alcohol|5-8%|8-12%|otros]]"
+beer_table_yeast,"[[row:Levadura viva|0,1-1%|1-2% *|más de 2%]]"
+beer_table_sugar,"[[row:Azúcar|hasta 4%|4-8%|más de 8%]]"
+beer_table_protein,"[[row:Proteína|hasta 1%|1-2%|más de 2%]]"
+beer_table_impurity,"[[row:Impurezas **|hasta 1%|1-2%|más de 2%]]"
+beer_table_methanol,"[[row:Metanol|-|-|más de 0,1%]]"
+beer_table_note_1,"[[gap:6]]\n- Todas las proporciones son respecto al barril completo salvo las impurezas; el barril recibe el nivel de su peor medida"
+beer_table_note_2,"- * Menos de 0,1% de levadura viva (sin gas) también cuenta como normal"
+beer_table_note_3,"- ** Impurezas: cualquier cosa salvo agua, alcohol, levadura, azúcar y proteína, como proporción de agua + impurezas. Elaborada con Agua base suele ser del 1-2%, es decir, normal; solo el Agua de alta calidad o el Agua pura pueden alcanzar calidad premium"
+liquid_alkaloid,Alcaloide
+xinke_plant_name,Arbusto Xinke
+xinke_seed_name,Semillas de Xinke
+xinke_seed_desc,"Semillas de un arbusto perenne resistente a la sequía que puede cosecharse una y otra vez una vez plantado. Cada baya roja contiene una sola semilla."
+xinke_leaf_name,Hojas de Xinke
+xinke_leaf_name_s,Hojas de Xinke pequeñas
+xinke_leaf_name_l,Hojas de Xinke grandes
+xinke_leaf_desc,"Hojas coriáceas y oblongas del arbusto Xinke con un poco de alcaloide. La gente del Nivel Inferior las mastica para despejarse: son baratas y suaves."
+xinke_leaf_flavor,"Mastica un rato, se te duerme la lengua y dejas de sentirte cansado."
+liquid_crackine_powder,Polvo de clorhidrato de Crackine
+crackine_vial_name,Un vial pequeño de Crackine
+crackine_vial_desc,"Polvo amarillo pálido refinado de hojas de Xinke, en un pequeño vial de vidrio. Mucho más potente que masticar las hojas, y mucho más caro."
+crackine_vial_flavor,"Con un poco basta. Luego quieres un poco más."
+crackine_vial_l_name,Un vial grande de Crackine
+crackine_regular_1_1,"Ese {0} de ayer... la verdad, nunca había probado nada tan limpio."
+crackine_regular_1_2,"Toda la noche sentí como si alguien hubiera pulido el interior de mi cabeza."
+crackine_regular_1_3,"¿Tienes más? Traje {1} créditos."
+crackine_regular_2_1,"Yo otra vez. {0}, igual que ayer."
+crackine_regular_2_2,"Me prometí que no vendría hoy. Y sin embargo aquí estoy, en tu puerta."
+crackine_regular_2_3,"Traje un poco más. {1} créditos. ¿Alcanza?"
+crackine_regular_3_1,"No preguntes. Solo dame {0}."
+crackine_regular_3_2,"Dejé el trabajo para después. El alquiler también puede esperar. Está bien. De verdad."
+crackine_regular_3_3,"{1} créditos. Es todo lo que tengo."
+crackine_regular_4_1,"{0}... por favor. Solo lo tuyo funciona. Lo de los demás se siente mal."
+crackine_regular_4_2,"Me tiemblan las manos desde esta mañana."
+crackine_regular_4_3,"Reuní {1} créditos. Vendí algunas cosas. No preguntes qué."
+crackine_notes_name,Notas de refinado de Crackine
+crackine_1,"[[section:Paso 1: Ingredientes]]\n[[image:vanilla_chem_ext:blender_b|w=24|h=24|gap=6|float=left]]\n- Conecta un recipiente de líquido a la Licuadora\n- Añade algunas Hojas de Xinke\n- Licúalas para obtener el alcaloide\n- (Opcional) Coagula la proteína con ácido o base y elimina los contaminantes gruesos con Tela de kotton"
+crackine_2,"[[section:Paso 2: Calentar]]\n[[image:vanilla_chem_ext:heating_plate_b|w=24|h=24|gap=6|float=left]]\n- Toma el recipiente del paso anterior\n- Ponlo en la Placa calefactora"
+crackine_3,"- Añade un poco de ácido para obtener una mezcla ácida: el ácido debe representar alrededor del 5% de todo el líquido del recipiente"
+crackine_4,"- Calienta la mezcla por encima de 100 °C para evaporar el agua\n- Cuando el agua esté por debajo del 1%, el alcaloide se combina con el ácido para formar Polvo de clorhidrato de Crackine, consumiendo 0,1 partes de ácido por cada parte de alcaloide"
+crackine_5,"[[section:Paso 3: Evaporar]]\n[[image:vanilla_chem_ext:evaporator_b|w=24|h=24|gap=6|float=left]]\n- Coloca el recipiente en el Evaporador\n- Asegúrate de que el Evaporador tenga una Célula de energía para funcionar\n- Espera hasta el día siguiente a que el Evaporador termine\n[[gap:4]]\n[[text:Consejo: el polvo de Crackine es especial: el ácido sobrante en el polvo seco de Crackine se puede evaporar|color=#3D823F|align=center]]"
+crackine_6,"[[gap:-2]]\n[[section:Paso 4: Finalizar]]\n[[image:vanilla_chem_ext:chem_finisher_b|w=24|h=24|gap=6|float=left]]\n- (Obligatorio) Una vez que toda el agua se haya evaporado, coloca el recipiente en el Terminador químico\n- Selecciona la receta Un vial pequeño de Crackine o Un vial grande de Crackine\n- Pulsa «Salida»\n- (Opcional) Comprueba la pureza con un Espectrómetro de composición"
+crackine_7,"[[section:Apéndice: el producto]]\n- El Crackine de grado farmacéutico o superior es altamente adictivo\n- Vende Crackine de alta pureza un día y seguro que un cliente habitual volverá al día siguiente\n- Sigue vendiendo Crackine de alta pureza cada día y el presupuesto del comprador crecerá un 25% diario, hasta 2000"
+lantern_plant_name,Linterna de Hollow
+lantern_seed_name,Semillas de linterna de Hollow
+lantern_seed_desc,"Una semilla de chile criada en laboratorio. De alto rendimiento pero ávida de nutrientes, y sus raíces ensucian el agua."
+lantern_chili_name,Linterna de Hollow
+lantern_chili_name_s,Linterna de Hollow pequeña
+lantern_chili_name_l,Linterna de Hollow grande
+lantern_chili_desc,"Un chile perfeccionado en laboratorio. Calentado en alcohol libera un irritante químico usado para el control de disturbios de alta intensidad."
+lantern_chili_flavor,"Perfeccionado durante tanto tiempo que ya casi ni sirve como condimento. Tampoco es que la mayoría de la estación pudiera permitirse condimentos."
+liquid_capsaicin,Capsaicina
+liquid_lantern_ester,Éster de linterna
+incapacitant_vial_name,Un vial pequeño de incapacitante
+incapacitant_vial_desc,"Éster de linterna refinado de chiles Linterna de Hollow, en un pequeño vial de vidrio. Pulverizado en niebla, impide a toda una calle abrir los ojos. Tanto Seguridad como los guardias privados del Nivel Superior lo compran."
+incapacitant_vial_flavor,"Legal, con licencia, y el propósito figura en la orden de compra."
+lantern_sale_upper_clean,"Buena mercancía. Tu historial también está limpio. Mantenlo así."
+lantern_sale_upper_partial,"Los guardias de nuestra hacienda andaban escasos de esto. Mencionaré tu nombre a un amigo en Seguridad."
+lantern_sale_upper_cleared,"Hice una llamada. Tu expediente en Seguridad ya está limpio."
+lantern_sale_upper_slowed,"Tu expediente está limpio y les pedí que frenaran la investigación. El Nivel Superior recuerda a quienes lo ayudan."
+lantern_sale_security_clean,"A Suministros le gustará este lote. Siempre te has mantenido al margen de problemas. Bien."
+lantern_sale_security_partial,"Nos quedamos este lote. Parece que se extraviaron algunas páginas de tu expediente."
+lantern_sale_security_cleared,"¿Tu expediente? No tenemos ningún expediente sobre ti."
+lantern_sale_security_slowed,"Sin expediente, y hablaré con los investigadores. Acudiremos a ti para el próximo lote."
+refuse_lantern_lower,"Eso es lo que nos rocían en la cara. ¿Y quieres que me lo lleve a casa?"
+refuse_lantern_revolution,"Esto es lo que nos rociaron en la plaza la semana pasada. Más te vale decidir de qué lado estás."
+salt_ore_name,Mineral de sal gema
+liquid_salt,Sal
+gas_canister_name,Cilindro de gas vacío
+gas_canister_h2_name,Cilindro de hidrógeno
+gas_canister_cl2_name,Cilindro de cloro
+gas_canister_mix_name,Cilindro de hidrógeno-cloro
+gas_canister_hcl_name,Cilindro de cloruro de hidrógeno
+gas_canister_desc,"Un pequeño cilindro de acero con válvula que admite hasta 5 L de gas comprimido. Arrástralo sobre otro cilindro para trasvasar su gas; con cloruro de hidrógeno u óxido nítrico dentro, arrástralo sobre un recipiente con agua para producir ácido clorhídrico o nítrico; con vapor de metanol dentro, arrástralo sobre cualquier recipiente de líquido para condensarlo en metanol. Calienta un cilindro de hidrógeno en una placa calefactora a 150 °C o más y el hidrógeno tomará dióxido de carbono del aire para formar vapor de metanol. Haz clic derecho para purgarlo."
+gas_h2,Hidrógeno
+gas_cl2,Cloro
+gas_hcl,Cloruro de hidrógeno
+gas_canister_tooltip_gas,"{0}: {1} mL"
+gas_canister_tooltip_empty,Vacío
+gas_canister_tooltip_total,"{0} / {1} mL, {2} C"
+gas_canister_vent,Purgar
+gas_canister_vented,La bombona está vacía.
+gas_canister_full,Esa bombona está llena.
+gas_canister_needs_water,"El gas necesita agua en el recipiente para convertirse en ácido."
+gas_canister_saturated,"Este ácido ya está al 40%; añade agua para disolver más."
+gas_canister_container_full,El recipiente está lleno.
+electrolyzer_name,Electrolizador
+electrolyzer_desc,"Electroliza salmuera en base, hidrógeno y cloro; con un recipiente de líquido en el producto A, electroliza grasa en tolueno e hidrógeno en su lugar, y sin nada en la ranura de alimentación produce óxido nítrico del aire. Necesita una batería y funciona una vez por noche."
+electrolyzer_manual_name,Instrucciones del electrolizador
+electrolyzer_manual_short,Las instrucciones que venían con el electrolizador.
+electrolyzer_manual_flavor,"1. La batería va a la izquierda; consume 24 por noche.\n2. La ranura de salmuera acepta un recipiente con sal y agua.\n3. El producto A acepta una bombona vacía o de hidrógeno, y el producto B una vacía o de cloro.\n4. Cada noche electroliza 240 mL de sal: cada mL de sal consume 0.3 mL de agua y produce 1 mL de base (que queda en el recipiente de salmuera), 0.5 mL de hidrógeno y 0.5 mL de cloro. Se detiene si falta sal, agua, energía o espacio en las bombonas.\n5. Acepta módulos universales: el rendimiento lo acelera, la eficiencia ahorra energía y la calidad modifica la producción.\n6. Con un recipiente de líquido en el producto A, electroliza grasa en su lugar: 240 mL por noche; cada mL de grasa produce 0.8 mL de tolueno (en el recipiente del producto A) y 0.5 mL de hidrógeno (en una bombona vacía o de hidrógeno en el producto B).\n7. El interruptor en la esquina superior derecha del panel de alimentación solo controla el óxido nítrico y empieza apagado; la electrólisis de salmuera y de grasa funcionan de cualquier modo.\n8. Encendido (azul) sin nada en la ranura de alimentación, produce óxido nítrico del aire: 375 mL por noche, en una bombona vacía o de óxido nítrico en el producto A."
+electrolyzer_label_module,Módulos
+electrolyzer_label_container,Alimentación
+electrolyzer_label_products,Productos A / B
+electrolyzer_lines_title,"Cada noche: 1 parte de sal + 0.3 partes de agua"
+electrolyzer_lines_a,"Línea roja -> producto A: 0.5 partes de hidrógeno"
+electrolyzer_lines_b,"Línea azul -> producto B: 0.5 partes de cloro"
+electrolyzer_lines_base,"Queda en el recipiente de salmuera: 1 parte de base"
+salt_ore_desc,"Sal de roca extraída de un yacimiento subterráneo: principalmente cloruro de sodio, con un poco de arcilla y otros minerales."
+salt_order_small,"Quiero {0} trozos de sal de roca, entregados en {1} día."
+salt_order_large,"Quiero {0} trozos de sal de roca, entregados en {1} días."
+salt_phone_metal,Me gustaría pedir mineral metálico.
+salt_phone_salt,Me gustaría pedir sal de roca.
+salt_phone_how_many,¿Qué cantidad?
+salt_phone_back,Volvamos atrás.
+electrolysis_notes_name,Notas sobre electrólisis de salmuera
+electrolysis_1,"[[section:Paso 1: Ingredientes]]\n[[image:vanilla_chem_ext:blender_b|w=24|h=24|gap=6|float=left]]\n- Conecta un recipiente de líquido a la Licuadora\n- Añade algo de mineral de sal de roca\n- Licúalo para obtener cloruro de sodio (sal de mesa)\n- Añade agua limpia, al menos 0.3 veces el volumen de la sal"
+electrolysis_2,"[[section:Paso 2: Electrolizar]]\n[[image:vanilla_chem_ext:icon_electrolyzer|w=24|h=24|gap=6|float=left]]\n- Toma el recipiente del paso anterior\n- Colócalo en el Electrolizador\n- Asegúrate de que el Electrolizador tenga una Célula de energía\n- Espera hasta el día siguiente y recoge el hidrógeno y el cloro de las dos bombonas de gas"
+electrolysis_3,"[[section:Paso 3: Mezclar los gases]]\n- Arrastra la bombona de hidrógeno sobre la de cloro (o viceversa) para combinar los gases; lo que no quepa permanecerá en su bombona de origen"
+electrolysis_4,"[[section:Paso 4: Obtener cloruro de hidrógeno]]\n[[image:vanilla_chem_ext:heating_plate_b|w=24|h=24|gap=6|float=left]]\n- Toma la bombona de gas mezclado del paso anterior\n- Colócala sobre la Placa calefactora\n- Caliéntala por encima de 120°C: el hidrógeno y el cloro arden en proporción 1:1 generando el doble de volumen de cloruro de hidrógeno"
+electrolysis_5,"[[page]]\n[[section:Paso 5: Preparar ácido fuerte o débil]]\n- Arrastra la bombona de cloruro de hidrógeno sobre un recipiente con agua para disolverlo en ácido\n- Se disuelve hasta que el ácido alcanza el 40% del líquido (500 mL de agua admiten como máximo 333 mL de ácido); el resto del gas queda en la bombona\n- Para obtener ácido más débil, mide el ácido fuerte con un cuentagotas o una probeta graduada y añade agua\n[[gap:4]]\n[[text:Nota: el cloruro de hidrógeno vertido en un recipiente con base se consume neutralizando la base|color=#853737|align=center]]"
+electrolysis_6,"[[section:Paso 6: Recuperar la base]]\n[[image:vanilla_chem_ext:evaporator_b|w=24|h=24|gap=6|float=left]]\n- Toma el recipiente de salmuera del paso 2 tras la electrólisis\n- (Opcional) Filtra la arcilla, los minerales y otros contaminantes físicos con un Filtro de agua\n- Coloca el recipiente en el Evaporador\n- Asegúrate de que el Evaporador tenga una Célula de energía\n- Espera hasta el día siguiente a que termine el Evaporador"
+electrolysis_7,"[[page]]\n[[section:Apéndice: ingredientes]]\n- Pide mineral de sal de roca a GP Mining por teléfono (6 en 1 día; 12 en 2 días, desbloqueado tras gastar 350)\n- Cualquier Licuadora tritura el mineral de sal de roca; cada trozo da unos 400 mL de sal más un poco de arcilla y minerales\n- El Vendedor del cártel vende Bombonas de gas vacías\n- Cada bombona tiene capacidad para 5 L; haz clic derecho para purgarla"
+electrolysis_8,"[[section:Apéndice: la máquina]]\n[[text:<u>Electrolizador</u>|align=left|size=9]]\n[[gap:8]]\n[[image:vanilla_chem_ext:icon_electrolyzer|w=24|h=24|gap=6|float=left]]\n- Lo vende el Vendedor del cártel junto con dos Bombonas de gas vacías\n- Batería a la izquierda, recipiente de salmuera en el centro, producto A (hidrógeno) arriba a la derecha, producto B (cloro) abajo a la derecha\n- Electroliza 240 mL de sal por noche (más con mayor rendimiento)\n- Cada mL de sal consume 0.3 mL de agua y deja 1 mL de base en el recipiente, además de 0.5 mL de hidrógeno y 0.5 mL de cloro\n- Se detiene cuando se queda sin sal, agua o energía, o si una bombona está llena\n- La calidad de -100 a +100 escala la producción de x0.5 a x1.5\n- Con un recipiente de líquido en el producto A, electroliza la grasa del recipiente de alimentación en su lugar: cada mL de grasa produce 0.8 mL de tolueno (en el recipiente del producto A) y 0.5 mL de hidrógeno (en la bombona del producto B)"
+electrolysis_9,"[[omit]]"
+lantern_notes_name,Notas de producción de incapacitante
+lantern_1,"[[section:Paso 1: Ingredientes]]\n[[image:vanilla_chem_ext:blender_b|w=24|h=24|gap=6|float=left]]\n- Conecta un recipiente de líquido a la Licuadora\n- Añade algunas Linternas de Hollow\n- Licúalas para obtener capsaicina"
+lantern_2,"[[section:Paso 2: Extraer]]\n[[image:vanilla_chem_ext:heating_plate_b|w=24|h=24|gap=6|float=left]]\n- Toma el recipiente del paso anterior\n- Colócalo sobre la Placa calefactora\n- Añade alcohol en un volumen 4 veces superior al de la capsaicina\n- Calienta la mezcla por encima de 50°C para convertir la capsaicina en éster de linterna\n[[gap:4]]\n[[text:Nota: con menos de 4 veces ese volumen de alcohol, la extracción genera contaminante físico; su proporción = (4 - alcohol/capsaicina) / 4|color=#853737]]\n[[gap:4]]\n[[text:Consejo: cada parte de capsaicina consume 0.1 partes de alcohol. El alcohol hierve a 78°C y el exceso de calor lo desperdicia; lo ideal es entre 50 y 78°C|color=#3D823F|align=center]]"
+lantern_3,"[[section:Paso 3: Evaporar]]\n[[image:vanilla_chem_ext:evaporator_b|w=24|h=24|gap=6|float=left]]\n- (Opcional) Filtra el contaminante físico con un Filtro de agua\n- Coloca el recipiente en el Evaporador\n- Asegúrate de que el Evaporador tenga una Célula de energía\n- Espera hasta el día siguiente a que termine el Evaporador"
+lantern_4,"[[section:Paso 4: Finalizar]]\n[[image:vanilla_chem_ext:chem_finisher_b|w=24|h=24|gap=6|float=left]]\n- (Obligatorio) Una vez evaporado todo el alcohol, coloca el recipiente en el Terminador químico\n- Selecciona la receta «Un pequeño vial de incapacitante»\n- Pulsa «Salida»\n- (Opcional) Comprueba la pureza con un Espectrómetro de composición"
+lantern_5,"[[page]]\n[[section:Apéndice: ingredientes]]\n- El Vendedor del cártel vende Semillas de linterna de Hollow\n- La Linterna de Hollow es una planta anual y devuelve una semilla al cosecharla\n- Consume muchos nutrientes al crecer y sus raíces contaminan el entorno"
+lantern_6,"[[section:Apéndice: el producto]]\n- El incapacitante es mercancía legal: los clientes de los Niveles Superiores y de Seguridad que buscan artículos médicos o armas lo compran, y los mercenarios también suelen quererlo\n- Los Niveles Inferiores, la Revolución y la mayoría de la gente común lo rechazan"
+lantern_7,"- Vender incapacitante a los Niveles Superiores o a Seguridad borra delitos de tu historial de Seguridad: precio x pureza x 5, empezando por el delito más grave"
+lantern_8,"- Una vez limpiado tu historial de delitos, cada 100 puntos completos reducen el progreso de la investigación en 1"
+pu_battery_name,Batería química de plutonio
+pu_battery_desc,"Una batería de 200 kJ con una ventanilla lateral. Arrastra ampollas de plutonio sobre ella: cada una añade 2 kJ de autocarga cada noche, hasta un máximo de 10."
+pu_battery_flavor,"El Dr. Jackson insiste en que es una batería química, no nuclear. La diferencia está en lo que figura en la factura."
+pu_battery_tooltip_fuel,"Plutonio: {0} / {1} ampollas ({2} kJ de autocarga por noche cada una)"
+pu_battery_tooltip_hint,Arrastra una ampolla de plutonio sobre la batería para iniciar la autocarga.
+pu_battery_fuelled,"Plutonio añadido: {0} kJ de autocarga por noche ({1} / {2})"
+cartel_network_name,Red del Cártel
+cartel_network_joined,"Tu deuda con el cártel por fin está saldada. Ahora el cártel quiere trabajar contigo, y puede que la decisión no dependa solo de ninguno de los dos."
+cartel_note_name,Nota
+cartel_note_desc,"Un sobre doblado con un sello de lacre negro marcado con un ojo."
+cartel_note_background,vce_cartel_note_en
+cartel_note_found,Hay un sobre sobre el mostrador.
+cartel_network_joined_paid,"Pagaste. Desde hoy, la Red del Cártel te cuenta como uno de los suyos, al menos por ahora."
+cartel_contact_name,Contacto del cártel
+cartel_contact_1,Espero que nuestro último encuentro no te haya asustado.
+cartel_contact_2,Llevamos mucho tiempo observándote.
+cartel_contact_3,Nadie mueve mercancía bajo la mirada del cártel sin que nos demos cuenta.
+cartel_contact_4,"Ahora más te vale pagar por protección, y algún día quizá te dejemos ser nuestro socio."
+cartel_contact_5,Negarse no es una opción.
+cartel_contact_choice_pay,[Pagar {0} créditos para unirte a la Red del Cártel]
+cartel_contact_choice_later,[Pedirle que vuelva en dos días]
+cartel_contact_choice_refuse,[Rechazar al cártel]
+cartel_contact_refused_1,"Ja, qué gracioso."
+cartel_contact_refused_2,Nadie que siga con vida rechaza al cártel.
+cartel_boycott_line,"Lo siento, pero no podemos aceptarte mercancía."
+cartel_contact_return_1,Parece que alguien ha aprendido la lección.
+cartel_contact_return_2,Pero algunas lecciones en la vida solo llegan una vez.
+cartel_contact_return_choice_pay,[Pagar {0} créditos para unirte al cártel]
+cartel_contact_return_welcome,Bienvenido a bordo. (se mofa)
+cartel_raid_officer_name,Oficial de Seguridad
+cartel_raid_officer_1,"Ciudadano, últimamente hemos detectado actividad del cártel en la zona. Informa de cualquier cosa sospechosa."
+cartel_raid_choice_report,[Denunciar al cártel]
+cartel_raid_choice_decline,[No denunciar al cártel]
+cartel_raid_officer_report_1,"Bien. Seguridad ha decidido realizar pronto una redada contra las organizaciones ilegales locales."
+cartel_raid_officer_report_2,"Cualquier... donación voluntaria... de ciudadanos comprometidos será muy bienvenida."
+cartel_sweep_medical_name,Aprovisionamiento Médico de Seguridad
+cartel_sweep_military_name,Intendente de Seguridad
+cartel_sweep_medical_1,"Ciudadano, en nombre de Seguridad estoy adquiriendo abiertamente suministros médicos para la lucha contra el crimen organizado local."
+cartel_sweep_military_1,"Ciudadano, en nombre de Seguridad estoy adquiriendo abiertamente suministros militares para la lucha contra el crimen organizado local."
+cartel_sweep_spent,"Muy bien. En nombre de Seguridad, gracias a todos los ciudadanos por sus generosas donaciones."
+cartel_sweep_discount,Requisa de Seguridad
+cartel_sweep_thanks_name,Oficial de Logística de Seguridad
+cartel_sweep_thanks_1,"Ciudadano, la redada de Seguridad en esta zona ha sido todo un éxito."
+cartel_sweep_thanks_2,"Logística de Seguridad agradece a todos los que apoyaron la operación,"
+cartel_sweep_thanks_3,"en especial a los comercios locales por su patrocinio remunerado a Logística."
+cartel_sweep_thanks_4,"Esos suministros no salieron baratos, pero en una estación tan escasa de todo le sirvieron de gran ayuda a Seguridad."
+rep_perk_logistics_name,Gratitud de Logística
+rep_perk_logistics_desc,Seguridad paga una propina del 15% en todo lo que compra.
+rep_perk_logistics_flavor,En Logística algunos recordarán qué tiendas colaboraron.
+rep_perk_net_retired_name,Cuentas saldadas
+rep_perk_net_retired_desc,"Cuando tu reputación en la Red del Cártel cae a -100, alguien viene a ajustar cuentas a la mañana siguiente. Fin de la partida."
+rep_perk_net_retired_flavor,La Red del Cártel nunca despide a nadie.
+rep_perk_net_boycott_name,Boicot
+rep_perk_net_boycott_desc,Otros comerciantes del mercado negro ya no acuden a tu tienda.
+rep_perk_net_boycott_flavor,Las simpatías y antipatías del cártel bastan para decidir si sus colegas se atreven a tratar contigo.
+rep_perk_net_distrust_name,Bajo sospecha
+rep_perk_net_distrust_desc,La desconfianza del cártel hace que ya nadie se fíe de tu contrabando.
+rep_perk_net_distrust_flavor,"En un trato, la etiqueta del vial rara vez es la única medida de su precio; el nombre del vendedor y la confianza que se ha ganado suelen pesar más."
+cartel_distrust_suffix, (sospechoso)
+rep_perk_net_open_trade_name,Comercio abierto
+rep_perk_net_open_trade_desc,La red comercial del cártel atrae a dos comerciantes de contrabando a tu tienda cada semana.
+rep_perk_net_open_trade_flavor,"Irónicamente, los oficios peligrosos a veces tienen más espíritu comunitario... de una forma que perjudica a todos los demás."
+rep_perk_net_tight_lips_name,Boca cerrada
+rep_perk_net_tight_lips_desc,Es menos probable que los clientes se quejen de la calidad de tu mercancía.
+rep_perk_net_tight_lips_flavor,Un estudio económico descubrió que los clientes que saben que compran en territorio del cártel están más satisfechos con la calidad.
+cartel_trader_name,Comerciante del cártel
+cartel_trader_1,La gente de la red dice que tienes mercancía.
+cartel_trader_2,"Compro cualquier contrabando, de cualquier calidad. Hoy traigo {0} créditos, pero la red se lleva un cinco por ciento."
+cartel_trader_cut,Comisión del cártel
+rep_perk_net_no_strangers_name,Sin extraños
+rep_perk_net_no_strangers_desc,Los ladrones ya no se acercan al territorio del cártel.
+rep_perk_net_no_strangers_flavor,"El cártel no está metido en todos los negocios ilegales, pero todos en el mundillo prefieren mantener las distancias."
+rep_perk_net_supply_name,Red de suministros
+rep_perk_net_supply_desc,"La Red del Cártel suministra las materias primas que necesitas: pídelas por teléfono a buen precio."
+rep_perk_net_supply_flavor,"A algunos les van los oficios ilegales y peligrosos; siempre hay otros que prefieren la parte ilegal pero menos peligrosa de la cadena."
+cartel_supply_name,Red del Cártel
+cartel_supply_ask,¿Qué necesitas?
+cartel_supply_more,[Algo más]
+cartel_supply_ask_more,¿Qué más?
+cartel_supply_ready,Mañana. Mejor no dejes que el mensajero recuerde tu cara.
+cartel_supply_wrong_number,[Número equivocado]
+cartel_supply_silence,......
+cartel_supply_cooldown,El último lote aún no se ha movido. Vuelve a llamar en {0} días.
+cartel_courier_name,Mensajero del cártel
+cartel_courier_1,Tu pedido. No me mires a la cara.
+cartel_courier_done,Entregado. Yo nunca estuve aquí.
+cartel_pack_name,Paquete de {0}
+cartel_pack_desc,"{1} botellas de {0}, retractiladas sobre una bandeja de cartón. Haz doble clic para desempaquetar."
+cartel_pack_desc_left,"{0} retractilado, ya abierto: quedan {1} botellas. Haz doble clic para seguir desempaquetando."
+cartel_pack_full,"No queda espacio: quedan {0} botellas en el paquete."
+rep_perk_net_friends_name,Contactos en las altas esferas
+rep_perk_net_friends_desc,"Gracias a la mediación del cártel, cualquier investigación en tu contra puede resolverse ahora con dinero."
+rep_perk_net_friends_flavor,"Otro día, otro portavoz de Seguridad negando cualquier trato privado con el cártel. Todo el mundo sabe que no es más que un acuerdo tácito."
+cartel_peer_name,Colega
+cartel_peer_1,Pensé que esto podría interesarte.
+cartel_peer_silence,......
+cartel_tourist_name,Turista del mercado negro
+cartel_tourist_1,"Lo sabía. Aquí abajo, todo ese caos da lugar a las tiendecitas más especiales."
+cartel_tourist_2,"Me envían tus superiores... ya sabes a qué me refiero, ¿verdad?"
+cartel_tourist_more,¿Eso es todo?
+cartel_tourist_done,¡Saltarse la ley sienta de maravilla!
+setting_cartel,Activar la expansión del cártel
+setting_cartel_tooltip,"La Red del Cártel, la vigilancia por ventas de contrabando, el boicot, la ruta de Seguridad contra el cártel y los comerciantes del cártel. Mientras esté desactivada, nada de esto tiene efecto. Desactivada por defecto."
+setting_cartel_peer,Comerciantes del cártel: Colega
+setting_cartel_peer_tooltip,"Cuando está activado, una vez que perteneces a la Red del Cártel el Colega pasa de vez en cuando a vender contrabando. Cuando está desactivado, el Colega deja de venir. Solo tiene efecto si la expansión del cártel está activada. Activado por defecto."
+liquid_cephalosporin,Cefalosporina C
+liquid_bioliquid_waste,Residuo biolíquido
+strain_name,Cepa de Acremonium
+strain_desc,"Acremonium chrysogenum en una placa de Petri. Cultívala en un fermentador o licúala para obtener cefalosporina C."
+strain_flavor,Esa pelusa de color crema sobre el agar es toda la línea de producción.
+strain_frozen_name,Cepa de Acremonium congelada
+strain_frozen_desc,"Un vaso Dewar criogénico. Haz doble clic para obtener una cepa idéntica a la que guardaste; nunca se agota."
+strain_frozen_flavor,"El banco maestro de cepas. Todo lo que vale la línea de producción está en este envase."
+strain_target_liquid,Fase líquida
+strain_target_surface,Superficie celular
+strain_target_intracellular,Intracelular
+strain_tooltip_genome,"Genoma: {0}"
+strain_tooltip_traits,"Pureza {0} / Rendimiento {1} / Crecimiento {2} / Uso de carbono {3}"
+strain_tooltip_target,"Objetivo de extracción: {0}"
+strain_tooltip_inoculate,Haz doble clic para obtener una cepa
+strain_tooltip_seed,"Cepa madre: al licuarla solo da proteína, no se puede vender"
+strain_seed_feature,Cepa madre
+antibiotic_name,Comprimido antibiótico
+antibiotic_desc,"Prensado a partir de cefalosporina C. Por debajo del grado farmacéutico nadie lo aceptará. Mezclado en un dispensador de alimento, cura durante la noche la enfermedad de todos los animales de esa jaula."
+antibiotic_flavor,"Un blíster de comprimidos, el último eslabón de toda una línea de producción."
+antibiotic_grade_lab,Pureza de laboratorio
+antibiotic_grade_pharma,Grado farmacéutico
+antibiotic_grade_reject,Fuera de especificación
+antibiotic_tooltip_genome,"Genoma: {0}"
+rat_medication_tooltip,"Antibiótico en el alimento: cura a los animales de esta jaula esta noche"
+antibiotic_tooltip_target,"Objetivo de extracción: {0}"
+antibiotic_tooltip_resistance,"Se ha desarrollado resistencia: -{0}% en el precio"
+antibiotic_tooltip_sales,"Ventas acumuladas de este genoma: {0}"
+antibiotic_resistance_feature,Resistencia
+antibiotic_resistance_line,Este últimamente no está haciendo efecto.
+fermenter_name,Fermentador
+fermenter_desc,"Un fermentador para Acremonium. Toma las calorías para la cepa del dispensador de alimento acoplado. Con rasgos estándar, un lote dura dos noches y convierte una cepa en cuatro."
+fermenter_flavor,"El agitador nunca se detiene. Si lo escuchas el tiempo suficiente, suena como una respiración."
+fermenter_label_module,Módulos
+fermenter_label_feed,Carbono
+fermenter_label_strain,Cepa
+fermenter_label_output,Cosecha
+fermenter_tooltip_idle,"Inactivo: coloca una cepa para iniciar un lote"
+fermenter_tooltip_batch,"Lote: noche {0} de {1}, {2} cepa(s) esperada(s)"
+fermenter_tooltip_draw,"{0} de energía y {1} kcal por noche"
+fermenter_tooltip_feed,"Dispensador: quedan {0} kcal"
+fermenter_manual_name,Manual del fermentador
+fermenter_manual_short,Cómo operar un fermentador de Acremonium.
+fermenter_manual_flavor,"1. Alimento: coloca cualquier comida en el dispensador; solo cuenta las calorías.\n2. Inocular: coloca una cepa en la ranura de cepa. Se consume al finalizar el lote.\n3. Cosecha: con rasgos estándar, cuatro cepas al final de la segunda noche. Mayor velocidad de crecimiento acorta el lote; mayor rendimiento produce más cepas.\n4. Módulos: eficiencia, rendimiento y calidad hacen lo mismo aquí: reducen el consumo de energía hasta llegar a cero.\n5. Nota: una cepa cosechada muta respecto a su progenitora y, con el tiempo, casi siempre a peor. Guarda tus mejores cepas en un vaso Dewar.\n6. Carne cultivada: coloca un criovial de suspensión celular en la ranura de cepa. Un lote tarda dos noches y produce una pieza de carne por cada 5 mL, consumiendo 1500 kcal de alimento por pieza. Las células se consumen y el criovial vacío permanece en la ranura."
+antibiotic_notes_name,Notas de cultivo de cepas
+abx_1,"[[section:Congelación de cepas]]\n[[image:vanilla_chem_ext:icon_strain_frozen|w=24|h=24|gap=6|float=left]]\n- Asegúrate de que la zona del congelador de la nevera tenga 3x3 de espacio libre\n- Coloca la cepa en la zona del congelador\n- Asegúrate de que la nevera tenga una Célula de energía\n- Espera hasta el día siguiente; la cepa se congelará en una cepa congelada\n- Haz doble clic en la cepa congelada para sacar una cepa idéntica tantas veces como quieras\n[[gap:4]]\n[[text:Nota: una cepa sacada así solo sirve para inocular; al licuarla solo da proteína|color=#853737]]\n[[gap:4]]\n[[text:Consejo: las cepas del fermentador empeoran con cada generación, así que congela pronto las buenas|color=#3D823F|align=center]]"
+abx_2,"[[section:Mutación]]\n[[image:vanilla_chem_ext:icon_strain|w=24|h=24|gap=6|float=left]]\n- Mide unos 5 mL de reactivo con un cuentagotas o una probeta graduada\n- Arrastra el recipiente sobre la cepa; el reactivo se consume\n[[gap:3]]\n[[table:fills=#D8C6A2,#7F916C|colors=#3A3A3A,#F4EEDB|w=230|rowh=10.5|rowgap=1|cellgap=1|size=6.1|padding=3|align=left,left]]\n[[row:Reactivo|Efecto|fill=#665441|color=#F5EAD1|head=1]]\n[[row:Ácido, base|Cambio pequeño]]\n[[row:Phanta, base de N-metilol|Cambio grande]]\n[[row:Ácido acético, acetato de etilo|Cambio grande]]\n[[row:Extracto de seta onírica|Cambio pequeño, normalmente a mejor]]\n[[row:Extracto de seta de pesadilla|Puede cambiar el objetivo de extracción]]\n[[row:Toxina del sueño|Cambia el genoma]]\n[[row:Plutonio|Cambio drástico, con ligera tendencia a mejorar]]\n[[/table]]\n[[gap:3]]\n[[text:Nota: con una cantidad incorrecta o un reactivo impuro la cepa igualmente cambia, pero solo a peor|color=#853737]]"
+abx_traits,"[[section:Investigación de rasgos de cepas]]\n[[table:fills=#D8C6A2,#7F916C|colors=#3A3A3A,#F4EEDB|w=230|cols=1,2.5|rowh=10.5|rowgap=1|cellgap=1|size=6.1|padding=3|align=left,left]]\n[[row:Rasgo|Por cada +1.0|fill=#665441|color=#F5EAD1|head=1]]\n[[row:· Pureza|Precio base del comprimido +5]]\n[[row:· Rendimiento|Cepas por lote +10%]]\n[[row:· Crecimiento|Crece un 10% más rápido]]\n[[row:· Uso de carbono|Alimento necesario por noche -5 kcal]]\n[[row:· Objetivo de extracción|Fase líquida: sin efecto;<br>Superficie celular: los antibióticos producidos así se convierten en veneno y contrabando de nivel 2;<br>Intracelular: los antibióticos producidos así se convierten en narcótico y contrabando de nivel 1.|height=42]]\n[[/table]]"
+abx_3,"[[section:Apéndice: resistencia]]\n[[image:vanilla_chem_ext:icon_antibiotic|w=24|h=24|gap=6|float=left]]\n- Cada cepa tiene un genoma, como AGCTTAGCGATC.\n- Cuantos más antibióticos de un mismo genoma vendas, más probable es que aparezca resistencia\n- Una vez desarrollada la resistencia, los antibióticos de ese genoma se venden a mitad de precio.\n- Los antibióticos con genomas similares también se ven afectados. Los estudios muestran que cuando difieren al menos un 30% de los genes, la resistencia previa deja de surtir efecto.\n- Deja de vender durante un tiempo y la resistencia desaparecerá por sí sola\n- La Toxina del sueño puede cambiar el genoma de una cepa"
+antibiotic_genome_unknown,desconocido
+filter_residue_tooltip,Residuo: {0}
+filter_residue_part,{0} {1} mL
+filter_residue_separator,", "
+filter_residue_hint,"Arrastra sobre un recipiente para verterlo o sobre el desagüe para desecharlo"
+cartel_vendor_name,Vendedor del cártel
+cartel_vendor_line_1,El surtido de esta semana.
+cartel_vendor_line_2,"Elige lo que quieras. Los precios son fijos."
+liquid_toluene,Tolueno
+electrolyzer_lines_fat,"Recipiente de líquido en producto A: 1 parte de grasa -> 0.8 partes de tolueno (A) + 0.5 partes de hidrógeno (B)"
+electrolyzer_switch_on,Óxido nítrico: encendido. Haz clic para apagar
+electrolyzer_switch_off,Óxido nítrico: apagado. Haz clic para encender
+gas_no,Óxido nítrico
+gas_canister_no_name,Bombona de óxido nítrico
+gas_meoh,Vapor de metanol
+gas_canister_meoh_name,Bombona de vapor de metanol
+chlorine_tablets_name,Comprimidos desinfectantes
+chlorine_tablets_desc,"Comprimidos desinfectantes recién prensados, listos para meterse en una caja de pastillas potabilizadoras de agua."
+gas_canister_mixed_name,Bombona de gas mixto
+electrolyzer_lines_no,"Ranura de alimentación vacía: óxido nítrico del aire (A), 375 mL por noche"
+liquid_nitric_acid,Ácido nítrico
+liquid_tnt,Trinitrotolueno
+dynamite_name,Fajo de dinamita
+dynamite_desc,"Tres cartuchos de TNT unidos con cinta, con las mechas a la vista. Se fabrica en el Terminador químico a partir de 250 mL de trinitrotolueno seco."
+dynamite_flavor,"El empaquetado nunca se terminó."
+nitrocellulose_s_name,Nitrocelulosa pequeña
+nitrocellulose_name,Nitrocelulosa
+nitrocellulose_l_name,Nitrocelulosa grande
+nitrocellulose_desc,"Fibra de kotton tratada con ácido nítrico: una masa blanca y esponjosa que arde con facilidad."
+reloading_press_name,Prensa de recarga
+reloading_press_desc,"Una pequeña prensa manual para munición de pistola. La nitrocelulosa va en la tolva como propelente, y cada cartucho consume tanto como su precio; los cartuchos perforantes también consumen TNT del contenedor de líquido."
+reloading_press_label_powder,Nitrocelulosa
+reloading_press_label_container,Contenedor
+reloading_press_label_output,Salida
+reloading_press_label_control,Control
+reloading_press_btn_press,Prensar
+reloading_press_caliber_small,Calibre: pistola .22
+reloading_press_caliber_heavy,Calibre: pistola pesada
+reloading_press_type_0,Tipo: no letal
+reloading_press_type_1,Tipo: normal
+reloading_press_type_2,Tipo: perforante
+reloading_press_count,Lote: ×{0}
+reloading_press_made_some,Prensados {0} de {1}: falta propelente o TNT
+reloading_press_cost,"{0} de propelente por cartucho"
+reloading_press_cost_tnt,"{0} de propelente y {1} mL de TNT por cartucho"
+reloading_press_hopper,"Tolva: {0} / {1}"
+reloading_press_status_ready,Listo
+reloading_press_status_no_powder,No hay suficiente propelente
+reloading_press_status_no_tnt,No hay suficiente TNT
+reloading_press_status_full,La salida está llena.
+explosives_notes_name,Notas de producción de explosivos
+explosives_1,"[[section:Paso 1: Producir óxido nítrico]]\n[[image:vanilla_chem_ext:icon_electrolyzer|w=24|h=24|gap=6|float=left]]\n- Deja vacía la ranura de alimentación del Electrolizador\n- Coloca una bombona de gas vacía en producto A\n- Asegúrate de que el Electrolizador tenga una Célula de energía y enciende el interruptor situado en la parte superior derecha del panel de alimentación\n- Espera al día siguiente y recoge el óxido nítrico de la bombona en producto A\n[[gap:4]]\n[[text:Nota: el interruptor del Electrolizador empieza apagado (rojo); enciéndelo (azul) manualmente|color=#853737]]"
+explosives_2,"[[section:Paso 2: Producir ácido nítrico]]\n- Arrastra la bombona de óxido nítrico sobre un contenedor con agua para disolverlo en ácido nítrico\n- Se disuelve hasta que el ácido nítrico alcanza el 40% del líquido (500 mL de agua admiten como máximo 333 mL de ácido nítrico); el resto del gas permanece en la bombona"
+explosives_3,"[[section:Paso 3: Ingredientes]]\n[[image:vanilla_chem_ext:blender_b|w=24|h=24|gap=6|float=left]]\n- Conecta un contenedor de líquido a la Licuadora\n- Añade algunos granos de café\n- Licúalos para obtener pulpa de café, grasa y cafeína"
+explosives_4,[[section:Paso 4: Producir grasa]]\n[[image:vanilla_chem_ext:heating_plate_b|w=24|h=24|gap=6|float=left]]\n- Toma el contenedor del paso anterior\n- Colócalo en la Placa calefactora\n- (Opcional) Añade alcohol y calienta a 50°C o más: la pulpa de café se convierte en cafeína\n- Calienta la mezcla a 150°C o más: la cafeína se convierte en grasa\n[[gap:4]]\n[[text:Nota: solo una Placa calefactora con módulos químicos alcanza los 150°C|color=#3D823F|align=center]]
+explosives_5,"[[section:Paso 5: Producir tolueno]]\n[[image:vanilla_chem_ext:icon_electrolyzer|w=24|h=24|gap=6|float=left]]\n- Toma el contenedor del paso anterior\n- Colócalo en la ranura de alimentación del Electrolizador\n- Coloca un contenedor de líquido vacío en producto A y una bombona de gas vacía en producto B\n- Asegúrate de que el Electrolizador tenga una Célula de energía\n- Espera al día siguiente y recoge el tolueno del contenedor en producto A\n[[gap:4]]\n[[text:Nota: el tolueno hierve a 110,6°C; calentarlo demasiado provoca pérdidas|color=#853737]]"
+explosives_6,[[section:Paso 6: Nitrar]]\n[[image:vanilla_chem_ext:heating_plate_b|w=24|h=24|gap=6|float=left]]\n- Mezcla tolueno y ácido nítrico en proporción 1:3 por volumen\n- Añade ácido hasta que constituya el 10% de todo el líquido\n- Calienta la mezcla a 50°C o más: el tolueno y el ácido nítrico forman trinitrotolueno\n[[gap:4]]\n[[text:Nota: el ácido actúa como catalizador y no se consume|color=#3D823F|align=center]]
+explosives_7,"[[section:Paso 7: Purificar]]\n[[image:vanilla_chem_ext:evaporator_b|w=24|h=24|gap=6|float=left]]\n- Una vez terminada la nitración, añade base para neutralizar el ácido sobrante\n- Coloca el contenedor en el Evaporador\n- Asegúrate de que el Evaporador tenga una Célula de energía\n- Espera al día siguiente a que el Evaporador termine\n[[gap:4]]\n[[text:Nota: el tolueno y el ácido nítrico sin reaccionar reducen la pureza; mézclalos en las proporciones correctas|color=#853737]]"
+explosives_8,"[[section:Paso 8: Acabado]]\n[[image:vanilla_chem_ext:chem_finisher_b|w=24|h=24|gap=6|float=left]]\n- (Obligatorio) Una vez que se haya evaporado toda el agua, coloca el contenedor en el Terminador químico\n- Selecciona la receta de Fajo de dinamita\n- Pulsa «Salida»\n- (Opcional) Comprueba la pureza con un Espectrómetro de composición\n[[gap:8]]\n[[text:Nota: cada fajo de dinamita requiere 250 mL de trinitrotolueno|color=#3D823F|align=center]]"
+explosives_9,"[[page]]\n[[section:Apéndice: ingredientes]]\n- Un grano de café produce unos 8 mL de grasa y 4,4 mL de cafeína; la extracción con alcohol convierte hasta el 75% de la pulpa de café en cafeína\n- Cada mL de grasa se electroliza en 0,8 mL de tolueno; cada mL de tolueno requiere 3 mL de ácido nítrico y produce 1 mL de trinitrotolueno\n- Un fajo de dinamita requiere unos 10 granos de café y dos noches de óxido nítrico del Electrolizador"
+explosives_10,"[[section:Apéndice: el producto]]\n- La dinamita es contrabando de alto nivel; los Niveles Inferiores y la Revolución la compran\n- Tras vender dos o más fajos a los Niveles Inferiores o a la Revolución en un mismo día, algo siempre se encarece al día siguiente"
+explosives_11,"[[section:Apéndice: nitrocelulosa]]\n- Arrastra un contenedor de ácido nítrico sobre fibra de kotton para convertirla en nitrocelulosa\n- La fibra de kotton pequeña, normal y grande requieren 30, 40 y 50 mL de ácido nítrico\n- La nitrocelulosa es el propelente de la Prensa de recarga"
+explosives_12,"[[section:Apéndice: la máquina]]\n[[text:<u>Prensa de recarga</u>|align=left|size=9]]\n[[gap:8]]\n- La vende el Vendedor del cártel\n- Nitrocelulosa a la izquierda, un contenedor de líquido en el centro, la salida y los controles a la derecha\n- La nitrocelulosa que pongas se vierte en la tolva: pequeña, normal y grande aportan 54, 69 y 90 de propelente; la tolva admite 3000\n- Elige el calibre (pistola .22, pistola pesada) y el tipo (no letal, normal, perforante) en los controles; cada pulsación de Prensar fabrica un cartucho\n- Cada cartucho consume tanto propelente como su precio: 14, 20 y 26 para munición de pistola .22; 24, 30 y 36 para munición de pistola pesada\n- Los cartuchos perforantes también consumen trinitrotolueno del contenedor: 3 mL para pistola .22 y 4 mL para pistola pesada\n- No puede prensar sin suficiente propelente o trinitrotolueno, ni con la salida llena"
+setting_filter_residue,Residuo de filtro recuperable
+setting_filter_residue_tooltip,"Cuando está activado, la Tela de kotton, la Tela de kotton avanzada, los Filtros de agua, los Filtros de agua avanzados y los filtros de hidrojunco conservan lo que atrapan y puedes verterlo en un contenedor. Cuando está desactivado, simplemente desaparece, como en el juego base; lo que un filtro ya contenga seguirá pudiéndose verter."
+setting_fabric_repair,Reparación nocturna de Tela de kotton avanzada
+setting_fabric_repair_tooltip,"Durabilidad que recupera cada noche la Tela de kotton avanzada: un número entero de 0 a 1000. 1000 es el valor predeterminado (reparación completa); 0 significa ninguna; los valores fuera de rango se ajustan al extremo más cercano."
+setting_hplc_methanol,Consumo de metanol del HPLC (%)
+setting_hplc_methanol_tooltip,"Metanol que consume el HPLC al separar; 100 es el valor predeterminado (0,02 × (50 + la mayor polaridad de la muestra) mL de metanol por mL de soluto, entre 1 y 3 mL aprox.). 200 lo duplica, 50 lo reduce a la mitad y 0 no consume nada (la fase móvil debe seguir siendo al menos 99% metanol)."
+hplc_name,HPLC
+sep_funnel_name,Embudo de decantación
+sep_funnel_desc,"Un embudo de decantación en forma de pera sobre un soporte universal, con capacidad de 5 L. Funciona como un contenedor de líquido normal; haz doble clic en él para separar dos líquidos inmiscibles: la fase oleosa (grasa, tolueno, acetato de etilo, Éster de linterna) arriba y la fase acuosa (agua, alcohol, metanol, ácido acético) abajo, que se drena por la llave de paso."
+sep_funnel_label_phases,Fases
+sep_funnel_label_drain,Drenar
+sep_funnel_btn_drain,Drenar
+sep_funnel_mode_before,Drenar hasta la interfase
+sep_funnel_mode_past,Drenar más allá de la interfase
+sep_funnel_hint_before,"Sale: fase acuosa pura. Queda: aceite y algo de fase acuosa"
+sep_funnel_hint_past,"Queda: aceite puro. Sale: fase acuosa y algo de aceite"
+sep_funnel_phase_oil,Fase oleosa (arriba): {0} mL
+sep_funnel_phase_aqueous,Fase acuosa (abajo): {0} mL
+sep_funnel_phase_total,Total: {0} / {1} mL
+sep_funnel_phase_item,  · {0}: {1} mL
+sep_funnel_phase_none,  · (ninguna)
+sep_funnel_solute_head,Solutos (oleosa / acuosa):
+sep_funnel_solute_row,{0}: {1} / {2} mL
+sep_funnel_particle_row,"{0}: {1} mL (sedimentado, sale con el primer drenaje)"
+sep_funnel_solute_more,...y más
+sep_funnel_solute_none,Sin solutos
+sep_funnel_status_ready,Listo para drenar
+sep_funnel_status_one_phase,Se necesitan una fase oleosa y una fase acuosa para separar
+sep_funnel_status_no_receiver,Coloca un contenedor de líquido en la ranura receptora
+sep_funnel_status_nothing,Nada que drenar
+sep_funnel_status_full,El receptor está lleno
+sep_funnel_status_drained,Drenados {0} mL
+sep_funnel_status_receiver_full,"El receptor se llenó, así que solo se drenó una parte"
+hplc_desc,"Instrumento analítico que separa una mezcla líquida según su polaridad. El metanol de al menos 99% va a la izquierda como fase móvil y la muestra filtrada a su lado; sus solutos se separan por polaridad en los cuatro contenedores de recogida a la derecha, con los menos polares abajo. Consume metanol al funcionar: cuanto más polar sea el soluto más polar de la muestra, mayor es el consumo."
+hplc_manual_name,Manual del HPLC
+hplc_manual_short,Notas de funcionamiento del cromatógrafo y cómo producir metanol.
+hplc_manual_flavor,"1. Fase móvil: coloca metanol de al menos un 99% de pureza para empezar.\n2. Muestra: coloca la mezcla que quieres separar. Debe contener al menos:\n1) un disolvente: agua, alcohol o metanol\n2) solutos: lo que se va a separar.\nLa muestra no debe contener partículas mayores de 22 (las que atrapa un Filtro de agua).\n3. Columna: los solutos se separan por polaridad en las cuatro ranuras de recogida, con la polaridad más baja en la ranura inferior y ascendiendo hacia arriba. Hasta cuatro solutos ocupan como máximo una ranura cada uno; con más de cuatro, los solutos de polaridad cercana comparten ranura. La tabla de polaridad muestra de antemano la ranura de cada soluto.\n4. Velocidad: hasta 5 mL de soluto por segundo. Cada mL de soluto sale acompañado de 1 mL de disolvente, en las proporciones de disolvente de la muestra.\n5. Consumo: cada mL de soluto separado consume 0,02 × (50 + la mayor polaridad de la muestra) mL de metanol, entre 1 y 3 mL. El metanol necesario aparece debajo de la tabla de polaridad.\n6. Tabla de polaridad: muestra cada soluto con su polaridad. Coloca una muestra para ver sus solutos.\n7. Producir metanol: quema hidrógeno en una Placa calefactora por encima de 150°C; toma dióxido de carbono del aire para formar vapor de metanol. Cuando el vapor se haya enfriado (importante), arrastra la bombona sobre un contenedor de líquido y el vapor se condensará en metanol."
+hplc_label_sample,Muestra
+hplc_label_solvent,Fase móvil
+hplc_label_column,Columna
+hplc_label_table,Polaridad
+hplc_head_name,Nombre
+hplc_head_polarity,Pol.
+hplc_head_slot,Ranura
+hplc_sort_asc, ▲
+hplc_sort_desc, ▼
+hplc_table_all,"Todos los solutos; con una muestra puesta, solo los suyos. Haz clic en un encabezado para ordenar."
+hplc_table_solvent,"(disolvente: sale primero, con el frente del disolvente)"
+hplc_table_particle,"(partículas: filtra antes de inyectar)"
+hplc_table_cost,Metanol necesario: {0} mL
+hplc_column_title,Columna
+hplc_column_line_1,"El metanol arrastra la muestra por la columna; los componentes más polares salen primero"
+hplc_column_line_2,Lo que sale se reparte a su vez en los cuatro contenedores de recogida de la derecha
+hplc_status_running,Separando
+hplc_status_no_methanol,La fase móvil debe tener al menos un 99% de metanol
+hplc_status_low_methanol,No hay suficiente metanol
+hplc_status_no_sample,Coloca una muestra
+hplc_status_particles,"La muestra contiene partículas; fíltrala primero"
+hplc_status_no_solute,La muestra no tiene nada que separar
+hplc_status_no_solvent,"La muestra no tiene disolvente para transportar sus solutos"
+hplc_status_slot_1,La ranura de recogida 1 no tiene contenedor o está llena
+hplc_status_slot_2,La ranura de recogida 2 no tiene contenedor o está llena
+hplc_status_slot_3,La ranura de recogida 3 no tiene contenedor o está llena
+hplc_status_slot_4,La ranura de recogida 4 no tiene contenedor o está llena
+setting_wine_genuine,Etiquetar el Vino mezclado como Genuino por defecto
+setting_wine_genuine_tooltip,"Cuando está activado, el Vino mezclado del Terminador químico sale etiquetado como Genuino, así no tienes que reetiquetar cada botella. Sigue siendo mezclado: los riesgos de una etiqueta falsa no cambian, y las ventas que pasan desapercibidas acumulan fraude."
+condenser_name,Condensador
+condenser_desc,Una unidad de condensación industrial con capacidad para 5 L de refrigerante. Arrastra un contenedor de líquido sobre él para verter refrigerante; el agua pura funciona mejor. Arrástralo sobre una Placa calefactora y ambos formarán un Alambique.
+hose_name,Manguera de flujo
+hose_desc,"Una manguera enrollada con válvula. Suéltala sobre un contenedor de líquido para conectar un extremo y luego sobre un segundo: el primero fluirá de forma constante hacia el segundo al caudal configurado. Haz clic derecho y elige Configurar para ajustar el flujo; haz clic derecho en un contenedor conectado y elige Desconectar para retirar la manguera."
+hose_rate,Mueve {0} mL por segundo
+hose_conditions,Condiciones de flujo
+hose_below_pct,Fluye solo mientras el contenedor receptor esté por debajo del {0}%
+hose_below_pct_off,Contenedor receptor por porcentaje: desactivado
+hose_below_ml,Fluye solo mientras el contenedor receptor tenga menos de {0} mL
+hose_below_ml_off,Contenedor receptor por mililitros: desactivado
+hose_above_pct,Fluye solo mientras el contenedor de origen esté por encima del {0}%
+hose_above_pct_off,Contenedor de origen por porcentaje: desactivado
+hose_above_ml,Fluye solo mientras el contenedor de origen tenga más de {0} mL
+hose_above_ml_off,Contenedor de origen por mililitros: desactivado
+hose_limit,Límite de transferencia: {0} mL
+hose_limit_off,Límite de transferencia: desactivado
+hose_moved,Transferidos {0} de {1} mL
+hose_half_hint,"Un extremo está en {0}. Suéltala sobre otro contenedor de líquido para completar la conexión, o de nuevo sobre el mismo para quitarla."
+hose_feeds,"Manguera: alimenta a {0}, {1} mL por segundo"
+hose_fed_by,Manguera: alimentada desde {0}
+hose_end_missing,(el otro extremo no está en la tienda)
+hose_detach,Desconectar
+still_name,Alambique
+still_desc,"Una Placa calefactora con un Condensador acoplado. Cuando el contenedor sobre la placa hierve, el vapor entra primero en la cámara de vapor del Condensador (5 L, primero en entrar, primero en salir: cuando se llena, el vapor más antiguo escapa), y el modo elegido lo condensa en el contenedor colector. Arrastra un contenedor de líquido sobre él para añadir refrigerante; haz doble clic para colocar una batería y un contenedor colector y elegir el modo; haz clic derecho para desmontar el Condensador."
+still_label_battery,Batería
+still_label_collect,Contenedor colector
+still_label_modes,Modo de condensación
+still_mode_coil,Serpentín
+still_mode_evaporative,Evaporativo
+still_mode_closed,Circuito cerrado
+still_mode_coil_desc,Condensa una vez por noche: 1 mL por cada 8 mL de refrigerante. El refrigerante no se consume.
+still_mode_evaporative_desc,"Condensa de forma continua: cada segundo el 5% del vapor de la cámara (al menos 1 mL), consumiendo 4 mL de refrigerante por mL. El refrigerante debe ser agua básica o mejor (98% de agua o más)."
+still_mode_closed_desc,"Condensa de forma continua: cada segundo el 5% del vapor de la cámara (al menos 1 mL), a razón de 5 mL por kJ de energía de la batería. El refrigerante no se consume."
+still_switch_on,Encendido (haz clic para apagar)
+still_switch_off,Apagado (haz clic para encender; los demás modos se apagan)
+still_info_vapour,Vapor {0} / {1} mL
+still_info_coolant,"Refrigerante {0} / {1} mL, pureza del agua {2}%"
+still_info_coil,Puede condensar {0} mL esta noche
+still_info_evaporative,Consume {0} mL de refrigerante por mL
+still_info_closed,{0} mL por kJ
+still_info_off,"Ningún modo activo: el vapor se conserva, no se condensa"
+still_status_idle,Esperando vapor
+still_status_condensing,Condensando
+still_status_no_receiver,Sin contenedor colector
+still_status_full,El contenedor colector está lleno
+still_status_no_coolant,No hay refrigerante utilizable
+still_status_low_grade,El refrigerante es inferior a agua básica: sin enfriamiento evaporativo
+still_info_low_grade,El enfriamiento evaporativo requiere agua básica o mejor ({0}% de agua o más)
+still_status_low_coolant,No hay suficiente refrigerante: solo se condensó una parte
+still_status_no_power,La batería está vacía
+still_status_low_power,No hay suficiente energía: solo se condensó una parte
+still_joined,Condensador acoplado a la Placa calefactora
+still_detached,Condensador desmontado
+still_detach,Desmontar Condensador
+condenser_vent,Purgar
+still_btn_vent,Purgar
+condenser_vented,La cámara de vapor está vacía.
+guide_back,Volver
+hplc_guide_use,[[section:Funcionamiento]]
+hplc_guide_methanol,[[section:Producir metanol]]
+liquid_cell_suspension,Suspensión celular
+artificial_meat_name,Carne cultivada
+artificial_meat_desc,"Carne cultivada en un fermentador, difícil de distinguir de la real."
+artificial_meat_flavor,"Sin hueso, sin capa de grasa y con un marmoleado un poco demasiado uniforme."
+meat_cells_name,Criovial
+meat_cells_desc,Un criovial de 25 mL que solo admite suspensión celular. Cada 5 mL hacen crecer una pieza de carne cultivada en el fermentador.
+meat_cells_recipe,Criovial (Suspensión celular)
+meat_cells_tooltip,Células suficientes para {0} pieza(s) de carne cultivada
+meat_cells_tooltip_none,Menos de 5 mL de suspensión celular: insuficiente para cultivar carne
+meat_cells_status_ratio,Proporción proteína-grasa incorrecta
+fermenter_tooltip_meat,"Cultivando carne cultivada: noche {0} de {1}, {2} pieza(s) esperada(s)"
+fermenter_tooltip_meat_low,Menos de 5 mL de suspensión celular en el criovial: inactivo
+artificial_meat_notes_name,"Notas de carne cultivada"
+meat_notes_1,"[[section:Paso 1: Ingredientes]]\n[[image:vanilla_chem_ext:blender_b|w=24|h=24|gap=6|float=left]]\n- La carne cultivada crece a partir de proteína y grasa, y puedes extraer ambas licuando cultivos\n- Nutrifruta: una normal contiene unos 5 mL de proteína y nada de grasa\n- Grano de café: uno contiene unos 8 mL de proteína y 8 mL de grasa\n- Conecta un contenedor de líquido a la Licuadora y licúa los ingredientes\n[[gap:4]]\n[[text:Consejo: la cafeína calentada por encima de 150°C se convierte en grasa|color=#3D823F|align=center]]"
+meat_notes_2,"[[section:Paso 2: Separar proteína y grasa]]\n[[image:vanilla_chem_ext:icon_hplc|w=24|h=24|gap=6|float=left]]\n- Sepáralas en el HPLC: la proteína tiene polaridad 58 y la grasa 0, así que van a ranuras de recogida distintas\n- O usa el Embudo de decantación para quedarte con la grasa como fase oleosa y drena luego la fase acuosa\n- Lo que separa el HPLC sale con disolvente: sécalo en el Evaporador\n[[gap:4]]\n[[text:Advertencia: el ácido o la base desnaturalizan la proteína en impurezas, así que mantén el contenedor neutro al purificar|color=#853737|align=center]]"
+meat_notes_3,"[[section:Paso 3: Proporción]]\n[[image:vanilla_chem_ext:100ml75|w=24|h=24|gap=6|float=left]]\n- Prepara al menos 25 mL de ingredientes secos\n- La proteína debe representar entre el 75% y el 85% de la proteína y la grasa juntas, alrededor de 4:1\n- La proteína y la grasa juntas deben superar el 95% del total\n- Por ejemplo: 20 mL de proteína y 5 mL de grasa"
+meat_notes_4,"[[section:Paso 4: Hacer suspensión celular]]\n[[image:vanilla_chem_ext:chem_finisher_b|w=24|h=24|gap=6|float=left]]\n- Coloca el contenedor en el Terminador químico\n- Selecciona la receta Criovial (Suspensión celular)\n- Pulsa «Salida»: cada pulsación usa 25 mL de ingredientes y produce un criovial con 5 mL de suspensión celular\n- Si la proporción no es correcta, el Terminador indica Proporción proteína-grasa incorrecta"
+meat_notes_5,"[[section:Paso 5: Cultivar]]\n[[image:vanilla_chem_ext:icon_fermenter_meat|w=24|h=24|gap=6|float=left]]\n- Coloca el criovial en la ranura de cepa del fermentador\n- Asegúrate de que el fermentador tenga una Célula de energía y que el dispensador de alimento tenga suficientes calorías\n- Un lote tarda dos noches; cada 5 mL de suspensión celular producen una pieza de carne cultivada\n- Cada pieza consume 1500 kcal de alimento\n- La suspensión celular se consume; el criovial vacío permanece en la ranura de cepa\n[[gap:4]]\n[[text:Consejo: vierte varios crioviales en uno lleno (25 mL) para cultivar 5 piezas en un solo lote|color=#3D823F|align=center]]"
+meat_notes_6,"[[section:Apéndice: el criovial]]\n[[image:vanilla_chem_ext:icon_meat_cells|w=24|h=24|gap=6|float=left]]\n- Un criovial tiene capacidad para 25 mL y solo admite suspensión celular\n- Arrastra un criovial sobre otro para juntar su contenido\n- El criovial es de un solo uso: una vez vaciado o consumido en el fermentador, desaparece\n[[section:Apéndice: el producto]]\n[[image:vanilla_chem_ext:icon_artificial_meat|w=24|h=24|gap=6|float=left]]\n- La carne cultivada tiene el mismo valor y etiquetas que la carne cruda del juego base: véndela o cómela como carne cruda"
+isotope_separator_name,"Separador de isótopos láser"
+isotope_separator_desc,"Vaporiza lingotes metálicos para separar isótopos con láser. 500-2000 MW enriquece uranio (hasta el 60%); 2000+ MW genera plutonio; 2600+ MW solo con agua pura sintetiza LiD comprimido."
+sep_label_ingots,"Lingotes"
+sep_label_uranium,"Uranio"
+sep_label_control,"Control"
+sep_label_output,"Salida"
+sep_out_u235,"Uranio enriquecido"
+sep_out_tails,"Colas"
+sep_out_pu,"Plutonio"
+sep_draw,"Consumo de energía {0} (máx. {1})"
+sep_score,"Puntuación de lingotes {0}/{1}, promedio {2}"
+sep_threshold,"Umbral de consumo {0}"
+sep_threshold_over,"Umbral de consumo {0}: el resto aporta poco"
+sep_heat,"Potencia térmica {0} MW"
+sep_zone_idle,"Inactivo (por debajo de 500 MW)"
+sep_zone_enrich,"Enriqueciendo: {0}% de eficiencia, hasta {1}%"
+sep_zone_breed,"Generando: {0} mL de plutonio por noche, {1}% Pu-240"
+sep_share,"Proporción de U-235 {0}% ({1} mL)"
+sep_no_uranium,"No hay uranio en el contenedor"
+liquid_u235,"Uranio-235"
+liquid_u238,"Uranio-238"
+liquid_pu239,"Plutonio-239"
+liquid_pu240,"Plutonio-240"
+sep_calculator,"Calculadora"
+calc_title,"Calculadora del separador"
+calc_ingots,"Lingotes (hasta 4)"
+calc_battery,"Carga de batería {0}"
+calc_draw,"Consumo de energía {0}"
+calc_draw_capped,"Consumo de energía {0} (la batería solo tiene {1})"
+calc_share,"Proporción de U-235 {0}%"
+calc_purity_0,"Vacío"
+calc_purity_1,"Muy bajo 5"
+calc_purity_2,"Bajo 6"
+calc_purity_3,"Aceptable 7"
+calc_purity_4,"Alto 8"
+calc_purity_5,"Muy alto 9"
+calc_purity_6,"Perfecto 10"
+calc_results,"Pronóstico"
+calc_cell_score,"Puntuación de lingotes"
+calc_cell_threshold,"Umbral de consumo"
+calc_cell_heat,"Potencia térmica"
+calc_cell_mode,"Modo"
+calc_score_value,"{0} / {1} (prom. {2})"
+calc_threshold_over,"{0} (superado)"
+calc_mode_idle,"Inactivo"
+calc_mode_enrich,"Enriqueciendo"
+calc_mode_breed,"Reproduciendo"
+calc_eff_idle,"Menos de 500 MW: la máquina permanece inactiva"
+calc_eff_enrich,"Eficiencia del {0}%: enriquece hasta el {1}% por noche"
+calc_eff_breed,"{0} mL de plutonio por noche ({1}% de Pu-240)"
+calc_heat_bar,"{0} / {1} MW"
+calc_dot,"Curva: efecto según la proporción de U-235; el punto blanco es la proporción elegida. Al enriquecer, la línea punteada indica la proporción de entrada: por debajo, no se enriquece nada"
+sep_zone_enrich_none,"Esta potencia solo enriquece hasta el {0}%; este uranio ya alcanzó ese nivel"
+calc_eff_enrich_none,"Solo enriquece hasta el {0}%, no por encima del {1}% ingresado"
+gun_notes_name,"Procedimiento de ensamblaje tipo cañón"
+gun_notes_1,"[1. Materia prima] Tritura y filtra mineral de uranio para obtener uranio líquido (52 mL = 1 kg). Enriquécelo en el separador a 500-2000 MW, hasta un 60%. Conserva las colas con menos de 0.5% de U-235 como uranio empobrecido (DU)."
+gun_notes_2,"[2. Principio] Dispara una masa subcrítica de uranio contra otra; al unirse, se vuelve supercrítica. Si K<1, fallará: compruébalo antes con la Calculadora. Arrastra un líquido sobre un pozo para verterlo, o una botella vacía para vaciarlo."
+gun_notes_3,"[3. Proyectil y blanco] Límite de combustible: 60 kg; estándar de uranio: 50% (por debajo, el rendimiento cae bruscamente). El proyectil debe ser al menos la mitad del blanco. Nunca uses plutonio reproducido: el Pu-240 provoca predetonación."
+gun_notes_4,"[4. Envoltura y propelente] Envoltura: 20 lingotes metálicos o 100 kg de DU para prolongar el confinamiento. 35 mL de TNT puro por kg de proyectil; 100 de nitrocelulosa por cada fajo de dinamita."
+gun_notes_5,"[5. Destino] Clasificado como arma y alto contrabando; precio base: 200 por kt. Clic derecho en «Prueba nuclear» conserva el dispositivo: 1/10 del valor, -20 a toda reputación y 7 días de pánico nuclear desde mañana (por encima de 20 kt, el regateo siempre tiene éxito). Clic derecho en «Detonar» termina la partida."
+gun_notes_6,"[Referencia] 30 kg de uranio al 55% (proyectil 10 / blanco 20) + DU completo + propelente suficiente: ≈15 kt."
+imp_notes_name,"Notas de ensamblaje de implosión reforzada"
+imp_notes_1,"[1. Plutonio] El separador a >2000 MW reproduce Pu a razón de 1.5:1 de U (50 mL = 1 kg, estándar 90%, masa crít. 10 kg / 6 kg con DU). Máximo a 20% de U y 2600 MW; mayor potencia eleva el Pu-240 (5-40%). El Pu residual se convierte en Pu-239."
+imp_notes_2,"[2. Nuevos explosivos] Tolueno:acético 2:1 en el congelador (<=-10°C) produce urotropina; 1:3 con nítrico + 10% de ácido a >=50°C produce HMX (rápido); luego neutraliza y seca."
+imp_notes_3,"[3. Detonadores y lente] 4 baterías (>=100 kJ, se consumen). Lente: HMX:TNT 4:6, 43.75 mL/kg de combustible. Calidad >=80% comprime hasta 2x (masa crít. / 4)."
+imp_notes_4,"[4. Núcleo e iniciador] Límite 20 kg; el núcleo ignora el Pu-240. Iniciador (máx. 2 kg): ideal 10% del núcleo (hasta 3x masa efectiva, 0 por encima del 30%); el Pu bajo en Pu-240 supera al U."
+imp_notes_5,"[5. Impulso LiD] Agua pura (>=99%, sin U) a >=2600 MW (4 lingotes Muy altos/Perfectos) produce LiD comprimido en la ranura de Pu (4x agua). Mezcla ~2% en vol. en el núcleo (0-5%) para hasta +0.137 K (~3x rendimiento)."
+tu_notes_name,"Notas de ensamblaje Teller-Ulam"
+tu_notes_1,"[1. Dos etapas] Arriba: primario; abajo: secundario (envoltura, combustible de fusión, bujía). El canal de radiación aporta compresión 2x completa (masa crít. / 4), sin detonadores ni lente. Si el K secundario <1, solo queda el rendimiento primario."
+tu_notes_2,"[2. Primario] Inserta un dispositivo de implosión o reforzado terminado. Referencia: K>=1.2 y >=25 kt; por debajo sufre una fuerte penalización, por encima aporta como máximo +1%."
+tu_notes_3,"[3. Envoltura secundaria] Mismas reglas (20 lingotes o 100 kg de DU); se recomienda encarecidamente DU completo para una masa crítica baja de la bujía y un confinamiento prolongado."
+tu_notes_4,"[4. Combustible de fusión] LiD comprimido (10 mL = 1 kg, límite 1.5 T / 15 L), estándar 90% de pureza (penalización cúbica por debajo). El rendimiento secundario escala con la masa de combustible."
+tu_notes_5,"[5. Bujía y máximo] U o Pu (máx. 20 kg), mismo factor de material que el iniciador; ideal 1% de la masa de fusión (0 bonificación por encima del 3%). Primario de referencia + DU completo + 1.5 T de LiD puro + 15 kg de Pu bajo en Pu-240 = 100 Mt."
+rev_radical_name,"Miembro revolucionario"
+rev_radical_card_name,"Tarjeta de contacto radical"
+rev_radical_card_flavor,"Una tarjeta tosca en tonos carbón y oliva con un emblema anarquista pintado con plantilla y un número de teléfono."
+rev_radical_dialog_1,"Eh, hola."
+rev_radical_dialog_2,"No, no te apresures a pulsar esa alarma todavía."
+rev_radical_dialog_3,"Sé que los burgueses como tú no suelen ser nuestros... camaradas."
+rev_radical_dialog_4,"Aun así, quiero que lo sepas: si estás con nosotros, nuestros hermanos y hermanas te guardarán un lugar en el nuevo mundo."
+rev_radical_dialog_5,"Sé que esto te va a interesar."
+rev_radical_dialog_6,"Toma esto, compañero."
+uranium_ore_name,"Mineral de uranio"
+uranium_ore_desc,"Mineral pesado rico en uranio. Al licuarlo se obtienen unos 500 mL de mezcla de uranio-235 y uranio-238."
+rev_radical_name_durruti,"Primo Durruti"
+rev_radical_phone_first_1,"¿Hola?"
+rev_radical_phone_first_2,"Sabía que llamarías."
+rev_radical_phone_first_3,"Lo que estamos a punto de hacer es enorme. Espero que estés listo."
+rev_radical_phone_first_4,"¡Más vale morir de pie que vivir de rodillas!"
+rev_radical_phone_tomorrow,"Estate ahí mañana."
+rev_radical_visit_ellipsis,"..."
+rev_radical_buy_line,"Vive la Commune..."
+rev_radical_leave_line,"Bon courage, camarade."
+rev_radical_enriched_1,"Hemos oído hablar de tu progreso, camarada."
+rev_radical_enriched_2,"Recuerda: es un buen comienzo, pero solo el comienzo."
+rev_radical_gun_1,"Impresionante, camarada."
+rev_radical_gun_2,"¿Sabes? Algunos de nuestros hermanos y hermanas no terminan de... aprobarte."
+rev_radical_gun_3,"Pero diría que la realidad me ha dado la razón por plantarles cara."
+rev_radical_gun_4,"Este es el siguiente paso de la revolución. Ya está casi todo listo."
+rev_radical_imp_1,"Magnífico, camarada."
+rev_radical_imp_2,"Estamos a un solo paso de nuestro sueño."
+rev_radical_imp_3,"¡Vive la Commune!"
+rev_leader_name,"Líder revolucionario"
+odin_warn_1,"Escucha, oí que últimamente anda merodeando por aquí gente con atuendo revolucionario."
+odin_warn_2,"Si te topas con ellos, recuerda:"
+odin_warn_3,"No son de los nuestros... al menos ya no."
+odin_warn_4,"Nunca cooperes con esos radicales peligrosos."
+odin_warn_5,"Tenlo presente."
+rev_radical_thermo_1,"¡Magnífico! ¡Sabía que lo lograrías!"
+rev_radical_thermo_2,"¡No tienes idea de cuánto has hecho para forjar el futuro de la humanidad!"
+rev_radical_thermo_3,"¡Pronto el mundo entero escuchará nuestro mensaje!"
+rev_radical_thermo_4,"Te pagaré 50,000 créditos. Recuerda: no nos olvidaremos de ti."
+rev_radical_thermo_choice_accept,"[Aceptar 50,000 créditos]"
+rev_radical_thermo_choice_refuse,"[Rechazar]"
+rev_radical_thermo_accept_1,"¡Una excelente decisión!"
+rev_radical_thermo_accept_2,"¡Te prometo que en cinco años nuestros dos nombres estarán en los libros de historia del nuevo mundo!"
+rev_radical_thermo_refuse_1,"¿Qué? ¿Cómo te atreves?"
+rev_radical_thermo_refuse_2,"Maldita sea... ¡oh, no, esto no lo olvidaremos!"
+sec_crime_nuclear_testing,"Pruebas nucleares"
+ending_vive_rev_reason,"¡Viva la revolución!"
+ending_vive_rev_desc,"La estación se hizo pedazos en un único rugido ensordecedor. Salvo una docena de personas que abordaron una nave espacial una fracción de segundo antes de la explosión, ni un solo residente —rico o pobre, poderoso o humilde— sobrevivió. Al ver por televisión otra ruina más a la deriva en el frío vacío, algunos celebraron en silencio bajo los gritos de los oficiales de Seguridad, contando los días que les quedaban a sus propias estaciones. Tal vez el futuro esté a punto de llegar, y tú permanezcas como un monumento en el corazón de quienes vendrán... pero jamás lo sabrás."
+dev_btn_nuclear_test,"Prueba nuclear"
+dev_btn_ignite,"Detonar"
+dev_notify_nuclear_test,"Tu pequeña explosión de prueba sacudió la estación y dejó a todos aterrorizados."
+nuclear_panic_feature,"Acaparamiento por pánico nuclear"
+nuclear_panic_morning,"[Pánico nuclear] Ola de acaparamiento activa ({0} d restantes): agua, comida, medicinas, baterías y armas se venden un +{1}% más caras."
+nuclear_panic_morning_bargain,"[Pánico nuclear] Ola de acaparamiento activa ({0} d restantes): agua, comida, medicinas, baterías y armas se venden un +{1}% más caras; ¡el regateo (sobreprecio/descuento) siempre tiene éxito!"
+sep_manual_short,"Guía de extracción de isótopos, efectos de módulos universales y modos de potencia térmica."
+sep_manual_flavor,"[Guía de extracción de isótopos]\n1. Inserta una batería y hasta 4 lingotes metálicos (evaluados según su pureza real, lo que define el umbral de consumo y la potencia térmica máxima), luego ajusta el consumo de energía.\n2. Coloca uranio líquido filtrado (o solo agua pura >=99%) en la ranura de uranio y conecta contenedores de salida a la derecha.\n3. Funciona durante la noche, consumiendo energía y lingotes para producir isótopos; usa el botón Calculadora para previsualizar el rendimiento.\n\n[Modos de potencia térmica]\n- 500-2000 MW: enriquecimiento de uranio (hasta 60% de U-235; las colas <0.5% sirven como DU).\n- 2000+ MW: modo de reproducción (consume uranio 1.5:1 para producir plutonio).\n- 2600+ MW + agua pura (sin uranio): sintetiza LiD comprimido (agua 4:1) en la ranura de plutonio.\n\n[Efectos de módulos]\n- Rendimiento: escala la producción nocturna en +/-25% por cada +/-100%.\n- Eficiencia: escala el consumo real de batería en +/-25% por cada +/-100% (sin reducir la potencia térmica fijada).\n- Calidad: escala la cantidad de producto final en +/-10% por cada +/-100% (sin materia prima adicional)."
+dev_thermo_desc,"Un dispositivo termonuclear de implosión por radiación en dos etapas, capaz de alcanzar potencias del orden de megatones.\nDel autor del mod: ¡Felicidades por completar el producto final más complejo de este mod! ¡Ahora disfruta de tu reinado imparable!"
+rev_radical_phone_cooldown,"El número que marcaste está fuera de servicio."
+liquid_urotropine,"Urotropina"
+liquid_hmx,"HMX"
+liquid_lid,"LiD comprimido"
+sep_label_module,"Módulos"
+sep_manual_name,"Manual del separador láser de isótopos"
+sep_draw_eff,"Consumo {0} (real {1} / máx. {2})"
+sep_zone_lid,"LiD comprimido: {0} mL/noche (4x agua)"
+sep_pure_water,"Agua pura (2600+ MW sintetiza LiD comprimido)"
+assembly_bench_name,"Banco de ensamblaje de dispositivos nucleares"
+assembly_bench_desc,"Un banco de ensamblaje de precisión con analizador holográfico compatible con configuraciones tipo cañón, de implosión reforzada y Teller-Ulam. Arrastra contenedores sobre los pozos para verter o vaciar."
+dev_gun_name,"Dispositivo nuclear tipo cañón"
+dev_gun_desc,"Un dispositivo de fisión tipo cañón ensamblado en el Banco de ensamblaje de dispositivos nucleares."
+dev_implosion_name,"Dispositivo nuclear de implosión"
+dev_boosted_name,"Dispositivo de implosión reforzada"
+dev_implosion_desc,"Un dispositivo nuclear de implosión comprimido simétricamente mediante lentes explosivas y detonadores; también sirve como primario Teller-Ulam."
+dev_thermo_name,"Dispositivo termonuclear Teller-Ulam"
+dev_tip_casing_du,"Carcasa / Envoltura: uranio empobrecido"
+dev_tip_casing_metal,"Carcasa / Envoltura: metal"
+dev_tip_stats,"K {0}  ·  Confinamiento {1} us  ·  Rendimiento {2}"
+well_slug_name,"Pozo de proyectil"
+well_target_name,"Pozo de blanco"
+well_tamper_top_name,"Pozo de envoltura superior"
+well_tamper_bot_name,"Pozo de envoltura inferior"
+well_tamper_ring_name,"Pozo de anillo de envoltura"
+well_lens_name,"Pozo de lente explosiva"
+well_core_name,"Pozo del núcleo"
+well_initiator_name,"Pozo del iniciador"
+well_tamper_sec_name,"Pozo de envoltura secundaria"
+well_fusion_name,"Pozo de combustible de fusión"
+well_sparkplug_name,"Pozo de la bujía"
+well_hint_fissile,"Carga U enriquecido o Pu (límite tipo cañón: 60 kg; evita Pu reproducido con alto Pu-240)."
+well_hint_tamper,"Carga uranio empobrecido (colas con U-235 < 0.5%) o arrastra lingotes metálicos directamente."
+well_hint_lens,"Carga mezcla de HMX (rápido) y TNT (lento); proporción ideal 4:6."
+well_hint_core,"Carga Pu o U enriquecido; mezcla ~2% de LiD comprimido para reforzar."
+well_hint_initiator,"Carga Pu bajo en Pu-240 o U enriquecido (límite 2 kg); ideal 10% del núcleo."
+well_hint_fusion,"Carga LiD comprimido (10 mL = 1 kg, límite 1.5 T / 15 L)."
+well_hint_sparkplug,"Carga Pu bajo en Pu-240 o U enriquecido (límite 20 kg); ideal 1% de la masa de fusión."
+well_tip_ingots,"Lingotes metálicos: {0} / {1}"
+well_tip_fusion_mass,"LiD comprimido: {0} / {1} kg (pureza {2}%)"
+well_tip_lens,"Proporción de HMX: {0}% (ideal 40%)  Pureza explosiva: {1}%"
+well_tip_du_mass,"Uranio empobrecido: {0} / {1} kg"
+well_tip_du_invalid,"El líquido tiene demasiado U-235 o impurezas para servir como envoltura de DU"
+well_tip_fissile_mass,"Combustible fisible: {0} / {1} kg"
+well_tip_u_share,"  Uranio: {0} kg (U-235 {1}%)"
+well_tip_pu_share,"  Plutonio: {0} kg (Pu-240 {1}%)"
+well_tip_lid_boost,"  Proporción de impulso LiD comprimido: {0}% (ideal 2%)"
+well_tip_controls,"Arrastra un contenedor para verter, o uno vacío para vaciar"
+well_tip_controls_tamper,"Vierte o extrae DU con un contenedor, o arrastra lingotes metálicos (pulsa Expulsar para retirarlos)"
+bench_panel_assembly,"Ensamblaje"
+bench_panel_output,"Salida"
+bench_tab_gun,"Tipo cañón"
+bench_tab_implosion,"Implosión reforzada"
+bench_tab_thermo,"Teller-Ulam"
+bench_btn_eject_ingot,"Expulsar"
+bench_btn_eject_count,"Expulsar({0})"
+bench_btn_calculator,"Calculadora"
+bench_btn_assemble,"Ensamblar"
+bench_slot_propellant,"Propelente"
+bench_slot_slug,"Proyectil"
+bench_slot_tamper_top,"Envoltura sup."
+bench_slot_target,"Blanco"
+bench_slot_tamper_bot,"Envoltura inf."
+bench_slot_tamper,"Envoltura"
+bench_slot_det_n,"Det N"
+bench_slot_det_s,"Det S"
+bench_slot_det_w,"Det O"
+bench_slot_det_e,"Det E"
+bench_slot_lens,"Lente"
+bench_slot_core,"Núcleo"
+bench_slot_initiator,"Iniciador"
+bench_slot_primary,"Primario"
+bench_slot_fusion,"Comb. fusión"
+bench_slot_sparkplug,"Bujía"
+bench_readout_main,"K: {0}  Rend. est.: {1}"
+bench_readout_detail,"Rel. masa {0}x (Crít. {1} kg)  Confinamiento {2} us"
+bench_yield_fizzle,"0 (Fallo)"
+bench_status_ready,"Listo: pulsa Ensamblar para fabricar el dispositivo"
+bench_status_fizzle,"Aviso: con K < 1 fallará (aún se puede ensamblar)"
+bench_bd_gun,"[Masa {0} · Pureza {1} · Prop. {2} · Rel. {3} · Predet. {4}]"
+bench_bd_imp,"[Comp. {0}x · Enfoque {1} · Carga {2} · Inic. {3}x]"
+bench_bd_tu,"[Primario {0} · Fusión {1} · Bujía {2}x · Secundario {3} Mt]"
+bench_warn_no_fuel,"Carga uranio enriquecido o plutonio en los pozos fisibles"
+bench_warn_over_cap,"El combustible fisible supera el límite de {0} kg"
+bench_warn_gun_parts,"Tanto el pozo de proyectil como el de blanco deben tener combustible"
+bench_warn_gun_prop,"Coloca fajos de dinamita y nitrocelulosa en Propelente"
+bench_warn_detonators,"Llena las 4 ranuras de detonador con baterías de >= {0} kJ"
+bench_warn_init_cap,"El combustible del iniciador supera el límite de {0} kg"
+bench_warn_no_core,"Carga plutonio o uranio enriquecido en el pozo del núcleo"
+bench_warn_no_lens,"Vierte la mezcla de HMX + TNT en el pozo de lente explosiva"
+bench_warn_no_primary,"Inserta un dispositivo de implosión o reforzado en Primario"
+bench_warn_tu_parts,"Tanto el pozo de combustible de fusión como el de la bujía deben estar cargados"
+bench_warn_spark_cap,"El combustible de la bujía supera el límite de {0} kg"
+bench_warn_fusion_cap,"El combustible de fusión supera el límite de {0} kg"
+bench_hint_pu240,"Aviso: el Pu-240 en tipo cañón provoca una grave predetonación"
+bench_hint_low_prop,"Poco propelente ({0}% de empuje); añade dinamita y nitrocelulosa"
+bench_hint_slug_ratio,"Relación proyectil/blanco baja ({0}%); mantén el proyectil >= 50% del blanco"
+bench_hint_lens_quality,"Calidad de lente de solo {0}% (requiere >= 80%); busca HMX:TNT = 4:6"
+bench_hint_lens_short,"Carga de lente insuficiente ({0}%); añade más explosivo para la masa de combustible"
+bench_hint_boosted,"Impulso activo: el LiD comprimido suma +{0} a K"
+bench_hint_pri_weak,"Primario por debajo de la referencia ({0}%); busca K >= 1.2 y >= 25 kt"
+bench_hint_fusion_impure,"Pureza baja del combustible de fusión ({0}%); fuerte penalización por debajo del 90%"
+bench_notify_inv_full,"Inventario lleno: no se puede expulsar el lingote metálico"
+bench_notify_output_full,"No hay suficiente espacio en la cuadrícula de Salida"
+bench_notify_assembled,"Ensamblado: {0} (Rend. est. {1})"
+bench_notify_tamper_has_ingots,"El pozo de envoltura contiene lingotes metálicos; expúlsalos primero"
+acalc_title,"Calculadora de ensamblaje"
+acalc_mat_u,"U enriquecido"
+acalc_mat_pu,"Plutonio"
+acalc_tamper_du,"Envoltura de DU"
+acalc_tamper_metal,"Envoltura metálica"
+acalc_tamper_none,"Sin envoltura"
+acalc_tamper_du_val,"DU {0} kg"
+acalc_tamper_metal_val,"Lingotes metálicos {0}"
+acalc_cell_k,"Valor K"
+acalc_cell_yield,"Rend. est."
+acalc_cell_crit,"Masa crít."
+acalc_cell_time,"Confinamiento"
+acalc_curve_note,"Curva: rendimiento estimado frente a masa de combustible; el punto blanco es el ajuste actual"
+acalc_gun_slug,"Proyectil {0} kg"
+acalc_gun_target,"Blanco {0} kg"
+acalc_u_enrich,"Enriquecimiento U-235 {0}%"
+acalc_pu_purity,"Pureza de Pu {0}%"
+acalc_pu240,"Proporción de Pu-240 {0}%"
+acalc_gun_prop,"Suministro de propelente {0}%"
+acalc_imp_core,"Núcleo {0} kg"
+acalc_imp_init,"Iniciador {0} kg"
+acalc_imp_lens_s,"Proporción HMX de lente {0}% (ideal 40%)"
+acalc_imp_lens_v,"Suministro de carga de lente {0}%"
+acalc_imp_boost,"Impulso LiD del núcleo {0}% (ideal 2.0%)"
+acalc_tu_pri_k,"K primario {0}"
+acalc_tu_pri_y,"Rendimiento primario {0} kt"
+acalc_tu_fusion,"Combustible de fusión (LiD) {0} kg"
+acalc_tu_fusion_purity,"Pureza de fusión {0}%"
+acalc_tu_spark,"Bujía {0} kg"
+plate_step,"Paso de temperatura: {0}°C"
+plate_step_btn,"{0}°C"
+setting_reaction_speed,Velocidad de reacciones químicas del mod (%)
+setting_reaction_speed_tooltip,"Escala la velocidad de todas las reacciones químicas en tiempo real de este mod (síntesis líquida, purificación, congelación, explosivos, residuos nucleares y síntesis en bombonas de gas); 100 es el valor predeterminado. No afecta a la ebullición ni a las máquinas nocturnas."

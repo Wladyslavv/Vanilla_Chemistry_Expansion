@@ -695,7 +695,31 @@ public static class IaTemperatureReactionPatch
         try
         {
             IaLiquids.EnsureNames();
-            if (Fermentation.Run(container) > 0)
+            int steps = ReactionClock.Steps(container, ReactionClock.CHANNEL_IA);
+            if (steps <= 0)
+            {
+                return;
+            }
+            int freezeBefore = steps > 1 ? ReactionClock.ReadTickTag(container, Fermentation.FREEZE_TAG) : 0;
+            int changed = 0;
+            for (int i = 0; i < steps; i++)
+            {
+                if (i > 0)
+                {
+                    ReactionClock.WriteTickTag(container, Fermentation.FREEZE_TAG, freezeBefore);
+                }
+                int step = Fermentation.Run(container);
+                changed |= step;
+                if (step == 0)
+                {
+                    break;
+                }
+            }
+            if (steps > 1 && freezeBefore > 1)
+            {
+                ReactionClock.WriteTickTag(container, Fermentation.FREEZE_TAG, freezeBefore - 1);
+            }
+            if (changed > 0)
             {
                 ItemFeature waterFeature = WaterFeatureHelper.GetWaterFeature(container);
                 WaterFeatureHelper.OnLiquidChanged(container, waterFeature != null && waterFeature.IsExposed());

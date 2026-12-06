@@ -50,6 +50,7 @@ public static class AssemblyBench
     // Tags on bench, wells, and finished devices.
     public const string STOCKED_TAG = "VCE_BENCH_STOCKED_TAG";
     public const string WELL_INGOTS_TAG = "VCE_WELL_INGOTS_INT";
+    public const string WELL_INGOT_PURITIES_TAG = "VCE_WELL_INGOT_PURITIES_STR";
     public const string DEV_K_TAG = "VCE_DEV_K_STR";
     public const string DEV_YIELD_TAG = "VCE_DEV_YIELD_STR";
     public const string DEV_T_TAG = "VCE_DEV_T_STR";
@@ -1317,7 +1318,43 @@ public static class AssemblyBench
         {
             state.Enable().SetInt(clamped);
         }, true);
+        if (clamped == 0)
+        {
+            SetWellIngotPurities(well, null);
+        }
         UpdateWellLook(well);
+    }
+
+    private static List<string> GetWellIngotPurities(GameItem well)
+    {
+        List<string> list = new List<string>();
+        if (well == null || !well.IsTag(WELL_INGOT_PURITIES_TAG))
+        {
+            return list;
+        }
+        string raw = well.GetTagReadonly(WELL_INGOT_PURITIES_TAG).GetString();
+        if (string.IsNullOrEmpty(raw))
+        {
+            return list;
+        }
+        foreach (string part in raw.Split(','))
+        {
+            list.Add(part);
+        }
+        return list;
+    }
+
+    private static void SetWellIngotPurities(GameItem well, List<string> purities)
+    {
+        if (well == null)
+        {
+            return;
+        }
+        string joined = (purities != null && purities.Count > 0) ? string.Join(",", purities.ToArray()) : "";
+        well.ModifyTag(WELL_INGOT_PURITIES_TAG, delegate(TagState state)
+        {
+            state.Enable().SetString(joined);
+        }, true);
     }
 
     public static bool CanLoadIngotIntoWell(GameItem ingot, GameItem well)
@@ -1346,12 +1383,21 @@ public static class AssemblyBench
             {
                 return;
             }
+            string purity = IngotPurityHelper.GetPurity(ingot) ?? "";
             if (ingot.parentInventory != null)
             {
                 ingot.parentInventory.Expel(ingot);
             }
             ingot.Destroy();
-            SetWellIngots(well, GetWellIngots(well) + 1);
+            int prevCount = GetWellIngots(well);
+            List<string> purities = GetWellIngotPurities(well);
+            while (purities.Count < prevCount)
+            {
+                purities.Add("");
+            }
+            purities.Add(purity);
+            SetWellIngotPurities(well, purities);
+            SetWellIngots(well, prevCount + 1);
             PlaySound("modding1");
             RefreshAllShownBenches();
         }
@@ -1370,6 +1416,7 @@ public static class AssemblyBench
             {
                 return;
             }
+            List<string> purities = GetWellIngotPurities(well);
             int ejected = 0;
             for (int i = 0; i < count; i++)
             {
@@ -1378,16 +1425,30 @@ public static class AssemblyBench
                 {
                     break;
                 }
+                string purity = null;
+                if (purities.Count > 0)
+                {
+                    purity = purities[purities.Count - 1];
+                }
+                if (!string.IsNullOrEmpty(purity))
+                {
+                    IngotPurityHelper.SetPurity(ingot, purity);
+                }
                 ModHelper.SetItemOwnerShip(ingot, true);
                 if (!PlaceInPlayerInventory(ingot))
                 {
                     ingot.Destroy();
                     break;
                 }
+                if (purities.Count > 0)
+                {
+                    purities.RemoveAt(purities.Count - 1);
+                }
                 ejected++;
             }
             if (ejected > 0)
             {
+                SetWellIngotPurities(well, purities);
                 SetWellIngots(well, count - ejected);
                 PlaySound("modding2");
             }
