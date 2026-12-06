@@ -907,3 +907,5 @@ plate_step,"Paso de temperatura: {0}°C"
 plate_step_btn,"{0}°C"
 setting_reaction_speed,Velocidad de reacciones químicas del mod (%)
 setting_reaction_speed_tooltip,"Escala la velocidad de todas las reacciones químicas en tiempo real de este mod (síntesis líquida, purificación, congelación, explosivos, residuos nucleares y síntesis en bombonas de gas); 100 es el valor predeterminado. No afecta a la ebullición ni a las máquinas nocturnas."
+setting_vanilla_reaction_speed,Velocidad de reacciones químicas del juego base (%)
+setting_vanilla_reaction_speed_tooltip,"Escala la velocidad de las reacciones químicas en tiempo real del juego base (extracción, degradación, neutralización, sedimentación, desinfección, mineralización, etc.); 100 es el valor del juego base. No afecta a la ebullición, a las reacciones de este mod ni a las de otros mods."

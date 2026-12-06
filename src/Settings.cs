@@ -1,6 +1,7 @@
 // Mod settings (mod list -> this mod -> settings). Written for C# 5 (see DreamToxinMod.cs).
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
 
@@ -14,6 +15,7 @@ public static class IaSettings
 
     private static ConfigEntry<int> waterBoilPercent;
     private static ConfigEntry<int> reactionSpeedPercent;
+    private static ConfigEntry<int> vanillaReactionSpeedPercent;
     private static ConfigEntry<int> fridgeCoolPercent;
     private static ConfigEntry<int> fermentPercent;
 
@@ -104,6 +106,13 @@ public static class IaSettings
         get { return reactionSpeedPercent != null ? Math.Max(10, Math.Min(1000, reactionSpeedPercent.Value)) : 100; }
     }
 
+    // Speed of vanilla's 21 real-time non-boiling chemical reactions inside HandleTemperatureReaction (10%..1000%).
+    // Boiling is excluded (controlled separately by BoilPercent), and other mods' patches are untouched.
+    public static int VanillaReactionPercent
+    {
+        get { return vanillaReactionSpeedPercent != null ? Math.Max(10, Math.Min(1000, vanillaReactionSpeedPercent.Value)) : 100; }
+    }
+
     public static void Register()
     {
         try
@@ -115,6 +124,9 @@ public static class IaSettings
             reactionSpeedPercent = config.Define("reaction_speed_percent", 100, REACTION_SECTION,
                 () => IaText.Get("setting_reaction_speed"), (int?)10, (int?)1000,
                 () => IaText.Get("setting_reaction_speed_tooltip"), false);
+            vanillaReactionSpeedPercent = config.Define("vanilla_reaction_speed_percent", 100, REACTION_SECTION,
+                () => IaText.Get("setting_vanilla_reaction_speed"), (int?)10, (int?)1000,
+                () => IaText.Get("setting_vanilla_reaction_speed_tooltip"), false);
             fridgeCoolPercent = config.Define("fridge_cool_percent", 400, FRIDGE_SECTION,
                 () => IaText.Get("setting_fridge_cool"), (int?)100, (int?)2000,
                 () => IaText.Get("setting_fridge_cool_tooltip"), false);
@@ -223,6 +235,7 @@ public static class ReactionClock
     public const int CHANNEL_IA = 1;
     public const int CHANNEL_NC = 2;
     public const int CHANNEL_GAS = 3;
+    public const int CHANNEL_VANILLA = 4;
 
     private class Bucket
     {
@@ -234,12 +247,22 @@ public static class ReactionClock
         new ConditionalWeakTable<GameItem, Bucket>(),
         new ConditionalWeakTable<GameItem, Bucket>(),
         new ConditionalWeakTable<GameItem, Bucket>(),
+        new ConditionalWeakTable<GameItem, Bucket>(),
         new ConditionalWeakTable<GameItem, Bucket>()
     };
 
     public static int Steps(GameItem item, int channel)
     {
-        int pct = IaSettings.ReactionPercent;
+        return StepsWithPercent(item, channel, IaSettings.ReactionPercent);
+    }
+
+    public static int StepsVanilla(GameItem item)
+    {
+        return StepsWithPercent(item, CHANNEL_VANILLA, IaSettings.VanillaReactionPercent);
+    }
+
+    private static int StepsWithPercent(GameItem item, int channel, int pct)
+    {
         if (pct == 100)
         {
             return 1;
@@ -273,5 +296,135 @@ public static class ReactionClock
         {
             state.Enable().SetInt(value);
         }, true);
+    }
+}
+
+// Computes the vanilla reaction step count once per HandleTemperatureReaction execution without blocking or looping
+// HandleTemperatureReaction itself, so other mods (QuickReactions, ChemExt, DeepSpaceBrewing), boiling, and our own
+// mod reactions remain completely unaffected.
+[HarmonyPatch(typeof(ChemicalHelper), "HandleTemperatureReaction")]
+public static class VanillaReactionScopePatch
+{
+    public static int CurrentSteps = 1;
+
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
+    [HarmonyPriority(Priority.Last)]
+    private static void Prefix(GameItem container, out int __state)
+    {
+        __state = CurrentSteps;
+        CurrentSteps = IaSettings.VanillaReactionPercent == 100 ? 1 : ReactionClock.StepsVanilla(container);
+    }
+
+    private static void Finalizer(int __state)
+    {
+        CurrentSteps = __state;
+    }
+}
+
+// Scales only vanilla's 21 non-boiling reaction methods inside HandleTemperatureReaction.
+[HarmonyPatch]
+public static class VanillaReactionStepPatch
+{
+    private static readonly string[] MethodNames =
+    {
+        "HandleMicrobeHeat",
+        "HandleMicrobeAlcohol",
+        "HandleOrganicWasteHeat",
+        "HandleDreamCapMushReaction",
+        "HandleNightmareCapMushReaction",
+        "HandleCoffeeBeanExtractionSolvent",
+        "HandleCoffeeBeanExtractionWater",
+        "HandleNomoreReaction",
+        "HandleDreamCapExtractDegradation",
+        "HandleDreamCapMushDegradation",
+        "HandleNightmareCapExtractDegradation",
+        "HandleNightmareCapMushDegradation",
+        "HandleOrganicWasteMineralization",
+        "HandleAcidBaseMicrobeKill",
+        "HandleStabilizingAgentSedimentation",
+        "HandleProteinPrecipitation",
+        "HandleLipobondAgentSedimentation",
+        "HandleAcidBaseNeutralization",
+        "HandleFantaHeat",
+        "HandleMethylolHeatReaction",
+        "HandleChlorine"
+    };
+
+    private static readonly Dictionary<MethodBase, Func<GameItem, int>> runners = new Dictionary<MethodBase, Func<GameItem, int>>();
+    private static bool inStep;
+
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
+    private static IEnumerable<MethodBase> TargetMethods()
+    {
+        Type[] sig = { typeof(GameItem) };
+        foreach (string name in MethodNames)
+        {
+            MethodInfo m = AccessTools.Method(typeof(ChemicalHelper), name, sig);
+            if (m != null && m.ReturnType == typeof(int))
+            {
+                yield return m;
+            }
+        }
+    }
+
+    private static bool Prefix(ref int __result)
+    {
+        if (inStep)
+        {
+            return true;
+        }
+        if (VanillaReactionScopePatch.CurrentSteps <= 0)
+        {
+            __result = 0;
+            return false;
+        }
+        return true;
+    }
+
+    private static void Postfix(GameItem __0, MethodBase __originalMethod, ref int __result)
+    {
+        if (inStep || __result <= 0)
+        {
+            return;
+        }
+        int steps = VanillaReactionScopePatch.CurrentSteps;
+        if (steps <= 1 || __0 == null || __originalMethod == null)
+        {
+            return;
+        }
+        Func<GameItem, int> runner;
+        if (!runners.TryGetValue(__originalMethod, out runner))
+        {
+            MethodInfo mi = __originalMethod as MethodInfo;
+            if (mi == null)
+            {
+                return;
+            }
+            runner = (Func<GameItem, int>)Delegate.CreateDelegate(typeof(Func<GameItem, int>), mi);
+            runners[__originalMethod] = runner;
+        }
+        inStep = true;
+        try
+        {
+            for (int i = 1; i < steps; i++)
+            {
+                if (runner(__0) <= 0)
+                {
+                    break;
+                }
+            }
+        }
+        finally
+        {
+            inStep = false;
+        }
     }
 }
