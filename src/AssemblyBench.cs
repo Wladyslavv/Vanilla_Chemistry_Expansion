@@ -2571,18 +2571,27 @@ public static class AssemblyIngotWellPatch
             {
                 return;
             }
-            __result.mayThisTargetItemFunc = (Func<GameItem, GameItem, bool>)Delegate.Combine(__result.mayThisTargetItemFunc,
-                (Func<GameItem, GameItem, bool>)((GameItem s, GameItem t) => AssemblyBench.CanLoadIngotIntoWell(s, t)));
-            __result.canThisTargetItemFunc = (Func<GameItem, GameItem, bool>)Delegate.Combine(__result.canThisTargetItemFunc,
-                (Func<GameItem, GameItem, bool>)((GameItem s, GameItem t) => AssemblyBench.CanLoadIngotIntoWell(s, t)));
-            __result.onThisTargetItemFunc = (Action<GameItem, GameItem>)Delegate.Combine(__result.onThisTargetItemFunc,
-                (Action<GameItem, GameItem>)delegate(GameItem s, GameItem t)
+            var originalMayTarget = __result.mayThisTargetItemFunc;
+            var originalCanTarget = __result.canThisTargetItemFunc;
+            var originalOnTarget = __result.onThisTargetItemFunc;
+
+            __result.mayThisTargetItemFunc = (source, target) => AssemblyBench.IsTamperWell(target)
+                ? AssemblyBench.CanLoadIngotIntoWell(source, target)
+                : originalMayTarget != null && originalMayTarget(source, target);
+            __result.canThisTargetItemFunc = (source, target) => AssemblyBench.IsTamperWell(target)
+                ? AssemblyBench.CanLoadIngotIntoWell(source, target)
+                : originalCanTarget != null && originalCanTarget(source, target);
+            __result.onThisTargetItemFunc = (source, target) =>
+            {
+                if (AssemblyBench.IsTamperWell(target))
                 {
-                    if (AssemblyBench.CanLoadIngotIntoWell(s, t))
-                    {
-                        AssemblyBench.LoadIngotIntoWell(s, t);
-                    }
-                });
+                    AssemblyBench.LoadIngotIntoWell(source, target);
+                }
+                else if (originalOnTarget != null)
+                {
+                    originalOnTarget(source, target);
+                }
+            };
         }
         catch (Exception e)
         {
