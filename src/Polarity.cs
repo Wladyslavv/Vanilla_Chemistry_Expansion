@@ -22,7 +22,7 @@ public static class Polarity
         { "zyanide", 97 }, { "nightmare_extract", 84 }, { "chlorine", 71 }, { "synaprest", 25 }, { "fanta", 9 },
         { "methylol", 34 }, { "reducing_agent", 95 }, { "acid", 99 }, { "base", 99 }, { "stabilizing_agent", 82 },
         { "lipobond_agent", 35 }, { "livestock_steroid", 26 }, { "livestock_immunity", 60 }, { "wine_extract", 54 },
-        { "nomore", 36 },
+        { "nomore", 36 }, { "saltpeter", 97 }, { "catalytic_culture", 63 },
         // this mod
         { FlavorChemistry.ACETIC_ACID, 62 }, { FlavorChemistry.ETHYL_ACETATE, 51 }, { FlavorChemistry.TOLUENE, 26 },
         { FlavorChemistry.NITRIC_ACID, 98 }, { FlavorChemistry.TNT, 40 }, { FlavorChemistry.UROTROPINE, 72 },

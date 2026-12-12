@@ -732,6 +732,44 @@ public static class IaTemperatureReactionPatch
     }
 }
 
+// Vanilla HandleSugarPrecipitation precipitates sugar with acid or base at any temperature. Skip it unless acid + base
+// exceeds 10% of total volume (concentrated acid/base), so dilute-acid starch hydrolysis (0.5%-1% acid at 90 C+) and
+// neutralization never lose sugar to precipitation.
+[HarmonyPatch(typeof(ChemicalHelper), "HandleSugarPrecipitation")]
+public static class SugarHydrolysisGuardPatch
+{
+    public const double MIN_ACID_BASE_SHARE = 0.10;
+
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
+    private static bool Prefix(GameItem container, ref int __result)
+    {
+        if (container == null)
+        {
+            return true;
+        }
+        try
+        {
+            int acid = IaLiquids.Get(container, "acid");
+            int alkali = IaLiquids.Get(container, "base");
+            int total = WaterHelper.GetTotalVolume(container);
+            if (total > 0 && (acid + alkali) <= total * MIN_ACID_BASE_SHARE)
+            {
+                __result = 0;
+                return false;
+            }
+        }
+        catch (Exception e)
+        {
+            IaLog.Error("sugar precipitation guard failed", e);
+        }
+        return true;
+    }
+}
+
 [HarmonyPatch(typeof(MachineFridge), "CoolZoneContainers")]
 public static class IaFreezerPatch
 {

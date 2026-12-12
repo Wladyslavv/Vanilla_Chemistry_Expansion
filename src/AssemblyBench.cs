@@ -56,6 +56,7 @@ public static class AssemblyBench
     public const string DEV_T_TAG = "VCE_DEV_T_STR";
     public const string DEV_DU_TAG = "VCE_DEV_DU_TAG";
     public const string DEV_BOOST_TAG = "VCE_DEV_BOOST_TAG";
+    public const string PERFECT_TU_FLAG_KEY = "perfect_tu_kit";
 
     // ---- physics constants (docs/NUCLEAR_DEVICE_DESIGN.md sections 3.0-3.5) ------------------------------------------
 
@@ -249,6 +250,7 @@ public static class AssemblyBench
         {
             ModHelper.AddDebugFunction(DreamToxinMod.MOD_ID, "Modding", "Assembly bench: spawn one", SpawnOne, false);
             ModHelper.AddDebugFunction(DreamToxinMod.MOD_ID, "Modding", "Assembly bench: full test kit", SpawnTestKit, false);
+            ModHelper.AddDebugFunction(DreamToxinMod.MOD_ID, "Modding", "Assembly bench: perfect Teller-Ulam kit", SpawnPerfectTellerUlamKit, false);
             ModHelper.AddDebugFunction(DreamToxinMod.MOD_ID, "Modding", "Assembly bench: 3 process notes", SpawnProcessNotes, false);
         }
         catch (Exception e)
@@ -277,6 +279,12 @@ public static class AssemblyBench
                 {
                     ApplyDeviceLookAndText(item);
                 }
+            }
+            if (ModHelper.GetModData(DreamToxinMod.MOD_ID, PERFECT_TU_FLAG_KEY, null) == AntibioticTestKit.FLAG_PENDING)
+            {
+                ModHelper.SetModData(DreamToxinMod.MOD_ID, PERFECT_TU_FLAG_KEY, AntibioticTestKit.FLAG_GIVEN);
+                Log.Info("this save asked for the perfect Teller-Ulam materials kit");
+                SpawnPerfectTellerUlamKit();
             }
         }
         catch (Exception e)
@@ -2309,6 +2317,44 @@ public static class AssemblyBench
         catch (Exception e)
         {
             Log.Error("assembly bench test kit failed", e);
+        }
+    }
+
+    // Spawns the bench plus mathematically optimal materials for a theoretical-maximum Teller-Ulam device:
+    // Primary (Implosion-Boosted): 909 mL Pu-239 + 18.55 mL LiD (2.0% boost) core, 91 mL Pu-239 initiator (10% mass ratio,
+    // 20 kg total cap), 5,200 mL pure U-238 (100 kg DU tamper), 800 mL HMX + 1,200 mL TNT lens (40:60, yLens >= 2.0),
+    // 4x 100 kJ batteries.
+    // Secondary (Teller-Ulam): 15,000 mL pure LiD (1,500 kg fusion cap), 1,000 mL Pu-239 sparkplug (20 kg cap),
+    // 5,200 mL pure U-238 (100 kg DU tamper).
+    public static void SpawnPerfectTellerUlamKit()
+    {
+        try
+        {
+            ModHelper.MoveItemToInventory(DirectoryMaster.Item(ITEM_ID, true));
+            // Primary (Implosion-Boosted)
+            ModHelper.MoveItemToInventory(MakeTank("bottled_water", 1000,
+                new string[] { IsotopeSeparator.PU239, IsotopeSeparator.LID }, new int[] { 909000, 18550 }));
+            ModHelper.MoveItemToInventory(MakeTank("bottled_water", 500,
+                new string[] { IsotopeSeparator.PU239 }, new int[] { 91000 }));
+            ModHelper.MoveItemToInventory(MakeTank("bottled_water", 5200,
+                new string[] { IsotopeSeparator.U238 }, new int[] { 5200000 }));
+            ModHelper.MoveItemToInventory(MakeTank("bottled_water", 2000,
+                new string[] { FlavorChemistry.HMX, FlavorChemistry.TNT }, new int[] { 800000, 1200000 }));
+            for (int i = 0; i < 4; i++)
+            {
+                ModHelper.MoveItemToInventory(PreBuiltItemHelper.EnergyCredit(100));
+            }
+            // Secondary (Teller-Ulam)
+            ModHelper.MoveItemToInventory(MakeTank("bottled_water", 15000,
+                new string[] { IsotopeSeparator.LID }, new int[] { 15000000 }));
+            ModHelper.MoveItemToInventory(MakeTank("bottled_water", 1000,
+                new string[] { IsotopeSeparator.PU239 }, new int[] { 1000000 }));
+            ModHelper.MoveItemToInventory(MakeTank("bottled_water", 5200,
+                new string[] { IsotopeSeparator.U238 }, new int[] { 5200000 }));
+        }
+        catch (Exception e)
+        {
+            Log.Error("perfect Teller-Ulam kit failed", e);
         }
     }
 

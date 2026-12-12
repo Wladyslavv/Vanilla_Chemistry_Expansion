@@ -119,7 +119,7 @@ public static class FlavorChemistry
 
     public static int Run(GameItem container, double temp, bool inFreezer)
     {
-        return DryDistill(container, temp) | Esterify(container, temp) | NeutralizeNitric(container) | Neutralize(container)
+        return Esterify(container, temp) | NeutralizeNitric(container) | Neutralize(container)
             | CaffeineToFat(container, temp) | MakeUrotropine(container, temp, inFreezer) | Nitrate(container, temp)
             | NitrateHmx(container, temp) | CharProtein(container, temp);
     }
@@ -1065,6 +1065,53 @@ public static class NitricBoilingWindowPatch
         if (FlavorChemistry.NitricLiquid != null)
         {
             FlavorChemistry.NitricLiquid.isEvaporative = false;
+        }
+    }
+}
+
+// Vanilla HandleCharringReaction (130 C+, dry) turns plant_matter into 50% char. Piggyback on it so dry-distilling
+// plant_matter yields 30% acetic acid + 60% char (10% lost as volatile methanol), avoiding any race with vanilla charring.
+[HarmonyPatch(typeof(ChemicalHelper), "HandleCharringReaction")]
+public static class CharringAceticPatch
+{
+    private static bool Prepare()
+    {
+        return DeferredPatches.Ready;
+    }
+
+    private static void Prefix(GameItem container, out int __state)
+    {
+        __state = container != null ? IaLiquids.Get(container, "plant_matter") : 0;
+    }
+
+    private static void Postfix(GameItem container, int __state)
+    {
+        if (container == null || __state <= 0)
+        {
+            return;
+        }
+        try
+        {
+            int gone = __state - IaLiquids.Get(container, "plant_matter");
+            if (gone <= 0)
+            {
+                return;
+            }
+            int acetic = (int)Math.Round(gone * FlavorChemistry.ACETIC_PER_PLANT);
+            if (acetic > 0)
+            {
+                IaLiquids.Set(container, FlavorChemistry.ACETIC_ACID, IaLiquids.Get(container, FlavorChemistry.ACETIC_ACID) + acetic);
+            }
+            // Vanilla added 50% char; top up by 10% so total plant_matter output is 30% acetic acid + 60% char.
+            int extraChar = (int)Math.Round(gone * 0.10);
+            if (extraChar > 0 && Liquid.LiquidDict != null && Liquid.LiquidDict.ContainsKey("char"))
+            {
+                IaLiquids.Set(container, "char", IaLiquids.Get(container, "char") + extraChar);
+            }
+        }
+        catch (Exception e)
+        {
+            Log.Error("charring acetic acid patch failed", e);
         }
     }
 }

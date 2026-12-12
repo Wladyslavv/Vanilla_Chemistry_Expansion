@@ -708,21 +708,18 @@ public static class Condenser
             }
             CopyInt(plate, still, MachineHeatingPlate.HEATING_PLATE_STATE);
             CopyInt(plate, still, MachineHeatingPlate.CURRENT_TARGET_TEMP);
-            CopyInt(plate, still, HeatingPlateControl.STEP_TAG);
             CopyInt(condenser, still, MODE_TAG);
             CopyInt(condenser, still, CREDIT_TAG);
             CopyString(condenser, still, VAPOUR_TAG);
             MoveAll(MachineHelper.GetBodyStorage(plate, 0), MachineHelper.GetBodyStorage(still, 0));   // modules
             MoveAll(MachineHelper.GetBodyStorage(plate, 1), MachineHelper.GetBodyStorage(still, 1));   // the plate's container
             CopyLiquids(condenser, still);
-            HeatingPlateControl.CloseIfOpen(plate);
             plate.Destroy();
             condenser.Destroy();
             Place(parent, still);
             SyncSwitches(still);
             ApplyStillSprite(still);
             Refresh(still);
-            HeatingPlateControl.Sync(still);
             AudioHelper.PourWater();
             Notify(Text.Get("still_joined"));
         }
@@ -751,7 +748,6 @@ public static class Condenser
             }
             CopyInt(still, plate, MachineHeatingPlate.HEATING_PLATE_STATE);
             CopyInt(still, plate, MachineHeatingPlate.CURRENT_TARGET_TEMP);
-            CopyInt(still, plate, HeatingPlateControl.STEP_TAG);
             CopyInt(still, condenser, MODE_TAG);
             CopyInt(still, condenser, CREDIT_TAG);
             CopyString(still, condenser, VAPOUR_TAG);
@@ -765,12 +761,10 @@ public static class Condenser
                     GraphUtils.EmporiumTryAdd(slot.childItem);
                 }
             }
-            HeatingPlateControl.CloseIfOpen(still);
             still.Destroy();
             Place(parent, plate);
             Place(parent, condenser);
             ApplyCondenserSprite(condenser);
-            HeatingPlateControl.Sync(plate);
             Notify(Text.Get("still_detached"));
         }
         catch (Exception e)

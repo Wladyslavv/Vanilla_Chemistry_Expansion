@@ -36,7 +36,6 @@ public class DreamToxinMod : IMod
         Hplc.Enable();
         SepFunnel.Enable();
         Condenser.Enable();
-        HeatingPlateControl.Enable();
         PuBattery.Enable();
         Strain.Enable();
         Fermenter.Enable();
@@ -129,7 +128,6 @@ public class DreamToxinMod : IMod
         Hose.Disable();
         SepFunnel.Disable();
         Condenser.Disable();
-        HeatingPlateControl.Disable();
         CartelNetwork.Disable();
         CartelRaid.Disable();
         CartelSweep.Disable();
