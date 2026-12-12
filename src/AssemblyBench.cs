@@ -2617,27 +2617,22 @@ public static class AssemblyIngotWellPatch
             {
                 return;
             }
-            var originalMayTarget = __result.mayThisTargetItemFunc;
-            var originalCanTarget = __result.canThisTargetItemFunc;
-            var originalOnTarget = __result.onThisTargetItemFunc;
-
-            __result.mayThisTargetItemFunc = (source, target) => AssemblyBench.IsTamperWell(target)
-                ? AssemblyBench.CanLoadIngotIntoWell(source, target)
-                : originalMayTarget != null && originalMayTarget(source, target);
-            __result.canThisTargetItemFunc = (source, target) => AssemblyBench.IsTamperWell(target)
-                ? AssemblyBench.CanLoadIngotIntoWell(source, target)
-                : originalCanTarget != null && originalCanTarget(source, target);
-            __result.onThisTargetItemFunc = (source, target) =>
-            {
-                if (AssemblyBench.IsTamperWell(target))
+            // Vanilla GameItem.MayTarget/CanTarget evaluate may/canThisTargetItemFunc via
+            // InvokeFuncExtensions.InvokeAllReduce(..., BoolReduceOR), so Delegate.Combine is the native pattern.
+            // Wrapping with a direct original(source, target) call breaks multicast delegates added by other mods
+            // because C# direct invocation only returns the last delegate's bool.
+            __result.mayThisTargetItemFunc = (Func<GameItem, GameItem, bool>)Delegate.Combine(__result.mayThisTargetItemFunc,
+                (Func<GameItem, GameItem, bool>)((GameItem s, GameItem t) => AssemblyBench.CanLoadIngotIntoWell(s, t)));
+            __result.canThisTargetItemFunc = (Func<GameItem, GameItem, bool>)Delegate.Combine(__result.canThisTargetItemFunc,
+                (Func<GameItem, GameItem, bool>)((GameItem s, GameItem t) => AssemblyBench.CanLoadIngotIntoWell(s, t)));
+            __result.onThisTargetItemFunc = (Action<GameItem, GameItem>)Delegate.Combine(__result.onThisTargetItemFunc,
+                (Action<GameItem, GameItem>)delegate(GameItem s, GameItem t)
                 {
-                    AssemblyBench.LoadIngotIntoWell(source, target);
-                }
-                else if (originalOnTarget != null)
-                {
-                    originalOnTarget(source, target);
-                }
-            };
+                    if (AssemblyBench.CanLoadIngotIntoWell(s, t))
+                    {
+                        AssemblyBench.LoadIngotIntoWell(s, t);
+                    }
+                });
         }
         catch (Exception e)
         {
