@@ -460,25 +460,43 @@ nitrocellulose_name,Nitrocelulosa
 nitrocellulose_l_name,Nitrocelulosa grande
 nitrocellulose_desc,"Fibra de kotton tratada con ácido nítrico: una masa blanca y esponjosa que arde con facilidad."
 reloading_press_name,Prensa de recarga
-reloading_press_desc,"Una pequeña prensa manual para munición de pistola. La nitrocelulosa va en la tolva como propelente, y cada cartucho consume tanto como su precio; los cartuchos perforantes también consumen TNT del contenedor de líquido."
+reloading_press_desc,"¿Por qué usar pólvora negra anticuada?\nPrensa militar para munición .22, 10 mm, calibre 12 y granadas de 25 mm. Consume proyectiles y casquillos del calibre correspondiente y nitrocelulosa, más TNT para perforantes y granadas, o U-238 para la variante de uranio empobrecido. Toda munición obtiene +15 % de grado militar (+35 % adicional por UE)."
 reloading_press_label_powder,Nitrocelulosa
 reloading_press_label_container,Contenedor
 reloading_press_label_output,Salida
+reloading_press_label_projectile,Proyectiles
+reloading_press_label_casing,Casquillos
 reloading_press_label_control,Control
 reloading_press_btn_press,Prensar
 reloading_press_caliber_small,Calibre: pistola .22
-reloading_press_caliber_heavy,Calibre: pistola pesada
+reloading_press_caliber_heavy,Calibre: 10 mm
+reloading_press_caliber_12ga,Calibre: calibre 12
+reloading_press_caliber_25mm,Calibre: granada 25 mm
 reloading_press_type_0,Tipo: no letal
 reloading_press_type_1,Tipo: normal
 reloading_press_type_2,Tipo: perforante
+reloading_press_type_3,Tipo: detonación aérea
+reloading_press_type_4,Tipo: uranio empobrecido
 reloading_press_count,Lote: ×{0}
-reloading_press_made_some,Prensados {0} de {1}: falta propelente o TNT
+reloading_press_made_some,"Prensados {0} de {1}: faltan componentes, propelente o carga"
 reloading_press_cost,"{0} de propelente por cartucho"
 reloading_press_cost_tnt,"{0} de propelente y {1} mL de TNT por cartucho"
+reloading_press_cost_du,"{0} de propelente y {1} mL de U-238 por cartucho"
+reloading_press_cost_tnt_du,"{0} de propelente, {1} mL de TNT y {2} mL de U-238 por cartucho"
 reloading_press_hopper,"Tolva: {0} / {1}"
 reloading_press_status_ready,Listo
 reloading_press_status_no_powder,No hay suficiente propelente
 reloading_press_status_no_tnt,No hay suficiente TNT
+reloading_press_status_no_du,No hay suficiente U-238
+reloading_press_status_no_projectile,Falta proyectil compatible
+reloading_press_status_no_casing,Falta casquillo compatible
+reloading_press_du_name,UE {0}
+reloading_press_du_22,.22 SR (uranio empobrecido)
+reloading_press_du_10,10 mm (uranio empobrecido)
+reloading_press_du_12,Calibre 12 (uranio empobrecido)
+reloading_press_du_25,Granada 25 mm (uranio empobrecido)
+reloading_press_tooltip_military,Grado militar (+{0}%)
+reloading_press_tooltip_du,Uranio empobrecido (+{0}%)
 reloading_press_status_full,La salida está llena.
 explosives_notes_name,Notas de producción de explosivos
 explosives_1,"[[section:Paso 1: Producir óxido nítrico]]\n[[image:vanilla_chem_ext:icon_electrolyzer|w=24|h=24|gap=6|float=left]]\n- Deja vacía la ranura de alimentación del Electrolizador\n- Coloca una bombona de gas vacía en producto A\n- Asegúrate de que el Electrolizador tenga una Célula de energía y enciende el interruptor situado en la parte superior derecha del panel de alimentación\n- Espera al día siguiente y recoge el óxido nítrico de la bombona en producto A\n[[gap:4]]\n[[text:Nota: el interruptor del Electrolizador empieza apagado (rojo); enciéndelo (azul) manualmente|color=#853737]]"

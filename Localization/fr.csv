@@ -460,25 +460,43 @@ nitrocellulose_name,Nitrocellulose
 nitrocellulose_l_name,Grande nitrocellulose
 nitrocellulose_desc,"Fibres de koton traitées à l'acide nitrique : un amas blanc et duveteux qui s'enflamme facilement."
 reloading_press_name,Presse de rechargement
-reloading_press_desc,"Une petite presse manuelle pour munitions de pistolet. La nitrocellulose se place dans la trémie comme propergol, chaque cartouche en consommant autant que son prix ; les cartouches perforantes prennent aussi du TNT dans le récipient de liquide."
+reloading_press_desc,"Pourquoi utiliser de la poudre noire dépassée ?\nPresse militaire pour munitions .22, 10 mm, calibre 12 et grenades 25 mm. Consomme ogives et douilles du bon calibre et nitrocellulose, plus TNT pour les perforantes et grenades, ou U-238 pour la variante à l'uranium appauvri. Majoration qualité militaire +15 % (+35 % de plus pour l'UA)."
 reloading_press_label_powder,Nitrocellulose
 reloading_press_label_container,Récipient
 reloading_press_label_output,Sortie
+reloading_press_label_projectile,Projectiles
+reloading_press_label_casing,Douilles
 reloading_press_label_control,Action
 reloading_press_btn_press,Presser
 reloading_press_caliber_small,Calibre : .22 SR
 reloading_press_caliber_heavy,Calibre : 10 mm
+reloading_press_caliber_12ga,Calibre : 12
+reloading_press_caliber_25mm,Calibre : grenade 25 mm
 reloading_press_type_0,Type : non létal
 reloading_press_type_1,Type : normal
 reloading_press_type_2,Type : perforant
+reloading_press_type_3,Type : détonation aérienne
+reloading_press_type_4,Type : uranium appauvri
 reloading_press_count,Quantité : ×{0}
-reloading_press_made_some,"{0} sur {1} pressées : plus assez de poudre ou de TNT"
+reloading_press_made_some,"{0} sur {1} pressées : manque de composants, poudre ou charge"
 reloading_press_cost,"{0} de propergol par cartouche"
 reloading_press_cost_tnt,"{0} de propergol et {1} mL de TNT par cartouche"
+reloading_press_cost_du,"{0} de propergol et {1} mL d'U-238 par cartouche"
+reloading_press_cost_tnt_du,"{0} de propergol, {1} mL de TNT et {2} mL d'U-238 par cartouche"
 reloading_press_hopper,"Trémie : {0} / {1}"
 reloading_press_status_ready,Prête
 reloading_press_status_no_powder,Propergol insuffisant
 reloading_press_status_no_tnt,TNT insuffisant
+reloading_press_status_no_du,U-238 insuffisant
+reloading_press_status_no_projectile,Projectile assorti manquant
+reloading_press_status_no_casing,Douille assortie manquante
+reloading_press_du_name,UA {0}
+reloading_press_du_22,.22 SR (uranium appauvri)
+reloading_press_du_10,10 mm (uranium appauvri)
+reloading_press_du_12,Calibre 12 (uranium appauvri)
+reloading_press_du_25,Grenade 25 mm (uranium appauvri)
+reloading_press_tooltip_military,Qualité militaire (+{0}%)
+reloading_press_tooltip_du,Uranium appauvri (+{0}%)
 reloading_press_status_full,La sortie est pleine.
 explosives_notes_name,Notes de production d'explosifs
 explosives_1,"[[section:Étape 1 : Produire du monoxyde d'azote]]\n[[image:vanilla_chem_ext:icon_electrolyzer|w=24|h=24|gap=6|float=left]]\n- Laissez vide l'emplacement d'alimentation de l'électrolyseur\n- Placez une bouteille de gaz vide en produit A\n- Vérifiez que l'électrolyseur est alimenté par une batterie, puis activez l'interrupteur en haut à droite du panneau d'alimentation\n- Attendez le lendemain, puis récupérez le monoxyde d'azote dans la bouteille en produit A\n[[gap:4]]\n[[text:Note : l'interrupteur de l'électrolyseur est désactivé au départ (rouge) ; activez-le (bleu) manuellement|color=#853737]]"

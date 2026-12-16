@@ -459,25 +459,43 @@ nitrocellulose_name,Нитроцеллюлоза
 nitrocellulose_l_name,Много нитроцеллюлозы
 nitrocellulose_desc,"Волокно Коттон, обработанное азотной кислотой: белый пушистый комок, который легко загорается."
 reloading_press_name,Пресс для снаряжения патронов
-reloading_press_desc,"Небольшой ручной пресс для пистолетных патронов. Нитроцеллюлоза засыпается в бункер как порох, каждый патрон берёт столько, сколько стоит; бронебойные ещё берут тротил из жидкостного контейнера."
+reloading_press_desc,"Зачем использовать устаревший чёрный порох?\nВоенный пресс для патронов .22, 10 мм, 12 калибра и 25-мм гранат. Требует пули и гильзы нужного калибра и нитроцеллюлозу, плюс тротил для бронебойных и гранат, либо U-238 для уранового варианта. Все патроны получают наценку +15% за военный класс (+35% сверху за обеднённый уран)."
 reloading_press_label_powder,Нитроцеллюлоза
 reloading_press_label_container,Контейнер
 reloading_press_label_output,Выход
+reloading_press_label_projectile,Пули
+reloading_press_label_casing,Гильзы
 reloading_press_label_control,Управление
 reloading_press_btn_press,Прессовать
 reloading_press_caliber_small,"Калибр: .22, пистолет"
-reloading_press_caliber_heavy,"Калибр: тяжёлый пистолет"
+reloading_press_caliber_heavy,"Калибр: 10 мм"
+reloading_press_caliber_12ga,"Калибр: 12 калибр"
+reloading_press_caliber_25mm,"Калибр: 25-мм граната"
 reloading_press_type_0,Тип: нелетальный
 reloading_press_type_1,Тип: обычный
 reloading_press_type_2,Тип: бронебойный
+reloading_press_type_3,Тип: воздушный подрыв
+reloading_press_type_4,Тип: обеднённый уран
 reloading_press_count,Партия: ×{0}
-reloading_press_made_some,"Спрессовано {0} из {1}: не хватает пороха или тротила"
+reloading_press_made_some,"Спрессовано {0} из {1}: не хватает компонентов, пороха или наполнителя"
 reloading_press_cost,"{0} пороха на патрон"
 reloading_press_cost_tnt,"{0} пороха и {1} мл тротила на патрон"
+reloading_press_cost_du,"{0} пороха и {1} мл U-238 на патрон"
+reloading_press_cost_tnt_du,"{0} пороха, {1} мл тротила и {2} мл U-238 на патрон"
 reloading_press_hopper,"Бункер: {0} / {1}"
 reloading_press_status_ready,Готово
 reloading_press_status_no_powder,Не хватает пороха
 reloading_press_status_no_tnt,Не хватает тротила
+reloading_press_status_no_du,Не хватает U-238
+reloading_press_status_no_projectile,Нет подходящих пуль
+reloading_press_status_no_casing,Нет подходящих гильз
+reloading_press_du_name,ОУ {0}
+reloading_press_du_22,.22 SR (обеднённый уран)
+reloading_press_du_10,10 мм (обеднённый уран)
+reloading_press_du_12,12 калибр (обеднённый уран)
+reloading_press_du_25,25-мм граната (обеднённый уран)
+reloading_press_tooltip_military,Военный класс (+{0}%)
+reloading_press_tooltip_du,Обеднённый уран (+{0}%)
 reloading_press_status_full,Выход заполнен.
 explosives_notes_name,Заметки по производству взрывчатки
 explosives_1,"[[section:Шаг 1: Получение оксида азота]]\n[[image:vanilla_chem_ext:icon_electrolyzer|w=24|h=24|gap=6|float=left]]\n- Оставьте слот сырья электролизёра пустым\n- Поместите пустой газовый баллон в продукт A\n- Убедитесь, что в электролизёре есть энергоэлемент для питания, и включите переключатель в правом верхнем углу панели сырья\n- Дождитесь следующего дня, затем соберите оксид азота из баллона в продукте A\n[[gap:4]]\n[[text:Примечание: переключатель электролизёра изначально выключен (красный); включите его (синий) вручную|color=#853737]]"

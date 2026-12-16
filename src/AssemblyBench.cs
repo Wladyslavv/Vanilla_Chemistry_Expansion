@@ -225,6 +225,17 @@ public static class AssemblyBench
         public MachineryButton CalcBtn;
         public MachineryButton AssembleBtn;
         public GameGridInventory Output;
+        // Cached UI state to avoid redundant SetText/SetValue/SetDisabled calls that trigger full PixelWindow.Validate().
+        public string LastMain;
+        public string LastDetail;
+        public string LastStatus;
+        public float LastKBarVal = -1f;
+        public Color32 LastKBarColor;
+        public int LastAssembleDisabled = -1;
+        public int LastEjectTop = -1;
+        public int LastEjectBot = -1;
+        public int LastEjectImp = -1;
+        public int LastEjectTu = -1;
     }
 
     private static readonly ConditionalWeakTable<GameItem, Ui> uis = new ConditionalWeakTable<GameItem, Ui>();
@@ -2009,41 +2020,72 @@ public static class AssemblyBench
             }
             Reading r = ReadActiveTab(ui);
             string kColor = r.K >= 1.2 ? "#67C8D0" : (r.K >= 1.0 ? "#9ED870" : (r.K > 0.0 ? "#E2B04B" : "#9AA2A8"));
-            ui.ReadoutMain.SetText(Text.Get("bench_readout_main",
+            string mainText = Text.Get("bench_readout_main",
                 "<color=" + kColor + ">" + Num(r.K, 3) + "</color>",
-                "<color=" + kColor + ">" + FormatYield(r.YieldKt) + "</color>"));
+                "<color=" + kColor + ">" + FormatYield(r.YieldKt) + "</color>");
+            if (mainText != ui.LastMain)
+            {
+                ui.LastMain = mainText;
+                ui.ReadoutMain.SetText(mainText);
+            }
 
-            ui.KBar.SetValue((float)Math.Min(1.0, r.K / 1.5));
-            ui.KBar.SetColor(r.K >= 1.2 ? new Color32(0x67, 0xc8, 0xd0, 0xff)
+            float kVal = (float)Math.Min(1.0, r.K / 1.5);
+            if (Math.Abs(kVal - ui.LastKBarVal) > 0.0005f)
+            {
+                ui.LastKBarVal = kVal;
+                ui.KBar.SetValue(kVal);
+            }
+            Color32 barCol = r.K >= 1.2 ? new Color32(0x67, 0xc8, 0xd0, 0xff)
                 : r.K >= 1.0 ? new Color32(0x88, 0xd4, 0x6c, 0xff)
-                : new Color32(0xe2, 0xb0, 0x4b, 0xff));
+                : new Color32(0xe2, 0xb0, 0x4b, 0xff);
+            if (barCol.r != ui.LastKBarColor.r || barCol.g != ui.LastKBarColor.g
+                || barCol.b != ui.LastKBarColor.b || barCol.a != ui.LastKBarColor.a)
+            {
+                ui.LastKBarColor = barCol;
+                ui.KBar.SetColor(barCol);
+            }
 
             string detail = Text.Get("bench_readout_detail", Num(r.MassRatioX, 2), Num(r.CritMassKg, 1), Num(r.ConfinementUs, 2));
             if (!string.IsNullOrEmpty(r.Breakdown))
             {
                 detail += "  " + r.Breakdown;
             }
-            ui.ReadoutDetail.SetText(detail);
+            if (detail != ui.LastDetail)
+            {
+                ui.LastDetail = detail;
+                ui.ReadoutDetail.SetText(detail);
+            }
 
+            string statusText;
             if (!string.IsNullOrEmpty(r.Blocker))
             {
                 string col = r.CanAssemble ? "#E2B04B" : "#E07070";
-                ui.ReadoutStatus.SetText("<color=" + col + ">" + r.Blocker + "</color>");
+                statusText = "<color=" + col + ">" + r.Blocker + "</color>";
             }
             else if (r.K < 1.0)
             {
-                ui.ReadoutStatus.SetText("<color=#E2B04B>" + Text.Get("bench_status_fizzle") + "</color>");
+                statusText = "<color=#E2B04B>" + Text.Get("bench_status_fizzle") + "</color>";
             }
             else
             {
-                ui.ReadoutStatus.SetText("<color=#9ED870>" + Text.Get("bench_status_ready") + "</color>");
+                statusText = "<color=#9ED870>" + Text.Get("bench_status_ready") + "</color>";
+            }
+            if (statusText != ui.LastStatus)
+            {
+                ui.LastStatus = statusText;
+                ui.ReadoutStatus.SetText(statusText);
             }
 
-            ui.AssembleBtn.SetDisabled(!r.CanAssemble);
-            SyncEjectButton(ui.GunEjectTop, ui.GunTamperTop.childItem);
-            SyncEjectButton(ui.GunEjectBot, ui.GunTamperBot.childItem);
-            SyncEjectButton(ui.ImpEjectTamper, ui.ImpTamper.childItem);
-            SyncEjectButton(ui.TuEjectTamper, ui.TuTamper.childItem);
+            int disInt = r.CanAssemble ? 0 : 1;
+            if (disInt != ui.LastAssembleDisabled)
+            {
+                ui.LastAssembleDisabled = disInt;
+                ui.AssembleBtn.SetDisabled(!r.CanAssemble);
+            }
+            SyncEjectButton(ui.GunEjectTop, ui.GunTamperTop.childItem, ref ui.LastEjectTop);
+            SyncEjectButton(ui.GunEjectBot, ui.GunTamperBot.childItem, ref ui.LastEjectBot);
+            SyncEjectButton(ui.ImpEjectTamper, ui.ImpTamper.childItem, ref ui.LastEjectImp);
+            SyncEjectButton(ui.TuEjectTamper, ui.TuTamper.childItem, ref ui.LastEjectTu);
         }
         catch (Exception e)
         {
@@ -2051,13 +2093,18 @@ public static class AssemblyBench
         }
     }
 
-    private static void SyncEjectButton(MachineryButton btn, GameItem well)
+    private static void SyncEjectButton(MachineryButton btn, GameItem well, ref int lastIngots)
     {
         if (btn == null)
         {
             return;
         }
         int ingots = GetWellIngots(well);
+        if (ingots == lastIngots)
+        {
+            return;
+        }
+        lastIngots = ingots;
         btn.SetDisabled(ingots <= 0);
         btn.SetText(ingots > 0 ? Text.Get("bench_btn_eject_count", ingots) : Text.Get("bench_btn_eject_ingot"));
     }
@@ -2409,6 +2456,7 @@ public class BlueprintCanvas : PixelElement, MachineryContainer
     private readonly TreeNodeRender bg;
     private MachineryStorageOwner _owner;
     private bool validateLock;
+    private bool layoutDirty = true;
 
     public bool canResize { get { return false; } }
     public int widthPixels { get { return fixedW; } }
@@ -2469,6 +2517,7 @@ public class BlueprintCanvas : PixelElement, MachineryContainer
         {
             MachineryContainerUtils.SetOwner(element, _owner);
         }
+        layoutDirty = true;
         Validate();
     }
 
@@ -2486,6 +2535,14 @@ public class BlueprintCanvas : PixelElement, MachineryContainer
         {
             return;
         }
+        if (!layoutDirty)
+        {
+            Vector2 sd = handler.rectTransform.sizeDelta;
+            if ((int)sd.x == fixedW && (int)sd.y == fixedH)
+            {
+                return;
+            }
+        }
         validateLock = true;
         try
         {
@@ -2497,6 +2554,7 @@ public class BlueprintCanvas : PixelElement, MachineryContainer
                 e.Element.Validate();
                 e.Element.handler.rectTransform.anchoredPosition = new Vector2(e.X, -e.Y);
             }
+            layoutDirty = false;
         }
         finally
         {

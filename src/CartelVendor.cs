@@ -23,12 +23,9 @@ public static class CartelVendor
     public const int MONTHLY_INTERVAL_DAYS = 28;
     // The last visit assumed before the first one: far enough back that day FIRST_DAY is due either way.
     public const int NEVER_VISITED = -MONTHLY_INTERVAL_DAYS;
-    // Stock chances, per item and per visit (the handbook alone is certain while the player has none):
-    //   a machine the player does not own: 70%; one already owned: 25% (fermenter, electrolyzer, reloading press) or
-    //   never (HPLC, condenser); separatory funnels, flow hoses, the battery and the gas canister: 50% each; the strain
-    //   and the seeds: 70% each.
-    public const int NEW_MACHINE_CHANCE = 70;
-    public const int OWNED_MACHINE_CHANCE = 25;
+    // Stock per visit: the handbook (while unowned) and all five machines are always stocked; supplies and living
+    // stock are rolled below, then random repeatable mod supplies top up the counter to TARGET_PAGES full pages.
+    public const int TARGET_PAGES = 2;
     public const int SUPPLY_CHANCE = 50;
     public const int LIVING_CHANCE = 70;
     // Up to two separatory funnels (2x4 each: with every machine in stock the 18x4 counter is nearly full).
@@ -120,43 +117,27 @@ public static class CartelVendor
         client.clientIntent = StoreClient.ClientIntent.SELL;
         client.mainDialogue.SetText(client.displayName, Text.Get("cartel_vendor_line_1"))
             .NextDialogue().SetText(client.displayName, Text.Get("cartel_vendor_line_2"))
-            .SetEndAction(LayOut);
+            .SetEndAction(delegate { LayOut(client); });
         client.AddBasicDialog();
         client.CompleteClientCreation(false);
         ModHelper.SetClientSource(client, DreamToxinMod.MOD_ID);
         return client;
     }
 
-    // The handbook, then biggest first, so the machines get the room; whatever still does not fit is left off and logged.
-    private static void LayOut()
+    // The handbook, then all five machines (100%), then supplies/living stock, then random fillers up to TARGET_PAGES.
+    private static void LayOut(StoreClient client)
     {
         try
         {
             List<GameItem> stock = new List<GameItem>();
             // The handbook first, and always, while the player has none: it must never be the item that finds no room.
             stock.Add(GuideBook.CreateForSaleIfUnowned());
-            // Everything else is rolled item by item. Machines: likelier while the player has none; the HPLC and the
-            // condenser never once owned (a condenser fitted to a heating plate, a still, counts as owned).
-            if (RNG.Roll(MachineChance(Owns(Fermenter.IsFermenter), true)))
-            {
-                stock.Add(Fermenter.CreateForSale());
-            }
-            if (RNG.Roll(MachineChance(Owns(Electrolyzer.IsElectrolyzer), true)))
-            {
-                stock.Add(Electrolyzer.CreateForSale());
-            }
-            if (RNG.Roll(MachineChance(Owns(Hplc.IsHplc), false)))
-            {
-                stock.Add(DirectoryMaster.Item(Hplc.ITEM_ID, false));
-            }
-            if (RNG.Roll(MachineChance(Owns(item => Condenser.IsCondenser(item) || Condenser.IsStill(item)), false)))
-            {
-                stock.Add(DirectoryMaster.Item(Condenser.ITEM_ID, false));
-            }
-            if (RNG.Roll(MachineChance(Owns(ReloadingPress.IsReloadingPress), true)))
-            {
-                stock.Add(DirectoryMaster.Item(ReloadingPress.ITEM_ID, false));
-            }
+            // All five machines are always in stock on every visit.
+            stock.Add(Fermenter.CreateForSale());
+            stock.Add(Electrolyzer.CreateForSale());
+            stock.Add(DirectoryMaster.Item(Hplc.ITEM_ID, false));
+            stock.Add(DirectoryMaster.Item(Condenser.ITEM_ID, false));
+            stock.Add(DirectoryMaster.Item(ReloadingPress.ITEM_ID, false));
             for (int i = 0; i < SEP_FUNNELS; i++)
             {
                 if (RNG.Roll(SUPPLY_CHANCE))
@@ -216,7 +197,8 @@ public static class CartelVendor
                     Log.Info("cartel vendor: no room on the front counter for " + id);
                 }
             }
-            // Keep topping up the counter with useful repeatable mod supplies until the counter is full.
+            // Top up the counter with useful repeatable mod supplies until TARGET_PAGES (2 pages) are full,
+            // without spilling onto a third page.
             List<Func<GameItem>> fillers = new List<Func<GameItem>>
             {
                 () => DirectoryMaster.Item(SepFunnel.ITEM_ID, false),
@@ -227,15 +209,35 @@ public static class CartelVendor
                 () => Xinke.CreateSeed(),
                 () => Lantern.CreateSeed(),
             };
-            int extraCap = 40;
+            GraphNodeStorage front = EmporiumEntry.Instance != null ? EmporiumEntry.Instance.frontInvinvElement : null;
+            int extraCap = 120;
             while (fillers.Count > 0 && extraCap-- > 0)
             {
+                int pageCount = client != null ? StockPageHelper.GetPageCount(client) : 0;
+                if (pageCount > TARGET_PAGES)
+                {
+                    break;
+                }
                 int idx = UnityEngine.Random.Range(0, fillers.Count);
                 GameItem extra = fillers[idx]();
                 if (extra == null)
                 {
                     fillers.RemoveAt(idx);
                     continue;
+                }
+                if (pageCount == TARGET_PAGES)
+                {
+                    GraphNodeStorage page2 = FindHeldPageStorage(client, front);
+                    if (page2 != null)
+                    {
+                        bool fits = (front != null && GraphUtils.CanAccept(front, extra)) || GraphUtils.CanAccept(page2, extra);
+                        if (!fits)
+                        {
+                            extra.Destroy();
+                            fillers.RemoveAt(idx);
+                            continue;
+                        }
+                    }
                 }
                 if (PlayerStore.Instance.TryAddDirectSellingItemToTable(extra, false, false, false, 0))
                 {
@@ -247,7 +249,8 @@ public static class CartelVendor
                     fillers.RemoveAt(idx);
                 }
             }
-            Log.Info("cartel vendor laid out " + placed + " item(s)");
+            Log.Info("cartel vendor laid out " + placed + " item(s) across "
+                + (client != null ? StockPageHelper.GetPageCount(client) : 1) + " page(s)");
         }
         catch (Exception e)
         {
@@ -255,15 +258,26 @@ public static class CartelVendor
         }
     }
 
-    // A machine's chance this visit: NEW_MACHINE_CHANCE while the player has none; once owned, OWNED_MACHINE_CHANCE if
-    // it may be sold again, else 0.
-    private static int MachineChance(bool owned, bool soldAgain)
+    private static GraphNodeStorage FindHeldPageStorage(StoreClient client, GraphNodeStorage front)
     {
-        if (!owned)
+        if (client == null)
         {
-            return NEW_MACHINE_CHANCE;
+            return null;
         }
-        return soldAgain ? OWNED_MACHINE_CHANCE : 0;
+        List<GameItem> held = StockPageHelper.GetHeldItems(client);
+        if (held == null)
+        {
+            return null;
+        }
+        for (int i = 0; i < held.Count; i++)
+        {
+            GameItem item = held[i];
+            if (item != null && item.parentInventory != null && item.parentInventory != front)
+            {
+                return item.parentInventory;
+            }
+        }
+        return null;
     }
 
     private static void AddAmmoPrinterChips(List<GameItem> stock)
@@ -289,17 +303,5 @@ public static class CartelVendor
                 Log.Error("cartel vendor: Ammo Printer chip " + id + " failed", e);
             }
         }
-    }
-
-    private static bool Owns(Func<GameItem, bool> isMachine)
-    {
-        foreach (GameItem item in EmporiumEntry.Instance.GetAllOwnedItems())
-        {
-            if (item != null && isMachine(item))
-            {
-                return true;
-            }
-        }
-        return false;
     }
 }

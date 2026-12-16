@@ -460,25 +460,43 @@ nitrocellulose_name,硝酸纤维素
 nitrocellulose_l_name,一大份硝酸纤维素
 nitrocellulose_desc,用硝酸处理过的韧棉纤维，一团白色的絮状物，很容易烧起来。
 reloading_press_name,子弹复装机
-reloading_press_desc,手动压制手枪子弹的小台子。硝酸纤维素倒进药斗作发射药，每颗耗用量等于子弹原价；穿甲弹还要从液体容器里取三硝基甲苯。
+reloading_press_desc,"为什么要用落后的黑火药？\n压制 .22、10mm、12 号霰弹与 25mm 榴弹的军用级复装台。需放入对应口径弹头、弹壳与硝酸纤维素，穿甲弹与榴弹还需三硝基甲苯；选择贫铀弹种并加入贫铀（U-238）可压制贫铀弹。成品自带 +15% 军用级加价，贫铀弹额外 +35%。"
 reloading_press_label_powder,硝酸纤维素
 reloading_press_label_container,液体容器
 reloading_press_label_output,输出
+reloading_press_label_projectile,弹头
+reloading_press_label_casing,弹壳
 reloading_press_label_control,控制
 reloading_press_btn_press,压制
 reloading_press_caliber_small,口径：.22 手枪
-reloading_press_caliber_heavy,口径：重型手枪
+reloading_press_caliber_heavy,口径：10mm 手枪
+reloading_press_caliber_12ga,口径：12 号霰弹
+reloading_press_caliber_25mm,口径：25mm 榴弹
 reloading_press_type_0,弹种：非致命
 reloading_press_type_1,弹种：普通
 reloading_press_type_2,弹种：穿甲
+reloading_press_type_3,弹种：空爆
+reloading_press_type_4,弹种：贫铀
 reloading_press_count,数量：×{0}
-reloading_press_made_some,只压出了 {0}/{1} 颗：发射药或三硝基甲苯不够
+reloading_press_made_some,只压出了 {0}/{1} 颗：材料、弹头或弹壳不足
 reloading_press_cost,每颗耗发射药 {0}
 reloading_press_cost_tnt,每颗耗发射药 {0}、三硝基甲苯 {1} 毫升
+reloading_press_cost_du,每颗耗发射药 {0}、贫铀 {1} 毫升
+reloading_press_cost_tnt_du,每颗耗发射药 {0}、三硝基甲苯 {1} 毫升、贫铀 {2} 毫升
 reloading_press_hopper,药斗：{0} / {1}
 reloading_press_status_ready,可以压制
 reloading_press_status_no_powder,发射药不够
 reloading_press_status_no_tnt,三硝基甲苯不够
+reloading_press_status_no_du,贫铀（U-238）不够
+reloading_press_status_no_projectile,缺少对应弹头
+reloading_press_status_no_casing,缺少对应弹壳
+reloading_press_du_name,贫铀 {0}
+reloading_press_du_22,.22 SR 贫铀弹
+reloading_press_du_10,10mm 贫铀弹
+reloading_press_du_12,12 号贫铀霰弹
+reloading_press_du_25,25mm 贫铀榴弹
+reloading_press_tooltip_military,军用级复装 (+{0}%)
+reloading_press_tooltip_du,贫铀弹芯 (+{0}%)
 reloading_press_status_full,输出栏满了。
 explosives_notes_name,炸药制取笔记
 explosives_1,[[section:第1步：制备一氧化氮]]\n[[image:vanilla_chem_ext:icon_electrolyzer|w=24|h=24|gap=6|float=left]]\n- 确保电解机的原料栏为空\n- 在产物 A 放入一个空气罐\n- 确保电解机装有能量电池供电，并打开原料面板右上角的开关\n- 等到第二天，从产物 A 的气罐中收集一氧化氮\n[[gap:4]]\n[[text:注意：电解机的开关默认处于关闭状态（红色），需要手动打开（蓝色）|color=#853737]]

@@ -108,6 +108,7 @@ public class DreamToxinMod : IMod
         Lantern.Disable();
         GasCanister.Disable();
         Electrolyzer.Disable();
+        ReloadingPress.Disable();
         PuBattery.Disable();
         Strain.Disable();
         Fermenter.Disable();

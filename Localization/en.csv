@@ -460,25 +460,43 @@ nitrocellulose_name,Nitrocellulose
 nitrocellulose_l_name,Large Nitrocellulose
 nitrocellulose_desc,"Kotton fiber treated with nitric acid: a white, fluffy clump that catches fire easily."
 reloading_press_name,Reloading Press
-reloading_press_desc,"A small hand press for pistol rounds. Nitrocellulose goes into the hopper as propellant, each round taking as much as its price; armour-piercing rounds also take TNT from the liquid container."
+reloading_press_desc,"Why use outdated black powder?\nA military-grade press for .22, 10mm, 12 gauge and 25mm grenades. Takes matching-calibre projectiles, casings and nitrocellulose propellant, plus TNT for AP rounds and grenades, or U-238 for depleted uranium rounds. All output carries a +15% military-grade markup (+35% more for DU)."
 reloading_press_label_powder,Nitrocellulose
 reloading_press_label_container,Container
 reloading_press_label_output,Output
+reloading_press_label_projectile,Projectiles
+reloading_press_label_casing,Casings
 reloading_press_label_control,Control
 reloading_press_btn_press,Press
 reloading_press_caliber_small,Calibre: .22 pistol
-reloading_press_caliber_heavy,Calibre: heavy pistol
+reloading_press_caliber_heavy,Calibre: 10mm
+reloading_press_caliber_12ga,Calibre: 12 Gauge
+reloading_press_caliber_25mm,Calibre: 25mm Grenade
 reloading_press_type_0,Type: non-lethal
 reloading_press_type_1,Type: normal
 reloading_press_type_2,Type: armour-piercing
+reloading_press_type_3,Type: airburst
+reloading_press_type_4,Type: depleted uranium
 reloading_press_count,Batch: ×{0}
-reloading_press_made_some,Pressed {0} of {1}: out of propellant or TNT
+reloading_press_made_some,"Pressed {0} of {1}: out of propellant, components or filler"
 reloading_press_cost,"{0} propellant a round"
 reloading_press_cost_tnt,"{0} propellant and {1} mL TNT a round"
+reloading_press_cost_du,"{0} propellant and {1} mL U-238 a round"
+reloading_press_cost_tnt_du,"{0} propellant, {1} mL TNT and {2} mL U-238 a round"
 reloading_press_hopper,"Hopper: {0} / {1}"
 reloading_press_status_ready,Ready
 reloading_press_status_no_powder,Not enough propellant
 reloading_press_status_no_tnt,Not enough TNT
+reloading_press_status_no_du,Not enough U-238
+reloading_press_status_no_projectile,Missing matching projectile
+reloading_press_status_no_casing,Missing matching casing
+reloading_press_du_name,DU {0}
+reloading_press_du_22,.22 SR Depleted Uranium
+reloading_press_du_10,10mm Depleted Uranium
+reloading_press_du_12,12 Gauge Depleted Uranium
+reloading_press_du_25,25mm Depleted Uranium Grenade
+reloading_press_tooltip_military,Military-Grade (+{0}%)
+reloading_press_tooltip_du,Depleted Uranium (+{0}%)
 reloading_press_status_full,The output is full.
 explosives_notes_name,Explosives Production Notes
 explosives_1,"[[section:Step 1: Make nitric oxide]]\n[[image:vanilla_chem_ext:icon_electrolyzer|w=24|h=24|gap=6|float=left]]\n- Leave the Electrolyzer's feed slot empty\n- Put an Empty Gas Canister in product A\n- Make sure the Electrolyzer has an Energy Cell for power, and turn on the switch at the top right of the feed panel\n- Wait until the next day, then collect the nitric oxide from the canister in product A\n[[gap:4]]\n[[text:Note: the Electrolyzer's switch starts off (red); turn it on (blue) by hand|color=#853737]]"

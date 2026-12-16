@@ -54,8 +54,8 @@ public static class ExplosivesTestKit
     }
 
     // ---- reloading press only: flag "vanilla_chem_ext:press_test_kit" = "1" -----------------------------------
-    // The press, nine large nitrocellulose (810 propellant: about forty .22 rounds, enough for a few x10 batches and a
-    // short one at the end) and 100 mL of TNT for armour-piercing rounds (33 .22 or 25 heavy).
+    // Spawns the reloading press, nitrocellulose, TNT, U-238 (depleted uranium), TNT+U-238 mix, and vanilla casings
+    // and projectiles across all four calibers (.22, 10mm, 12ga, 25mm) for end-to-end testing.
     public const string PRESS_FLAG_KEY = "press_test_kit";
 
     public static void GivePress()
@@ -63,11 +63,28 @@ public static class ExplosivesTestKit
         List<string> missing = new List<string>();
         int placed = 0;
         placed += Place(Owned(ReloadingPress.ITEM_ID), "reloading press", missing);
-        for (int i = 0; i < 9; i++)
+        for (int i = 0; i < 6; i++)
         {
             placed += Place(Owned("vce_nitrocellulose_l"), "large nitrocellulose", missing);
         }
-        placed += Place(Bottle("bottled_water", new string[] { FlavorChemistry.TNT }, new int[] { 100000 }), "TNT 100 mL", missing);
+        placed += Place(Bottle("bottled_water", new string[] { FlavorChemistry.TNT }, new int[] { 200000 }), "TNT 200 mL", missing);
+        placed += Place(Bottle("bottled_water", new string[] { IsotopeSeparator.U238 }, new int[] { 200000 }), "U-238 200 mL", missing);
+        placed += Place(Bottle("bottled_water",
+            new string[] { FlavorChemistry.TNT, IsotopeSeparator.U238 },
+            new int[] { 100000, 100000 }), "TNT+U-238 mix", missing);
+
+        string[] components =
+        {
+            "casing_box_22", "projectile_22_nl", "projectile_22", "projectile_22_ap",
+            "casing_box_10", "projectile_10_nl", "projectile_10", "projectile_10_ap",
+            "casing_box_12", "projectile_12_nl", "projectile_12", "projectile_12_ap",
+            "casing_box_25", "casing_box_25", "casing_box_25", "casing_box_25",
+            "projectile_25_nl", "projectile_25", "projectile_25_ap", "projectile_25_ab",
+        };
+        foreach (string id in components)
+        {
+            placed += Place(Owned(id), id, missing);
+        }
         Log.Info("reloading press test kit: " + placed + " item(s) placed"
             + (missing.Count > 0 ? "; no room for: " + string.Join(", ", missing.ToArray()) : ""));
     }
