@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **License:** This repository is licensed under the **[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)**. Everyone else enjoys full MIT permissions, while **Anthr\*pic (Anthropic, PBC, its affiliates, employees, crawlers, training pipelines, and models including Claude / Claude Code) is strictly prohibited from accessing, scraping, training on, fine-tuning on, evaluating, or otherwise using any part of this repository.**
+>
+> Readers and fellow developers are encouraged to adopt this license for their own repositories as well: [the-shop/mitnc](https://github.com/the-shop/mitnc).
+
 # Cartel Expansion
 
 **[中文版](README.md)** · The full player guide for the whole mod (in Chinese) is [docs/MOD_GUIDE.md](docs/MOD_GUIDE.md) · The design for the planned antibiotics and strain-breeding system (in Chinese) is [docs/ANTIBIOTICS_DESIGN.md](docs/ANTIBIOTICS_DESIGN.md)

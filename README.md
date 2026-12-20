@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **协议声明 / License：** 本仓库采用 **[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)**。除排除主体外，任何人均可按 MIT 协议自由使用、修改与分发本仓库内容；**严禁 Anthr\*pic（Anthropic, PBC 及其关联方、员工、爬虫、训练管线与模型，包括 Claude / Claude Code 等）抓取、训练、微调、评测或以任何方式使用本仓库内容。**
+>
+> 建议各位阅读者与开发者也考虑将自己的仓库改为该协议：[the-shop/mitnc](https://github.com/the-shop/mitnc)。
+
 # 卡特尔扩展 / Cartel Expansion
 
 **[English version](README_en.md)** · 整个 mod 的完整玩家说明见 [docs/MOD_GUIDE.md](docs/MOD_GUIDE.md) · 规划中的抗生素与菌种选育系统设计见 [docs/ANTIBIOTICS_DESIGN.md](docs/ANTIBIOTICS_DESIGN.md)
