@@ -8,21 +8,49 @@
 // Written for C# 5 (see DreamToxinMod.cs).
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text;
 using HarmonyLib;
 
 public static class FilterResidue
 {
     public const string TAG = "VCE_FILTER_RESIDUE_STRING";
+    private static readonly ConditionalWeakTable<GameItem, object> boundFilters =
+        new ConditionalWeakTable<GameItem, object>();
+    private static readonly object BOUND_MARKER = new object();
 
     public static void Enable()
     {
         ModHook.OnCreateTooltipLate += OnCreateTooltip;
+        ModHook.OnGameLoadedLate += BindLoadedFilters;
     }
 
     public static void Disable()
     {
         ModHook.OnCreateTooltipLate -= OnCreateTooltip;
+        ModHook.OnGameLoadedLate -= BindLoadedFilters;
+    }
+
+    public static void BindLoadedFilters()
+    {
+        try
+        {
+            if (EmporiumEntry.Instance == null)
+            {
+                return;
+            }
+            foreach (GameItem item in EmporiumEntry.Instance.GetAllItems())
+            {
+                if (Catches(item))
+                {
+                    InitFilter(item);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            Log.Error("binding loaded filters for residue failed", e);
+        }
     }
 
     public static bool Catches(GameItem filter)
@@ -92,6 +120,8 @@ public static class FilterResidue
         residue.TryGetValue(liquidId, out old);
         residue[liquidId] = (int)Math.Min(int.MaxValue, (long)old + amount);
         Write(filter, residue);
+        // Bind pour-out handlers on demand so any WATER_FILTER (including third-party mod filters) can pour out residue.
+        InitFilter(filter);
     }
 
     public static int Total(GameItem filter)
@@ -113,7 +143,7 @@ public static class FilterResidue
 
     public static bool CanPourInto(GameItem filter, GameItem target)
     {
-        if (target == null || !HasResidue(filter) || !GeneralHelper.IsItemOwned(filter))
+        if (target == null || target == filter || !HasResidue(filter) || !GeneralHelper.IsItemOwned(filter))
         {
             return false;
         }
@@ -196,6 +226,12 @@ public static class FilterResidue
         {
             return;
         }
+        object existing;
+        if (boundFilters.TryGetValue(filter, out existing))
+        {
+            return;
+        }
+        boundFilters.Add(filter, BOUND_MARKER);
         filter.mayThisTargetItemFunc = (Func<GameItem, GameItem, bool>)Delegate.Combine(filter.mayThisTargetItemFunc,
             (Func<GameItem, GameItem, bool>)((GameItem s, GameItem t) => CanPourInto(s, t)));
         filter.canThisTargetItemFunc = (Func<GameItem, GameItem, bool>)Delegate.Combine(filter.canThisTargetItemFunc,

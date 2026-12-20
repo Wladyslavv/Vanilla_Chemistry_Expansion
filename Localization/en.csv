@@ -453,8 +453,9 @@ electrolyzer_lines_no,"Feed slot empty: nitric oxide from air (A), 375 mL a nigh
 liquid_nitric_acid,Nitric Acid
 liquid_tnt,Trinitrotoluene
 dynamite_name,Bundle of Dynamite
-dynamite_desc,"Three sticks of TNT taped together, fuses showing. Made in the Chem Finisher from 250 mL of dry trinitrotoluene."
+dynamite_desc,"Three sticks of explosive taped together, fuses showing. Made in the Chem Finisher from 250 mL of dry TNT or HMX (octogen); 80%+ HMX grants High Explosive (+50% value)."
 dynamite_flavor,"The packaging never got finished."
+dynamite_tooltip_high_explosive,High Explosive (+{0}%)
 nitrocellulose_s_name,Small Nitrocellulose
 nitrocellulose_name,Nitrocellulose
 nitrocellulose_l_name,Large Nitrocellulose
@@ -510,7 +511,7 @@ explosives_8,"[[section:Step 8: Finish]]\n[[image:vanilla_chem_ext:chem_finisher
 explosives_9,[[page]]\n[[section:Appendix: ingredients]]\n- One Coffee Bean gives about 8 mL of fat and 4.4 mL of caffeine; extracting with alcohol turns up to 75% of the coffee mush into caffeine\n- Each mL of fat electrolyses into 0.8 mL of toluene; each mL of toluene takes 3 mL of nitric acid and gives 1 mL of trinitrotoluene\n- A bundle of dynamite takes about 10 Coffee Beans and two nights of nitric oxide from the Electrolyzer
 explosives_10,"[[section:Appendix: the product]]\n- Dynamite is high-level contraband; the Lower Levels and the Revolution buy it\n- After selling two or more bundles to the Lower Levels or the Revolution in one day, something always gets more expensive the next day"
 explosives_11,"[[section:Appendix: nitrocellulose]]\n- Drag a container of nitric acid onto Kotton fiber to turn it into nitrocellulose\n- Small, normal and large Kotton fiber take 30, 40 and 50 mL of nitric acid\n- Nitrocellulose is the propellant for the Reloading Press"
-explosives_12,"[[section:Appendix: the machine]]\n[[text:<u>Reloading Press</u>|align=left|size=9]]\n[[gap:8]]\n- Sold by the Cartel Vendor\n- Nitrocellulose on the left, a liquid container in the middle, the output and the controls on the right\n- Nitrocellulose put in is tipped into the hopper: small, normal and large give 54, 69 and 90 propellant; the hopper holds 3000\n- Pick the calibre (.22 pistol, heavy pistol) and type (non-lethal, normal, armour-piercing) on the controls; each Press makes one round\n- Each round takes as much propellant as its price: 14, 20 and 26 for .22 pistol rounds, 24, 30 and 36 for heavy pistol rounds\n- Armour-piercing rounds also take trinitrotoluene from the container: 3 mL for a .22 pistol round, 4 mL for a heavy pistol round\n- It cannot press without enough propellant or trinitrotoluene, or with the output full"
+explosives_12,"[[section:Appendix: the machine]]\n[[text:<u>Reloading Press</u>|align=left|size=9]]\n[[gap:8]]\n- Sold by the Cartel Vendor\n- Nitrocellulose on the left, a liquid container in the middle, the output and the controls on the right\n- Nitrocellulose put in is tipped into the hopper: small, normal and large give 35, 70 and 140 propellant; the hopper holds 3000\n- Pick the calibre (.22 pistol, heavy pistol) and type (non-lethal, normal, armour-piercing) on the controls; each Press makes one round\n- Each round takes as much propellant as its price: 14, 20 and 26 for .22 pistol rounds, 24, 30 and 36 for heavy pistol rounds\n- Armour-piercing rounds also take trinitrotoluene from the container: 3 mL for a .22 pistol round, 4 mL for a heavy pistol round\n- It cannot press without enough propellant or trinitrotoluene, or with the output full"
 setting_filter_residue,Recoverable filter residue
 setting_filter_residue_tooltip,"When on, Kotton fabric, advanced Kotton fabric, water filters, advanced water filters and hydroreed filters keep what they catch, and you can pour it into a container. When off, it simply disappears, as in vanilla; whatever a filter already holds can still be poured out."
 setting_fabric_repair,Advanced Kotton fabric nightly repair

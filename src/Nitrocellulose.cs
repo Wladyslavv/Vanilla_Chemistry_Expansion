@@ -21,23 +21,27 @@ public static class Nitrocellulose
         public string VanillaSprite;
         public int NitricUl;
         public long Value;
+        public int Powder;
 
-        public Size(string itemId, string nameKey, string vanillaSprite, int nitricUl, long value)
+        public Size(string itemId, string nameKey, string vanillaSprite, int nitricUl, long value, int powder)
         {
             ItemId = itemId;
             NameKey = nameKey;
             VanillaSprite = vanillaSprite;
             NitricUl = nitricUl;
             Value = value;
+            Powder = powder;
         }
     }
 
-    private static readonly Size Small = new Size("vce_nitrocellulose_s", "nitrocellulose_s_name", "kotton_plant_s", 30000, 54);
-    private static readonly Size Normal = new Size("vce_nitrocellulose", "nitrocellulose_name", "kotton_plant", 40000, 69);
-    private static readonly Size Large = new Size("vce_nitrocellulose_l", "nitrocellulose_l_name", "kotton_plant_l", 50000, 90);
+    // Propellant scales strictly by grid area (1x1 = 1, 2x1 = 2, 2x2 = 4 cells -> 35 / 70 / 140, i.e. 35 per cell)
+    // so all three sizes have identical propellant density in the Gun-type assembly bench and reloading press.
+    private static readonly Size Small = new Size("vce_nitrocellulose_s", "nitrocellulose_s_name", "kotton_plant_s", 30000, 54, 35);
+    private static readonly Size Normal = new Size("vce_nitrocellulose", "nitrocellulose_name", "kotton_plant", 40000, 69, 70);
+    private static readonly Size Large = new Size("vce_nitrocellulose_l", "nitrocellulose_l_name", "kotton_plant_l", 50000, 90, 140);
     private static readonly Size[] Sizes = { Small, Normal, Large };
 
-    // Propellant the reloading press gets out of it: its value (ReloadingPress.cs).
+    // Propellant value for the Reloading Press and Gun-type assembly bench (35 / 70 / 140, proportional to cell area).
     public static int PowderOf(GameItem item)
     {
         if (item == null)
@@ -48,7 +52,7 @@ public static class Nitrocellulose
         {
             if (item.identifier == size.ItemId)
             {
-                return (int)size.Value;
+                return size.Powder;
             }
         }
         return 0;

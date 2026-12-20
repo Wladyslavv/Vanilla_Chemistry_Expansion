@@ -18,6 +18,7 @@ public static class ExplosivesTestKit
         {
             ModHelper.AddDebugFunction(DreamToxinMod.MOD_ID, "Modding", "Explosives: full test kit", Give, false);
             ModHelper.AddDebugFunction(DreamToxinMod.MOD_ID, "Modding", "Reloading press: test kit", GivePress, false);
+            ModHelper.AddDebugFunction(DreamToxinMod.MOD_ID, "Modding", "Dynamite: HMX test kit", GiveHmxDynamite, false);
         }
         catch (Exception e)
         {
@@ -46,11 +47,44 @@ public static class ExplosivesTestKit
                 Log.Info("this save asked for the reloading press test kit");
                 GivePress();
             }
+            if (ModHelper.GetModData(DreamToxinMod.MOD_ID, HMX_DYNAMITE_FLAG_KEY, null) == AntibioticTestKit.FLAG_PENDING)
+            {
+                ModHelper.SetModData(DreamToxinMod.MOD_ID, HMX_DYNAMITE_FLAG_KEY, AntibioticTestKit.FLAG_GIVEN);
+                Log.Info("this save asked for the HMX dynamite test kit");
+                GiveHmxDynamite();
+            }
         }
         catch (Exception e)
         {
             Log.Error("giving the explosives test kit on load failed", e);
         }
+    }
+
+    public const string HMX_DYNAMITE_FLAG_KEY = "hmx_dynamite_test_kit";
+
+    public static void GiveHmxDynamite()
+    {
+        List<string> missing = new List<string>();
+        int placed = 0;
+        placed += Place(Owned("chem_finisher"), "chem finisher", missing);
+        placed += Place(Bottle("bottled_water", new string[] { FlavorChemistry.HMX }, new int[] { 500000 }), "HMX 500 mL", missing);
+        placed += Place(Bottle("bottled_water",
+            new string[] { FlavorChemistry.HMX, FlavorChemistry.TNT },
+            new int[] { 425000, 75000 }), "85% HMX + 15% TNT 500 mL", missing);
+        placed += Place(Bottle("bottled_water",
+            new string[] { FlavorChemistry.HMX, FlavorChemistry.TNT },
+            new int[] { 250000, 250000 }), "50% HMX + 50% TNT 500 mL", missing);
+        GameItem dyn = Owned(Dynamite.ITEM_ID);
+        if (dyn != null)
+        {
+            IaLiquids.Set(dyn, FlavorChemistry.TNT, 0);
+            IaLiquids.Set(dyn, FlavorChemistry.HMX, Dynamite.REQUIRED_VOLUME);
+            dyn.ValidateShapeState();
+            ChemicalProductHelper.GradeProduct(dyn);
+        }
+        placed += Place(dyn, "high explosive HMX dynamite", missing);
+        Log.Info("HMX dynamite test kit: " + placed + " item(s) placed"
+            + (missing.Count > 0 ? "; no room for: " + string.Join(", ", missing.ToArray()) : ""));
     }
 
     // ---- reloading press only: flag "vanilla_chem_ext:press_test_kit" = "1" -----------------------------------

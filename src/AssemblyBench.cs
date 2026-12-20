@@ -775,7 +775,7 @@ public static class AssemblyBench
             if (item.identifier == Dynamite.ITEM_ID)
             {
                 bundles++;
-                tntMl += IaLiquids.Get(item, FlavorChemistry.TNT) / 1000.0;
+                tntMl += (IaLiquids.Get(item, FlavorChemistry.TNT) + IaLiquids.Get(item, FlavorChemistry.HMX)) / 1000.0;
             }
             else if (Nitrocellulose.IsNitrocellulose(item))
             {

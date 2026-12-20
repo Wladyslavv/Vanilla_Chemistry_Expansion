@@ -96,6 +96,14 @@ public static class FlavorChemistry
             hmx.basePurifierRemoveAmount = 0;
             hmx.isEvaporative = false;
         }
+        // Reduce vanilla char filter durability drain to 1/10 (1 durability per 5 mL instead of 2 per 1 mL)
+        // without touching particleSize (30), preserving full compatibility with vanilla and third-party filters.
+        Liquid charLiquid = Liquid.Liquids.Find(l => l != null && l.identifier == "char");
+        if (charLiquid != null)
+        {
+            charLiquid.filterDurabilityUsage = 1;
+            charLiquid.filterVolumeRemoved = 5000;
+        }
     }
 
     // Nitric acid and base neutralize 1:1 like vanilla acid and base (both disappear; 10% of the smaller a tick, at
