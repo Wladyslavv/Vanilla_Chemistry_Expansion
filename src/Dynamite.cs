@@ -16,228 +16,241 @@
 using System;
 using HarmonyLib;
 
-public static class Dynamite
+namespace VanillaChemExt
 {
-    public const string ITEM_ID = "vce_dynamite";
-    public const string SPRITE = "vce_dynamite";
-    public const int REQUIRED_VOLUME = 250000;
-    public const long VALUE = 315;
-    public const int CONTRABAND_LEVEL = 3;
-
-    public const string HIGH_EXPLOSIVE_TAG = "VCE_HIGH_EXPLOSIVE_TAG";
-    public const int HIGH_EXPLOSIVE_MARKUP_PERCENT = 50;
-    public const int HIGH_EXPLOSIVE_MIN_HMX_PERCENT = 80;
-
-    public static void Register()
+    public static class Dynamite
     {
-        ModHook.OnCreateTooltipLate -= OnCreateTooltip;
-        ModHook.OnCreateTooltipLate += OnCreateTooltip;
-        if (FinisherRecipes.Find(ITEM_ID) != null)
+        public const string ITEM_ID = "vce_dynamite";
+        public const string SPRITE = "vce_dynamite";
+        public const int REQUIRED_VOLUME = 250000;
+        public const long VALUE = 315;
+        public const int CONTRABAND_LEVEL = 3;
+
+        public const string HIGH_EXPLOSIVE_TAG = "VCE_HIGH_EXPLOSIVE_TAG";
+        public const int HIGH_EXPLOSIVE_MARKUP_PERCENT = 50;
+        public const int HIGH_EXPLOSIVE_MIN_HMX_PERCENT = 80;
+
+        public static void Register()
         {
-            return;
-        }
-        ChemFinisherRecipe recipe = new ChemFinisherRecipe();
-        recipe.identifier = ITEM_ID;
-        recipe.displayName = IaText.Get("dynamite_name");
-        recipe.requiredVolume = REQUIRED_VOLUME;
-        recipe.isRequireDry = true;
-        recipe.activeIngredientId = FlavorChemistry.TNT;
-        ChemFinisherRecipe.chemFinisherRecipes.Add(recipe);
-    }
-
-    public static void Unregister()
-    {
-        ModHook.OnCreateTooltipLate -= OnCreateTooltip;
-        ChemFinisherRecipe.chemFinisherRecipes.RemoveAll(r => r.identifier == ITEM_ID);
-    }
-
-    public static void RefreshNames()
-    {
-        ChemFinisherRecipe recipe = FinisherRecipes.Find(ITEM_ID);
-        if (recipe != null)
-        {
-            recipe.displayName = IaText.Get("dynamite_name");
-        }
-    }
-
-    public static void AddItems(ModItemDirectory directory)
-    {
-        directory.Add(ITEM_ID, Create);
-    }
-
-    public static GameItem Create()
-    {
-        GameItem item = ItemDirectory.CreateEmptyItem(ITEM_ID);
-        try
-        {
-            item.name = IaText.Get("dynamite_name");
-            item.shortDescription = IaText.Get("dynamite_desc");
-            item.flavorText = IaText.Get("dynamite_flavor");
-            item.unitValue = VALUE;
-            item.SetGameItemType("WEAPON");
-            item.SetGameItemType("MUNITION");
-            ContrabandHelper.InitContrabandItem(item, CONTRABAND_LEVEL);
-            ChemicalHelper.InitChemItem(item, false, false);
-            // Default contents for bundles not made in the Chem Finisher (debug spawns): street grade.
-            ChemFinisherRecipe.SetCompositionByPurity(item, 60, 80, REQUIRED_VOLUME, FlavorChemistry.TNT);
-            ChemicalProductHelper.InitChemicalProduct(item, FlavorChemistry.TNT);
-            AudioHelper.InitSolidMetal(item);
-            BeerSprites.Apply(item, SPRITE);
-            ModHelper.SetSource(item, DreamToxinMod.MOD_ID, DreamToxinMod.MOD_NAME);
-        }
-        catch (Exception e)
-        {
-            IaLog.Error("create " + ITEM_ID + " failed", e);
-        }
-        return item;
-    }
-
-    public static void ApplyHighExplosive(GameItem item)
-    {
-        if (item == null || item.IsTag(HIGH_EXPLOSIVE_TAG))
-        {
-            return;
-        }
-        item.EnableTag(HIGH_EXPLOSIVE_TAG, true);
-        item.unitValue = item.unitValue + (long)Math.Round(item.unitValue * HIGH_EXPLOSIVE_MARKUP_PERCENT / 100.0);
-        item.ValidateShapeState();
-    }
-
-    public static void OnCreateTooltip(RichTextBuilder builder, GameItem item)
-    {
-        try
-        {
-            if (builder == null || item == null || item.identifier != ITEM_ID)
+            ModHook.OnCreateTooltipLate -= OnCreateTooltip;
+            ModHook.OnCreateTooltipLate += OnCreateTooltip;
+            if (FinisherRecipes.Find(ITEM_ID) != null)
             {
                 return;
             }
-            if (item.IsTag(HIGH_EXPLOSIVE_TAG))
+
+            ChemFinisherRecipe recipe = new ChemFinisherRecipe();
+            recipe.identifier = ITEM_ID;
+            recipe.displayName = IaText.Get("dynamite_name");
+            recipe.requiredVolume = REQUIRED_VOLUME;
+            recipe.isRequireDry = true;
+            recipe.activeIngredientId = FlavorChemistry.TNT;
+            ChemFinisherRecipe.chemFinisherRecipes.Add(recipe);
+        }
+
+        public static void Unregister()
+        {
+            ModHook.OnCreateTooltipLate -= OnCreateTooltip;
+            ChemFinisherRecipe.chemFinisherRecipes.RemoveAll(r => r.identifier == ITEM_ID);
+        }
+
+        public static void RefreshNames()
+        {
+            ChemFinisherRecipe recipe = FinisherRecipes.Find(ITEM_ID);
+            if (recipe != null)
             {
-                builder.AddLine(IaText.Get("dynamite_tooltip_high_explosive", HIGH_EXPLOSIVE_MARKUP_PERCENT), true,
-                    RenderHandler.ColorPalette.LightOrange);
+                recipe.displayName = IaText.Get("dynamite_name");
             }
         }
-        catch (Exception e)
-        {
-            IaLog.Error("dynamite tooltip failed", e);
-        }
-    }
 
-    public static void SpawnKit()
-    {
-        try
+        public static void AddItems(ModItemDirectory directory)
         {
-            GameItem item = DirectoryMaster.Item(ITEM_ID, true);
-            ChemicalProductHelper.GradeProduct(item);
-            GraphUtils.TryAcceptAll(EmporiumEntry.Instance.invElement, item);
+            directory.Add(ITEM_ID, Create);
         }
-        catch (Exception e)
+
+        public static GameItem Create()
         {
-            IaLog.Error("dynamite debug kit failed", e);
+            GameItem item = ItemDirectory.CreateEmptyItem(ITEM_ID);
+            try
+            {
+                item.name = IaText.Get("dynamite_name");
+                item.shortDescription = IaText.Get("dynamite_desc");
+                item.flavorText = IaText.Get("dynamite_flavor");
+                item.unitValue = VALUE;
+                item.SetGameItemType("WEAPON");
+                item.SetGameItemType("MUNITION");
+                ContrabandHelper.InitContrabandItem(item, CONTRABAND_LEVEL);
+                ChemicalHelper.InitChemItem(item, false, false);
+                // Default contents for bundles not made in the Chem Finisher (debug spawns): street grade.
+                ChemFinisherRecipe.SetCompositionByPurity(item, 60, 80, REQUIRED_VOLUME, FlavorChemistry.TNT);
+                ChemicalProductHelper.InitChemicalProduct(item, FlavorChemistry.TNT);
+                AudioHelper.InitSolidMetal(item);
+                BeerSprites.Apply(item, SPRITE);
+                ModHelper.SetSource(item, DreamToxinMod.MOD_ID, DreamToxinMod.MOD_NAME);
+            }
+            catch (Exception e)
+            {
+                IaLog.Error("create " + ITEM_ID + " failed", e);
+            }
+
+            return item;
+        }
+
+        public static void ApplyHighExplosive(GameItem item)
+        {
+            if (item == null || item.IsTag(HIGH_EXPLOSIVE_TAG))
+            {
+                return;
+            }
+
+            item.EnableTag(HIGH_EXPLOSIVE_TAG, true);
+            item.unitValue = item.unitValue + (long)Math.Round(item.unitValue * HIGH_EXPLOSIVE_MARKUP_PERCENT / 100.0);
+            item.ValidateShapeState();
+        }
+
+        public static void OnCreateTooltip(RichTextBuilder builder, GameItem item)
+        {
+            try
+            {
+                if (builder == null || item == null || item.identifier != ITEM_ID)
+                {
+                    return;
+                }
+
+                if (item.IsTag(HIGH_EXPLOSIVE_TAG))
+                {
+                    builder.AddLine(IaText.Get("dynamite_tooltip_high_explosive", HIGH_EXPLOSIVE_MARKUP_PERCENT), true,
+                        RenderHandler.ColorPalette.LightOrange);
+                }
+            }
+            catch (Exception e)
+            {
+                IaLog.Error("dynamite tooltip failed", e);
+            }
+        }
+
+        public static void SpawnKit()
+        {
+            try
+            {
+                GameItem item = DirectoryMaster.Item(ITEM_ID, true);
+                ChemicalProductHelper.GradeProduct(item);
+                GraphUtils.TryAcceptAll(EmporiumEntry.Instance.invElement, item);
+            }
+            catch (Exception e)
+            {
+                IaLog.Error("dynamite debug kit failed", e);
+            }
         }
     }
-}
 
 // Lets the dynamite Chem Finisher recipe count both TNT and HMX (octogen) as active explosive when computing
 // press/mix purity (which also drives IsMixPureEnough and MachineChemFinisher.CanOutput).
-[HarmonyPatch(typeof(ChemFinisherRecipe), "GetPressPurity")]
-public static class DynamitePressPurityPatch
-{
-    private static bool Prepare()
+    [HarmonyPatch(typeof(ChemFinisherRecipe), "GetPressPurity")]
+    public static class DynamitePressPurityPatch
     {
-        return DeferredPatches.Ready;
-    }
-
-    private static bool Prefix(ChemFinisherRecipe __instance, GameItem container, int lossPercent, ref double __result)
-    {
-        if (__instance == null || __instance.identifier != Dynamite.ITEM_ID || container == null)
+        private static bool Prepare()
         {
-            return true;
+            return DeferredPatches.Ready;
         }
-        try
+
+        private static bool Prefix(ChemFinisherRecipe __instance, GameItem container, int lossPercent,
+            ref double __result)
         {
-            int total = WaterHelper.GetTotalVolume(container);
-            if (total <= 0)
+            if (__instance == null || __instance.identifier != Dynamite.ITEM_ID || container == null)
             {
-                __result = 0.0;
+                return true;
+            }
+
+            try
+            {
+                int total = WaterHelper.GetTotalVolume(container);
+                if (total <= 0)
+                {
+                    __result = 0.0;
+                    return false;
+                }
+
+                long active = (long)IaLiquids.Get(container, FlavorChemistry.TNT)
+                              + (long)IaLiquids.Get(container, FlavorChemistry.HMX);
+                int keep = 100 - Math.Max(0, Math.Min(100, lossPercent));
+                __result = (100.0 * active / total) * keep / 100.0;
                 return false;
             }
-            long active = (long)IaLiquids.Get(container, FlavorChemistry.TNT)
-                + (long)IaLiquids.Get(container, FlavorChemistry.HMX);
-            int keep = 100 - Math.Max(0, Math.Min(100, lossPercent));
-            __result = (100.0 * active / total) * keep / 100.0;
-            return false;
-        }
-        catch (Exception e)
-        {
-            IaLog.Error("dynamite HMX press purity patch failed", e);
-            return true;
+            catch (Exception e)
+            {
+                IaLog.Error("dynamite HMX press purity patch failed", e);
+                return true;
+            }
         }
     }
-}
 
 // Grades dynamite bundles on combined TNT + HMX purity, preserves the real HMX/TNT contents for spectrometry,
 // and tags bundles with >= 80% HMX share as High Explosive (+50% base value).
-[HarmonyPatch(typeof(ChemicalProductHelper), "GradeProduct")]
-public static class DynamiteGradePatch
-{
-    private static bool Prepare()
+    [HarmonyPatch(typeof(ChemicalProductHelper), "GradeProduct")]
+    public static class DynamiteGradePatch
     {
-        return DeferredPatches.Ready;
-    }
-
-    private static void Prefix(GameItem item, out int[] __state)
-    {
-        __state = null;
-        if (item == null || item.identifier != Dynamite.ITEM_ID)
+        private static bool Prepare()
         {
-            return;
+            return DeferredPatches.Ready;
         }
-        try
+
+        private static void Prefix(GameItem item, out int[] __state)
         {
-            int hmx = IaLiquids.Get(item, FlavorChemistry.HMX);
-            if (hmx <= 0)
+            __state = null;
+            if (item == null || item.identifier != Dynamite.ITEM_ID)
             {
                 return;
             }
-            int tnt = IaLiquids.Get(item, FlavorChemistry.TNT);
-            __state = new int[] { tnt, hmx };
-            IaLiquids.Set(item, FlavorChemistry.TNT, tnt + hmx);
-            IaLiquids.Set(item, FlavorChemistry.HMX, 0);
-            item.ValidateShapeState();
-        }
-        catch (Exception e)
-        {
-            __state = null;
-            IaLog.Error("dynamite HMX grade prefix failed", e);
-        }
-    }
 
-    private static void Postfix(GameItem item, int[] __state)
-    {
-        if (item == null || __state == null)
-        {
-            return;
-        }
-        try
-        {
-            int tnt = __state[0];
-            int hmx = __state[1];
-            IaLiquids.Set(item, FlavorChemistry.TNT, tnt);
-            IaLiquids.Set(item, FlavorChemistry.HMX, hmx);
-            long totalActive = (long)tnt + (long)hmx;
-            if (totalActive > 0 && (long)hmx * 100L >= totalActive * Dynamite.HIGH_EXPLOSIVE_MIN_HMX_PERCENT)
+            try
             {
-                Dynamite.ApplyHighExplosive(item);
-            }
-            else
-            {
+                int hmx = IaLiquids.Get(item, FlavorChemistry.HMX);
+                if (hmx <= 0)
+                {
+                    return;
+                }
+
+                int tnt = IaLiquids.Get(item, FlavorChemistry.TNT);
+                __state = new int[] { tnt, hmx };
+                IaLiquids.Set(item, FlavorChemistry.TNT, tnt + hmx);
+                IaLiquids.Set(item, FlavorChemistry.HMX, 0);
                 item.ValidateShapeState();
             }
+            catch (Exception e)
+            {
+                __state = null;
+                IaLog.Error("dynamite HMX grade prefix failed", e);
+            }
         }
-        catch (Exception e)
+
+        private static void Postfix(GameItem item, int[] __state)
         {
-            IaLog.Error("dynamite HMX grade postfix failed", e);
+            if (item == null || __state == null)
+            {
+                return;
+            }
+
+            try
+            {
+                int tnt = __state[0];
+                int hmx = __state[1];
+                IaLiquids.Set(item, FlavorChemistry.TNT, tnt);
+                IaLiquids.Set(item, FlavorChemistry.HMX, hmx);
+                long totalActive = (long)tnt + (long)hmx;
+                if (totalActive > 0 && (long)hmx * 100L >= totalActive * Dynamite.HIGH_EXPLOSIVE_MIN_HMX_PERCENT)
+                {
+                    Dynamite.ApplyHighExplosive(item);
+                }
+                else
+                {
+                    item.ValidateShapeState();
+                }
+            }
+            catch (Exception e)
+            {
+                IaLog.Error("dynamite HMX grade postfix failed", e);
+            }
         }
     }
 }

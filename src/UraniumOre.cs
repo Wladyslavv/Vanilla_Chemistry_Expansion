@@ -3,51 +3,55 @@
 // 4.0%-5.5% U-235, 2.0%-4.0% physical contaminant, remainder U-238. Written for C# 5 (see DreamToxinMod.cs).
 using System;
 
-public static class UraniumOre
+namespace VanillaChemExt
 {
-    public const string ITEM_ID = "vce_uranium_ore";
-    public const string SPRITE = "vce_uranium_ore";
-    public const long VALUE = 250L;
-    public const double TOTAL_ML = 500.0;
-
-    private static readonly System.Random rng = new System.Random();
-
-    public static void AddItems(ModItemDirectory directory)
+    public static class UraniumOre
     {
-        directory.Add(ITEM_ID, Create);
-    }
+        public const string ITEM_ID = "vce_uranium_ore";
+        public const string SPRITE = "vce_uranium_ore";
+        public const long VALUE = 250L;
+        public const double TOTAL_ML = 500.0;
 
-    public static GameItem Create()
-    {
-        GameItem item = ItemDirectory.CreateEmptyItem(ITEM_ID);
-        try
+        private static readonly System.Random rng = new System.Random();
+
+        public static void AddItems(ModItemDirectory directory)
         {
-            item.name = Text.Get("uranium_ore_name");
-            item.shortDescription = Text.Get("uranium_ore_desc");
-            item.unitValue = VALUE;
-            item.EnableTag("ORE_TAG", false);
-            item.SetGameItemType("MATERIAL");
-            item.SetGameItemType("BASIC_MATERIAL");
-            AudioHelper.InitSolidMetal(item);
-            ApplyContents(item);
-            BeerSprites.Apply(item, SPRITE);
-            ModHelper.SetSource(item, DreamToxinMod.MOD_ID, DreamToxinMod.MOD_NAME);
+            directory.Add(ITEM_ID, Create);
         }
-        catch (Exception e)
+
+        public static GameItem Create()
         {
-            Log.Error("create " + ITEM_ID + " failed", e);
+            GameItem item = ItemDirectory.CreateEmptyItem(ITEM_ID);
+            try
+            {
+                item.name = Text.Get("uranium_ore_name");
+                item.shortDescription = Text.Get("uranium_ore_desc");
+                item.unitValue = VALUE;
+                item.EnableTag("ORE_TAG", false);
+                item.SetGameItemType("MATERIAL");
+                item.SetGameItemType("BASIC_MATERIAL");
+                AudioHelper.InitSolidMetal(item);
+                ApplyContents(item);
+                BeerSprites.Apply(item, SPRITE);
+                ModHelper.SetSource(item, DreamToxinMod.MOD_ID, DreamToxinMod.MOD_NAME);
+            }
+            catch (Exception e)
+            {
+                Log.Error("create " + ITEM_ID + " failed", e);
+            }
+
+            return item;
         }
-        return item;
-    }
 
-    public static void ApplyContents(GameItem item)
-    {
-        double u235Share = 0.04 + rng.NextDouble() * 0.015;      // 4.0% - 5.5%
-        double u235Ml = Math.Round(TOTAL_ML * u235Share, 1);
-        double u238Ml = Math.Max(0.0, TOTAL_ML - u235Ml);
+        public static void ApplyContents(GameItem item)
+        {
+            double u235Share = 0.04 + rng.NextDouble() * 0.015; // 4.0% - 5.5%
+            double u235Ml = Math.Round(TOTAL_ML * u235Share, 1);
+            double u238Ml = Math.Max(0.0, TOTAL_ML - u235Ml);
 
-        ChemicalHelper.InitChemItem(item, true, false);
-        ChemicalHelper.SetChemContentML(item, IsotopeSeparator.U235, u235Ml);
-        ChemicalHelper.SetChemContentML(item, IsotopeSeparator.U238, u238Ml);
+            ChemicalHelper.InitChemItem(item, true, false);
+            ChemicalHelper.SetChemContentML(item, IsotopeSeparator.U235, u235Ml);
+            ChemicalHelper.SetChemContentML(item, IsotopeSeparator.U238, u238Ml);
+        }
     }
 }
