@@ -9,6 +9,8 @@
 using System;
 using HarmonyLib;
 
+namespace VanillaChemExt
+{
 public static class RatMedication
 {
     public const string MEDICATED_TAG = "VCE_DISPENSER_MEDICATED_TAG";
